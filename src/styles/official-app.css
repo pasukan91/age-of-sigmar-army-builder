@@ -2090,7 +2090,18 @@ body {
 .aos-warscroll-page.aos-official-page .aos-official-header { position: sticky; top: 0; }
 .aos-reference-overlay:has(.aos-warscroll-page) { padding-top: 0; }
 .aos-reference-overlay__sheet:has(> .aos-warscroll-page) { width: min(100%, var(--official-width)); height: 100dvh; max-height: 100dvh; border: 0; border-radius: 0; }
-.aos-reference-overlay__sheet > .aos-warscroll-page { padding-bottom: calc(var(--official-nav-height) + env(safe-area-inset-bottom)); }
+/* Reserve actual scrollable space below the last section, in both routes and
+   reference sheets. The fixed navigation does not contribute to page height. */
+.aos-warscroll-page:has(> .aos-official-nav),
+.aos-reference-overlay__sheet > .aos-warscroll-page:has(> .aos-official-nav) {
+  padding-bottom: calc(var(--official-nav-height) + env(safe-area-inset-bottom) + 32px);
+}
+.aos-reference-overlay__sheet:has(> .aos-warscroll-page > .aos-official-nav) {
+  scroll-padding-bottom: calc(var(--official-nav-height) + env(safe-area-inset-bottom) + 32px);
+}
+.aos-warscroll-page:has(> .aos-official-nav) .aos-accordion {
+  scroll-margin-bottom: calc(var(--official-nav-height) + env(safe-area-inset-bottom) + 16px);
+}
 .aos-action-dialog select { width: 100%; padding: 10px; font: inherit; }
 .aos-unit-general,
 .aos-unit-reinforced {
