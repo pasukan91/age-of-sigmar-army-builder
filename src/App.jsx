@@ -510,6 +510,11 @@ function App() {
     };
 
     saveUpdatedList(updatedList);
+    if (selector.property === "battleFormation" && selector.ui?.returnTo === "lists") {
+      resetSelector();
+      navigate("builder", { listId: updatedList.id, replace: true });
+      return;
+    }
     returnToBuilder();
   }
 
@@ -1813,6 +1818,19 @@ function App() {
     navigate("faction", { listId: null });
   }
 
+  function editBattleFormation(list) {
+    setCurrentList(list);
+    setBuilderSection("units");
+    setSelectedUnit(null);
+    setUnitEditor(null);
+    setSelector({
+      title: "Choose Battle Formation", property: "battleFormation",
+      options: list.armyOfRenown?.rules?.battleFormations ?? list.faction?.battleFormations ?? [],
+      ui: { variant: "formations", returnTo: page },
+    });
+    navigate("selector", { listId: list.id });
+  }
+
   function openLists() {
     navigate("lists", { listId: null });
   }
@@ -1854,6 +1872,7 @@ function App() {
             navigate("builder", { listId: list.id });
           }}
           onUpdateList={saveUpdatedList}
+          onEditList={editBattleFormation}
           onDuplicateList={(list) => setLists((previous) => [...previous, list])}
           onDeleteList={handleDeleteList}
           deletedList={deletedList}
@@ -1940,6 +1959,7 @@ function App() {
         <ArmyBuilder
           list={currentList}
           onUpdateList={saveUpdatedList}
+          onEditList={editBattleFormation}
           notice={selectorNotice}
           onUndoNotice={undoLastSelectorAddition}
           storageStatus={storageStatus}

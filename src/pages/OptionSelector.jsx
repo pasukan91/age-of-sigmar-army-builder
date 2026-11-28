@@ -7,6 +7,7 @@ import UnitArtwork from "../components/UnitArtwork";
 import AbilityCard from "../components/AbilityCard";
 import FormattedRulesText from "../components/FormattedRulesText";
 import RenownOptions from "../components/RenownOptions";
+import BattleFormationPage from "../components/BattleFormationChoices";
 import { getManifestationLoreContents } from "../utils/optionSummaries";
 import { calculateArmyPoints } from "../utils/armyPoints";
 import { validateArmyList } from "../utils/armyValidation";
@@ -104,6 +105,8 @@ function OptionSelector({
         keywords.includes("cavalry"))
     );
   }
+
+  if (variant === "formations") return <BattleFormationPage list={list} formations={options} onChoose={onConfigure} onBack={goBack} />;
 
   return (
     <main className={`aos-shell aos-official-page aos-official-selector${variant === "lores" ? " aos-official-selector--lores" : ""}`}>

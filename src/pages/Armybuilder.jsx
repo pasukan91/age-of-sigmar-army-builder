@@ -24,6 +24,7 @@ import "../styles/official-app.css";
 function ArmyBuilder({
   list,
   onUpdateList,
+  onEditList,
   setSelector,
   navigate,
   onBack,
@@ -96,7 +97,7 @@ function ArmyBuilder({
 
   return (
     <main className="aos-official-page aos-official-builder">
-      {actionsOpen && <ArmyListActions list={list} onUpdate={onUpdateList} onClose={() => setActionsOpen(false)} onSettings={onSettings} />}
+      {actionsOpen && <ArmyListActions list={list} onUpdate={onUpdateList} onEdit={onEditList} onClose={() => setActionsOpen(false)} onSettings={onSettings} />}
       <header className="aos-official-header">
         <button type="button" onClick={playing ? () => changeMode("units") : onBack} aria-label="Back"><OfficialIcon name="back" size={25} strokeWidth={2.5} /></button>
         <h1>{playing ? "REALMGATE" : list?.name ?? "STORM FORGE"}</h1>

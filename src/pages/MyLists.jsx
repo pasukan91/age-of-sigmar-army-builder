@@ -14,6 +14,7 @@ function MyLists({
   onOpenList,
   onDeleteList,
   onUpdateList,
+  onEditList,
   onDuplicateList,
   storageStatus = "saved",
   onLists,
@@ -246,7 +247,7 @@ function MyLists({
         )}
       </div>
 
-      {actionList && <ArmyListActions list={actionList} onClose={() => setActionList(null)} onUpdate={onUpdateList} onDuplicate={onDuplicateList} onDelete={onDeleteList} onSettings={onSettings} />}
+      {actionList && <ArmyListActions list={actionList} onClose={() => setActionList(null)} onUpdate={onUpdateList} onEdit={onEditList} onDuplicate={onDuplicateList} onDelete={onDeleteList} onSettings={onSettings} />}
 
       {deletedList && (
         <div className="aos-undo-toast" role="status">
