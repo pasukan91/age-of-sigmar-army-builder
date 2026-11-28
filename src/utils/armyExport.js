@@ -1,6 +1,7 @@
 import { calculateArmyPoints } from "./armyPoints.js";
 import { validateArmyList } from "./armyValidation.js";
 import { getGeneralRegimentId } from "./armyComposition.js";
+import { getSelectedEquipment } from "./unitEquipment.js";
 
 const ENHANCEMENTS = [
   ["heroicTrait", "Rasgo heroico"],
@@ -37,6 +38,7 @@ function unitPoints(unit) {
 
 function formatUnit(unit, prefix = "- ") {
   const lines = [`${prefix}${unit.name} (${unitPoints(unit)})${unit.reinforced ? " [Reforzada]" : ""}`];
+  getSelectedEquipment(unit).forEach((option) => lines.push(`  · Equipo: ${option.name}`));
   ENHANCEMENTS.forEach(([field, label]) => {
     if (unit?.[field]?.name) lines.push(`  · ${label}: ${unit[field].name}`);
   });

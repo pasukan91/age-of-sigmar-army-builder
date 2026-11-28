@@ -3,6 +3,7 @@ import UnitArtwork from "../UnitArtwork";
 import OfficialIcon from "../OfficialIcon";
 import { getUnitEnhancements, getUnitModelCount } from "../../utils/unitLoadout";
 import { getUnitPoints } from "../../utils/armyPoints";
+import { getSelectedEquipment } from "../../utils/unitEquipment";
 import { getRealmgateWarscrolls, getRealmgateEnhancements, getRealmgateManifestationAbilities, realmgateUniversalAbilities, realmgateUniversalCommands } from "../../utils/realmgate";
 
 function Realmgate({ list, onViewUnit, onViewRule }) {
@@ -20,6 +21,7 @@ function Realmgate({ list, onViewUnit, onViewRule }) {
         <span className="aos-realmgate-unit-summary"><strong>{entry.item.name}</strong>
           {entry.kind === "unit" && <>
             <small>{getUnitPoints(entry.item)}pts · {getUnitModelCount(entry.item)} models{entry.item.reinforced ? " · REINFORCED" : ""}</small>
+            {getSelectedEquipment(entry.item).map((option) => <small key={option.id}>{option.name}</small>)}
             {getUnitEnhancements(entry.item).map((enhancement) => <small key={enhancement.sourceId ?? enhancement.id ?? enhancement.name}>{enhancement.name}</small>)}
           </>}
         </span>

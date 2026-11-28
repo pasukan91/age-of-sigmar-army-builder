@@ -2153,3 +2153,16 @@ body {
 .aos-realmgate-unit-summary > small { font: 13px/1.35 var(--official-serif); overflow-wrap: anywhere; }
 .aos-equipped-enhancements { display: grid; gap: 16px; }
 .aos-equipped-enhancements h3 { margin: 0 0 8px; font: 700 16px/1.3 var(--official-serif); }
+.aos-equipment-group { min-width: 0; margin: 0 0 16px; padding: 0; border: 0; }
+.aos-equipment-group > legend { width: 100%; padding: 10px 0; font: 700 16px/1.3 var(--official-serif); }
+.aos-equipment-choice { margin-bottom: 10px; overflow: hidden; border: 1px solid #ccc; border-radius: 7px; background: #fff; }
+.aos-equipment-choice.is-selected { border: 2px solid #277733; }
+.aos-equipment-choice > label { display: flex; gap: 12px; align-items: center; justify-content: space-between; min-height: 54px; padding: 12px; cursor: pointer; }
+.aos-equipment-choice input { flex-shrink: 0; width: 24px; height: 24px; accent-color: #277733; }
+.aos-equipment-weapon { padding: 12px; min-width: 0; border-top: 1px solid #ddd; }
+.aos-equipment-weapon__name { display: block; margin-bottom: 10px; font-size: 14px; }
+.aos-equipment-weapon__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; text-align: center; }
+.aos-equipment-weapon__stats > div { min-width: 0; padding: 7px 2px; border: 1px solid #ddd; }
+.aos-equipment-weapon__stats dt { font-size: 10px; text-transform: uppercase; }
+.aos-equipment-weapon__stats dd { margin: 5px 0 0; font-weight: 700; }
+.aos-equipment-weapon__abilities { margin: 10px 0 0; font-size: 13px; color: #751b12; }

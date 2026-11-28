@@ -25,6 +25,7 @@ import {
   saveArmyLists,
 } from "./storage/armyListStorage";
 import { isUniqueUnit } from "./utils/unitIdentity";
+import { withDefaultEquipment } from "./utils/unitEquipment";
 import createId from "./utils/createId";
 import { ghb2026BattleTacticsCards } from "./data/ghb2026";
 import regimentsOfRenown from "./data/regimentsOfRenown";
@@ -557,7 +558,7 @@ function App() {
   }
 
   function openBuilderUnitReference(payload) {
-    const unit = payload?.unit ?? payload;
+    const unit = withDefaultEquipment(payload?.unit ?? payload);
 
     if (!unit) {
       return;
@@ -1273,7 +1274,7 @@ function App() {
     }
 
     const heroInstance = {
-      ...configuredHero,
+      ...withDefaultEquipment(configuredHero),
 
       instanceId:
         configuredHero
@@ -1376,7 +1377,7 @@ function App() {
     }
 
     const unitInstance = {
-      ...configuredUnit,
+      ...withDefaultEquipment(configuredUnit),
 
       instanceId:
         configuredUnit
@@ -1786,7 +1787,7 @@ function App() {
     if (!currentList || !configuredUnit) return;
 
     const auxiliary = {
-      ...configuredUnit,
+      ...withDefaultEquipment(configuredUnit),
       instanceId: configuredUnit.instanceId ?? createInstanceId("auxiliary"),
     };
 

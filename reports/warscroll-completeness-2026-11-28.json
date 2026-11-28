@@ -1,0 +1,11 @@
+{
+  "source": "https://api.sigdex.io/blob?name=main",
+  "auditedAt": "2026-11-28T17:04:38.673Z",
+  "factions": 25,
+  "warscrolls": 1754,
+  "renownUnits": 199,
+  "weapons": 3478,
+  "abilities": 4144,
+  "optionGroups": 38,
+  "issues": []
+}

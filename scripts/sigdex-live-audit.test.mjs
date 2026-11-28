@@ -25,17 +25,15 @@ test("all generated unit weapons and characteristics match their current SigDex 
         }
         assert.equal(unit.points, Number(raw.points ?? raw.battleProfile?.points ?? 0), `${name}: ${unit.name}: points`);
         const weapons = new Map();
-        for (const model of raw.models ?? []) {
-          for (const section of ["basic", "advanced", "selected"]) {
-            for (const choice of Object.values(model.weapons?.[section] ?? {})) {
-              for (const weapon of choice.weapons ?? []) weapons.set(weapon.id, weapon);
-            }
-          }
-        }
+        visit(raw, (item) => {
+          if (item.name && Object.hasOwn(item, "attack") && Object.hasOwn(item, "hit") && Object.hasOwn(item, "damage")) weapons.set(item.id, item);
+        });
         assert.equal(unit.weapons.length, weapons.size, `${name}: ${unit.name}: weapon count`);
         for (const weapon of unit.weapons) {
           const expected = weapons.get(weapon.id);
           for (const key of ["name", "hit", "wound", "rend", "damage"]) assert.equal(weapon[key], expected[key], `${unit.name}: ${weapon.name}: ${key}`);
+          assert.equal(weapon.type, Number(expected.type) === 1 ? "Ranged" : "Melee", `${unit.name}: weapon type`);
+          assert.equal(weapon.range ?? null, expected.range ?? null, `${unit.name}: range`);
           assert.equal(weapon.attacks, expected.attack, `${unit.name}: attacks`);
           assert.deepEqual(weapon.abilities, expected.abilities ?? [], `${unit.name}: weapon abilities`);
         }

@@ -1,3 +1,4 @@
+import { extractUnitContent, convertWeapon, equipmentMetadata } from "./sigdex-unit-content.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 
 const source = JSON.parse(readFileSync(process.argv[2] ?? "tmp/sigdex-api-main.json", "utf8"));
@@ -35,47 +36,28 @@ for (const faction of factionCatalogue.factions) IDS.set(faction.name, faction.i
 const slug = (value = "") => String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[‘’‛`´]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const clean = (value) => String(value ?? "").replace(/\*\*\^\^|\^\^\*\*/g, "").trim();
 const describe = (item) => [item.usedBy && `Used By: ${item.usedBy}`, item.declare && `Declare: ${item.declare}`, item.effect && `Effect: ${item.effect}`].filter(Boolean).join("\n\n") || item.lore || "";
+const numberOrNull = (value) => value != null && value !== "" && Number.isFinite(Number(value)) ? Number(value) : null;
 const makeAbility = (item) => {
   const keywords = (item.keywords ?? []).map(clean);
   const spell = Number(item.type) === 2 || keywords.some((keyword) => keyword.toLowerCase() === "spell");
   const prayer = Number(item.type) === 4 || keywords.some((keyword) => keyword.toLowerCase() === "prayer");
   return {
     id: slug(item.name), sourceId: item.id, name: item.name, phase: item.timing || "Passive",
+    phaseColor: item.color ?? null,
     type: spell ? "Spell" : prayer ? "Prayer" : "Ability", description: describe(item),
     declare: item.declare ?? null, effect: item.effect ?? null, lore: item.lore ?? null, keywords,
     usedBy: item.usedBy ?? null, unlockCondition: item.unlockCondition ?? null,
-    commandPoints: Number(item.type) === 3 ? Number(item.cost) || null : null,
-    castingValue: spell && Number.isFinite(Number(item.cost)) ? Number(item.cost) : null,
-    chantingValue: prayer && Number.isFinite(Number(item.cost)) ? Number(item.cost) : null,
+    commandPoints: Number(item.type) === 3 ? numberOrNull(item.cost) : null,
+    castingValue: spell ? numberOrNull(item.cost) : null,
+    chantingValue: prayer ? numberOrNull(item.cost) : null,
+    resourceCost: [5, 6].includes(Number(item.type)) && item.cost != null
+      ? { value: item.cost, label: Number(item.type) === 5 ? "Blood Tithe" : "Fate Points" } : null,
   };
 };
 
-function weaponProfiles(unit) {
-  const result = [];
-  for (const model of unit.models ?? []) {
-    for (const section of ["basic", "advanced", "selected"]) {
-      for (const choice of Object.values(model.weapons?.[section] ?? {})) {
-        for (const profile of choice.weapons ?? []) {
-          result.push({
-            id: profile.id,
-            name: profile.name,
-            type: Number(profile.type) === 1 ? "Ranged" : "Melee",
-            ...(profile.range ? { range: profile.range } : {}),
-            attacks: profile.attack,
-            hit: profile.hit,
-            wound: profile.wound,
-            rend: profile.rend,
-            damage: profile.damage,
-            abilities: profile.abilities ?? [],
-          });
-        }
-      }
-    }
-  }
-  return [...new Map(result.map((weapon) => [weapon.id ?? JSON.stringify(weapon), weapon])).values()];
-}
 
 function embeddedUnit(item, fallbackImage) {
+  const content = extractUnitContent(item);
   const profile = item.battleProfile ?? {};
   const keywords = (item.keywords ?? []).map(clean);
   const models = Number(profile.unit_size) ||
@@ -89,14 +71,15 @@ function embeddedUnit(item, fallbackImage) {
     points: Number(item.points ?? profile.points ?? 0),
     profile: {
       move: item.move,
-      health: Number.isFinite(Number(item.health)) ? Number(item.health) : item.health,
+      health: item.health != null && item.health !== "" && Number.isFinite(Number(item.health)) ? Number(item.health) : item.health,
       control: item.control,
       save: item.save,
       ward: item.ward,
       banishment: item.banishment,
     },
-    weapons: weaponProfiles(item),
-    abilities: (item.abilities ?? []).map(makeAbility),
+    ...equipmentMetadata(content, makeAbility, clean),
+    weapons: content.weapons.map(convertWeapon),
+    abilities: content.abilities.map(makeAbility),
     keywords,
     details: {
       models,
@@ -132,7 +115,10 @@ const regiments = source.regimentsOfRenown.filter((item) => !item.legends).map((
   const resolvedUnits = item.units.flatMap((entry, entryIndex) => {
     const unitId = slug(entry.unit.name);
     const canonical = catalogueUnitById.get(unitId) ?? catalogueUnitByName.get(entry.unit.name);
-    const resolved = canonical ?? embeddedUnit(entry.unit, image);
+    const embedded = embeddedUnit(entry.unit, canonical?.image ?? image);
+    const resolved = canonical ? { ...canonical, ...embedded, id: canonical.id, name: canonical.name,
+      details: { ...canonical.details, models: embedded.details.models }, rules: canonical.rules,
+    } : embedded;
     return Array.from({ length: Math.max(1, Number(entry.count ?? 1)) }, (_, copyIndex) => ({
       ...resolved,
       instanceId: `renown-${slug(item.name)}-${unitId}-${entryIndex + 1}-${copyIndex + 1}`,

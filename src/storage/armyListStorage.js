@@ -2,6 +2,7 @@ import alliances from "../data/alliances";
 import factions from "../data/factions";
 import { getGeneralRegimentId } from "../utils/armyComposition";
 import { UNIT_ENHANCEMENT_FIELDS } from "../utils/unitLoadout";
+import { normalizeEquipmentSelections } from "../utils/unitEquipment";
 import { canUnitTakeEnhancementCategory } from "../utils/enhancementRules";
 import regimentsOfRenown from "../data/regimentsOfRenown";
 import {
@@ -84,6 +85,7 @@ function serializeUnit(unit) {
     instanceId: unit.instanceId ?? null,
     reinforced: Boolean(unit.reinforced),
     configuredModels: unit.configuredModels ?? null,
+    equipmentSelections: unit.equipmentSelections,
     artefact: unit.artefact ?? null,
     heroicTrait: unit.heroicTrait ?? null,
     monstrousTrait: unit.monstrousTrait ?? null,
@@ -147,6 +149,7 @@ function restoreUnit(savedUnit, faction) {
 
   const restored = {
     ...canonicalUnit,
+    ...(canonicalUnit.equipmentOptions?.length ? { equipmentSelections: normalizeEquipmentSelections(canonicalUnit, savedUnit.equipmentSelections) } : {}),
     instanceId: savedUnit.instanceId ?? null,
     reinforced: Boolean(savedUnit.reinforced),
     configuredModels:

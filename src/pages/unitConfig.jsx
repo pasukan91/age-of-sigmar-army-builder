@@ -8,6 +8,8 @@ import MainNav from "../components/MainNav";
 import OfficialIcon from "../components/OfficialIcon";
 import AbilityCard from "../components/AbilityCard";
 import FormattedRulesText from "../components/FormattedRulesText";
+import WeaponCharacteristics from "../components/WeaponCharacteristics";
+import { normalizeEquipmentSelections, getUnitWeapons } from "../utils/unitEquipment";
 import {
   ARTEFACTS_OF_POWER,
   HEROIC_TRAITS,
@@ -43,6 +45,7 @@ function UnitConfig({
 }) {
   const [validationOpen, setValidationOpen] = useState(false);
   const [general, setGeneral] = useState(Boolean(isGeneral));
+  const [equipmentSelections, setEquipmentSelections] = useState(() => normalizeEquipmentSelections(unit));
 
   const [reinforced, setReinforced] =
     useState(
@@ -406,6 +409,7 @@ function UnitConfig({
       ...unit,
 
       isGeneral: general,
+      ...(unit.equipmentOptions?.length ? { equipmentSelections } : {}),
 
       reinforced:
         canBeReinforced &&
@@ -639,7 +643,7 @@ function UnitConfig({
   }
   const validation = validateArmyList(previewList);
   const hasIssues = validation.errors.length > 0 || validation.warnings.length > 0;
-  const weapons = Array.isArray(unit.weapons) ? unit.weapons : [];
+  const weapons = getUnitWeapons(edited);
 
   function saveAndGoBack() {
     handleConfirm();
@@ -693,6 +697,17 @@ function UnitConfig({
           </div>
         </OfficialConfigPanel>
 
+        {unit.equipmentOptions?.length > 0 && <OfficialConfigPanel title="EQUIPMENT" defaultOpen>
+          {unit.equipmentOptions.map((group) => <fieldset className="aos-equipment-group" key={group.id}>
+            <legend>{group.modelName && group.modelName !== unit.name ? `${group.modelName} · ` : ""}{group.name}</legend>
+            {group.options.map((option) => <div className={`aos-equipment-choice${equipmentSelections[group.id] === option.id ? " is-selected" : ""}`} key={option.id}>
+              <label><strong>{option.name}{option.points > 0 ? ` · ${option.points}pts` : ""}</strong><input type="radio" name={`equipment-${group.id}`} checked={equipmentSelections[group.id] === option.id} onChange={() => setEquipmentSelections((previous) => ({ ...previous, [group.id]: option.id }))} /></label>
+              {option.weapons.map((weapon) => <WeaponCharacteristics key={weapon.id} weapon={weapon} showName />)}
+              {option.abilities.map((ability) => <AbilityCard key={ability.sourceId ?? ability.id} ability={ability} variant="reference" />)}
+              {option.keywords.length > 0 && <p>{option.keywords.join(" · ")}</p>}
+            </div>)}
+          </fieldset>)}
+        </OfficialConfigPanel>}
         <OfficialConfigPanel title="WEAPONS">
           {weapons.length > 0 ? (
             <div className="aos-official-config-subgroups">
@@ -702,13 +717,7 @@ function UnitConfig({
                     <OfficialIcon name="chevronDown" size={22} strokeWidth={3} />
                     <strong>{weapon.name}</strong>
                   </summary>
-                  <div className="aos-official-weapon-profile">
-                    <span>Attacks <strong>{weapon.attacks ?? "-"}</strong></span>
-                    <span>Hit <strong>{weapon.hit ?? "-"}</strong></span>
-                    <span>Wound <strong>{weapon.wound ?? "-"}</strong></span>
-                    <span>Rend <strong>{weapon.rend ?? "-"}</strong></span>
-                    <span>Damage <strong>{weapon.damage ?? "-"}</strong></span>
-                  </div>
+                  <WeaponCharacteristics weapon={weapon} />
                 </details>
               ))}
             </div>
@@ -749,9 +758,9 @@ function UnitConfig({
   );
 }
 
-function OfficialConfigPanel({ title, children }) {
+function OfficialConfigPanel({ title, children, defaultOpen = false }) {
   return (
-    <details className="aos-official-config-panel">
+    <details className="aos-official-config-panel" open={defaultOpen}>
       <summary>
         <strong>{title}</strong>
         <OfficialIcon name="chevronDown" size={22} strokeWidth={3} />

@@ -1,3 +1,4 @@
+import { extractUnitContent, convertWeapon, equipmentMetadata } from "./sigdex-unit-content.mjs";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const [sourcePath = "tmp/sigdex-api-main.json", outputPath = "src/data/sigdexAllFactions.generated.json"] = process.argv.slice(2);
@@ -100,23 +101,6 @@ function numberOrNull(value) {
   return value !== null && value !== "" && Number.isFinite(Number(value)) ? Number(value) : null;
 }
 
-function weaponProfiles(unit) {
-  const result = [];
-  for (const model of unit.models ?? []) {
-    for (const section of ["basic", "advanced", "selected"]) {
-      for (const choice of Object.values(model.weapons?.[section] ?? {})) {
-        for (const profile of choice.weapons ?? []) {
-          result.push({
-            id: profile.id, name: profile.name, type: Number(profile.type) === 1 ? "Ranged" : "Melee",
-            ...(profile.range ? { range: profile.range } : {}), attacks: profile.attack, hit: profile.hit,
-            wound: profile.wound, rend: profile.rend, damage: profile.damage, abilities: profile.abilities ?? [],
-          });
-        }
-      }
-    }
-  }
-  return uniqueBy(result, (item) => item.id ?? JSON.stringify(item));
-}
 
 function regimentOptionText(option) {
   const names = option.unit_names ?? [];
@@ -131,6 +115,7 @@ function regimentOptionText(option) {
 }
 
 function unit(item, factionId, imageIndex = new Map(), fallbackImage = `/images/factions/${factionId}.webp`) {
+  const content = extractUnitContent(item);
   const name = displayUnitName(item.name);
   const imageKey = slug(name);
   const image = imageIndex.get(imageKey) ?? imageIndex.get(IMAGE_NAME_ALIASES[imageKey]);
@@ -142,7 +127,8 @@ function unit(item, factionId, imageIndex = new Map(), fallbackImage = `/images/
     id: slug(name), sourceId: item.id, name,
     image: image ?? fallbackImage, points: Number(item.points ?? profile.points ?? 0),
     profile: { move: item.move, health: numberOrNull(item.health) ?? item.health, control: item.control, save: item.save, ward: item.ward, banishment: item.banishment },
-    weapons: weaponProfiles(item), abilities: (item.abilities ?? []).map(ability), keywords,
+    ...equipmentMetadata(content, ability, cleanKeyword),
+    weapons: content.weapons.map(convertWeapon), abilities: content.abilities.map(ability), keywords,
     details: {
       models, baseSize: profile.base_size ?? item.models?.[0]?.baseSize ?? null,
       regimentOptions: regimentRules.map((rule) => ({

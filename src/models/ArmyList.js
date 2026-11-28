@@ -1,4 +1,5 @@
 import createId from "../utils/createId";
+import { withDefaultEquipment } from "../utils/unitEquipment";
 import { canAddRegiment } from "../utils/armyComposition";
 
 export function createArmyList({
@@ -17,7 +18,7 @@ export function createArmyList({
     .map((hero) => ({
       id: createId("regiment"),
       hero: {
-        ...hero,
+        ...withDefaultEquipment(hero),
         instanceId: createId("hero"),
       },
       units: [],

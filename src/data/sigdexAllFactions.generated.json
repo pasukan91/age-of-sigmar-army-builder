@@ -2,7 +2,7 @@
   "metadata": {
     "source": "https://sigdex.io/",
     "api": "https://api.sigdex.io/blob?name=main",
-    "generatedAt": "2026-11-19T20:49:41.790Z",
+    "generatedAt": "2026-11-28T16:55:51.679Z",
     "serverVersion": "4.1.1",
     "bsdataVersion": "bce805b3a31df9f5df1a7304aefaf023aec1b52d",
     "battleProfilesVersion": "latest"
@@ -130943,6 +130943,69 @@
             "ward": null,
             "banishment": null
           },
+          "baseWeaponIds": [
+            "6ab3-2785-bccf-a4b3",
+            "4321-6f80-d2fd-e58c"
+          ],
+          "baseAbilityIds": [
+            "18ca-bbfb-252e-5c71",
+            "cfad-ba76-9875-dd41"
+          ],
+          "equipmentOptions": [
+            {
+              "id": "55f7-95d5-8b07-462c-0",
+              "name": "Wargear Options",
+              "modelName": "Akhelian Allopex",
+              "options": [
+                {
+                  "id": "razorshell-harpoon-0",
+                  "name": "Razorshell Harpoon",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "b9d6-ad86-5053-d2d8",
+                      "name": "Razorshell Harpoon",
+                      "type": "Ranged",
+                      "range": "18\"",
+                      "attacks": "2",
+                      "hit": "3+",
+                      "wound": "2+",
+                      "rend": "-1",
+                      "damage": "3",
+                      "abilities": [
+                        "Anti‑**^^Monster^^** (+1 Rend)"
+                      ]
+                    }
+                  ],
+                  "abilities": [],
+                  "keywords": []
+                },
+                {
+                  "id": "retarius-net-launcher-1",
+                  "name": "Retarius Net Launcher",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "b864-885c-b24e-9d5c",
+                      "name": "Retarius Net Launcher",
+                      "type": "Ranged",
+                      "range": "18\"",
+                      "attacks": "2",
+                      "hit": "3+",
+                      "wound": "2+",
+                      "rend": "-1",
+                      "damage": "3",
+                      "abilities": [
+                        "Anti‑**^^Cavalry^^** (+1 Rend)"
+                      ]
+                    }
+                  ],
+                  "abilities": [],
+                  "keywords": []
+                }
+              ]
+            }
+          ],
           "weapons": [
             {
               "id": "6ab3-2785-bccf-a4b3",
@@ -130967,6 +131030,34 @@
               "abilities": [
                 "Anti‑**^^Monster^^** (+1 Rend)",
                 "Companion"
+              ]
+            },
+            {
+              "id": "b9d6-ad86-5053-d2d8",
+              "name": "Razorshell Harpoon",
+              "type": "Ranged",
+              "range": "18\"",
+              "attacks": "2",
+              "hit": "3+",
+              "wound": "2+",
+              "rend": "-1",
+              "damage": "3",
+              "abilities": [
+                "Anti‑**^^Monster^^** (+1 Rend)"
+              ]
+            },
+            {
+              "id": "b864-885c-b24e-9d5c",
+              "name": "Retarius Net Launcher",
+              "type": "Ranged",
+              "range": "18\"",
+              "attacks": "2",
+              "hit": "3+",
+              "wound": "2+",
+              "rend": "-1",
+              "damage": "3",
+              "abilities": [
+                "Anti‑**^^Cavalry^^** (+1 Rend)"
               ]
             }
           ],
@@ -132921,6 +133012,69 @@
                   "ward": null,
                   "banishment": null
                 },
+                "baseWeaponIds": [
+                  "6ab3-2785-bccf-a4b3",
+                  "4321-6f80-d2fd-e58c"
+                ],
+                "baseAbilityIds": [
+                  "18ca-bbfb-252e-5c71",
+                  "cfad-ba76-9875-dd41"
+                ],
+                "equipmentOptions": [
+                  {
+                    "id": "55f7-95d5-8b07-462c-0",
+                    "name": "Wargear Options",
+                    "modelName": "Akhelian Allopex",
+                    "options": [
+                      {
+                        "id": "razorshell-harpoon-0",
+                        "name": "Razorshell Harpoon",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "b9d6-ad86-5053-d2d8",
+                            "name": "Razorshell Harpoon",
+                            "type": "Ranged",
+                            "range": "18\"",
+                            "attacks": "2",
+                            "hit": "3+",
+                            "wound": "2+",
+                            "rend": "-1",
+                            "damage": "3",
+                            "abilities": [
+                              "Anti‑**^^Monster^^** (+1 Rend)"
+                            ]
+                          }
+                        ],
+                        "abilities": [],
+                        "keywords": []
+                      },
+                      {
+                        "id": "retarius-net-launcher-1",
+                        "name": "Retarius Net Launcher",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "b864-885c-b24e-9d5c",
+                            "name": "Retarius Net Launcher",
+                            "type": "Ranged",
+                            "range": "18\"",
+                            "attacks": "2",
+                            "hit": "3+",
+                            "wound": "2+",
+                            "rend": "-1",
+                            "damage": "3",
+                            "abilities": [
+                              "Anti‑**^^Cavalry^^** (+1 Rend)"
+                            ]
+                          }
+                        ],
+                        "abilities": [],
+                        "keywords": []
+                      }
+                    ]
+                  }
+                ],
                 "weapons": [
                   {
                     "id": "6ab3-2785-bccf-a4b3",
@@ -132945,6 +133099,34 @@
                     "abilities": [
                       "Anti‑**^^Monster^^** (+1 Rend)",
                       "Companion"
+                    ]
+                  },
+                  {
+                    "id": "b9d6-ad86-5053-d2d8",
+                    "name": "Razorshell Harpoon",
+                    "type": "Ranged",
+                    "range": "18\"",
+                    "attacks": "2",
+                    "hit": "3+",
+                    "wound": "2+",
+                    "rend": "-1",
+                    "damage": "3",
+                    "abilities": [
+                      "Anti‑**^^Monster^^** (+1 Rend)"
+                    ]
+                  },
+                  {
+                    "id": "b864-885c-b24e-9d5c",
+                    "name": "Retarius Net Launcher",
+                    "type": "Ranged",
+                    "range": "18\"",
+                    "attacks": "2",
+                    "hit": "3+",
+                    "wound": "2+",
+                    "rend": "-1",
+                    "damage": "3",
+                    "abilities": [
+                      "Anti‑**^^Cavalry^^** (+1 Rend)"
                     ]
                   }
                 ],
@@ -139314,6 +139496,82 @@
             "ward": null,
             "banishment": null
           },
+          "baseWeaponIds": [
+            "1ebb-28f2-83bc-6ac3"
+          ],
+          "baseAbilityIds": [
+            "2f1e-9a5-dca3-bac8",
+            "be8b-b8e0-cf66-346f"
+          ],
+          "equipmentOptions": [
+            {
+              "id": "7c7d-23f9-7593-d940-0",
+              "name": "Wargear Options",
+              "modelName": "Zoggrok Anvilsmasha",
+              "options": [
+                {
+                  "id": "ward-smashing-choppa-0",
+                  "name": "Ward-smashing Choppa",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "7a6a-eeda-a7a5-5063",
+                      "name": "Ward-smashing Choppa",
+                      "type": "Melee",
+                      "attacks": "2",
+                      "hit": "4+",
+                      "wound": "2+",
+                      "rend": "-2",
+                      "damage": "3",
+                      "abilities": []
+                    }
+                  ],
+                  "abilities": [
+                    {
+                      "id": "ward-smashing-choppa",
+                      "sourceId": "b182-de76-e880-783",
+                      "name": "Ward-smashing Choppa",
+                      "phase": "Passive",
+                      "phaseColor": "red",
+                      "type": "Ability",
+                      "description": "Effect: If an attack made with this unit's **^^Ward-smashing Choppa^^** scores a hit, the target has the **^^Ward‑smashed^^** keyword for the rest of the battle. Ward rolls cannot be made for a **^^Ward‑smashed^^** unit even if this unit has been destroyed.",
+                      "declare": null,
+                      "effect": "If an attack made with this unit's **^^Ward-smashing Choppa^^** scores a hit, the target has the **^^Ward‑smashed^^** keyword for the rest of the battle. Ward rolls cannot be made for a **^^Ward‑smashed^^** unit even if this unit has been destroyed.",
+                      "usedBy": null,
+                      "lore": null,
+                      "unlockCondition": null,
+                      "keywords": [],
+                      "castingValue": null,
+                      "chantingValue": null,
+                      "commandPoints": null,
+                      "resourceCost": null
+                    }
+                  ],
+                  "keywords": []
+                },
+                {
+                  "id": "grunta-tongs-1",
+                  "name": "Grunta-tongs",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "921a-56c0-a711-ad41",
+                      "name": "Grunta-tongs",
+                      "type": "Melee",
+                      "attacks": "4",
+                      "hit": "4+",
+                      "wound": "3+",
+                      "rend": "-",
+                      "damage": "1",
+                      "abilities": []
+                    }
+                  ],
+                  "abilities": [],
+                  "keywords": []
+                }
+              ]
+            }
+          ],
           "weapons": [
             {
               "id": "1ebb-28f2-83bc-6ac3",
@@ -139325,9 +139583,50 @@
               "rend": "-1",
               "damage": "2",
               "abilities": []
+            },
+            {
+              "id": "7a6a-eeda-a7a5-5063",
+              "name": "Ward-smashing Choppa",
+              "type": "Melee",
+              "attacks": "2",
+              "hit": "4+",
+              "wound": "2+",
+              "rend": "-2",
+              "damage": "3",
+              "abilities": []
+            },
+            {
+              "id": "921a-56c0-a711-ad41",
+              "name": "Grunta-tongs",
+              "type": "Melee",
+              "attacks": "4",
+              "hit": "4+",
+              "wound": "3+",
+              "rend": "-",
+              "damage": "1",
+              "abilities": []
             }
           ],
           "abilities": [
+            {
+              "id": "ward-smashing-choppa",
+              "sourceId": "b182-de76-e880-783",
+              "name": "Ward-smashing Choppa",
+              "phase": "Passive",
+              "phaseColor": "red",
+              "type": "Ability",
+              "description": "Effect: If an attack made with this unit's **^^Ward-smashing Choppa^^** scores a hit, the target has the **^^Ward‑smashed^^** keyword for the rest of the battle. Ward rolls cannot be made for a **^^Ward‑smashed^^** unit even if this unit has been destroyed.",
+              "declare": null,
+              "effect": "If an attack made with this unit's **^^Ward-smashing Choppa^^** scores a hit, the target has the **^^Ward‑smashed^^** keyword for the rest of the battle. Ward rolls cannot be made for a **^^Ward‑smashed^^** unit even if this unit has been destroyed.",
+              "usedBy": null,
+              "lore": null,
+              "unlockCondition": null,
+              "keywords": [],
+              "castingValue": null,
+              "chantingValue": null,
+              "commandPoints": null,
+              "resourceCost": null
+            },
             {
               "id": "klonk",
               "sourceId": "2f1e-9a5-dca3-bac8",
@@ -142862,6 +143161,82 @@
                   "ward": null,
                   "banishment": null
                 },
+                "baseWeaponIds": [
+                  "1ebb-28f2-83bc-6ac3"
+                ],
+                "baseAbilityIds": [
+                  "2f1e-9a5-dca3-bac8",
+                  "be8b-b8e0-cf66-346f"
+                ],
+                "equipmentOptions": [
+                  {
+                    "id": "7c7d-23f9-7593-d940-0",
+                    "name": "Wargear Options",
+                    "modelName": "Zoggrok Anvilsmasha",
+                    "options": [
+                      {
+                        "id": "ward-smashing-choppa-0",
+                        "name": "Ward-smashing Choppa",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "7a6a-eeda-a7a5-5063",
+                            "name": "Ward-smashing Choppa",
+                            "type": "Melee",
+                            "attacks": "2",
+                            "hit": "4+",
+                            "wound": "2+",
+                            "rend": "-2",
+                            "damage": "3",
+                            "abilities": []
+                          }
+                        ],
+                        "abilities": [
+                          {
+                            "id": "ward-smashing-choppa",
+                            "sourceId": "b182-de76-e880-783",
+                            "name": "Ward-smashing Choppa",
+                            "phase": "Passive",
+                            "phaseColor": "red",
+                            "type": "Ability",
+                            "description": "Effect: If an attack made with this unit's **^^Ward-smashing Choppa^^** scores a hit, the target has the **^^Ward‑smashed^^** keyword for the rest of the battle. Ward rolls cannot be made for a **^^Ward‑smashed^^** unit even if this unit has been destroyed.",
+                            "declare": null,
+                            "effect": "If an attack made with this unit's **^^Ward-smashing Choppa^^** scores a hit, the target has the **^^Ward‑smashed^^** keyword for the rest of the battle. Ward rolls cannot be made for a **^^Ward‑smashed^^** unit even if this unit has been destroyed.",
+                            "usedBy": null,
+                            "lore": null,
+                            "unlockCondition": null,
+                            "keywords": [],
+                            "castingValue": null,
+                            "chantingValue": null,
+                            "commandPoints": null,
+                            "resourceCost": null
+                          }
+                        ],
+                        "keywords": []
+                      },
+                      {
+                        "id": "grunta-tongs-1",
+                        "name": "Grunta-tongs",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "921a-56c0-a711-ad41",
+                            "name": "Grunta-tongs",
+                            "type": "Melee",
+                            "attacks": "4",
+                            "hit": "4+",
+                            "wound": "3+",
+                            "rend": "-",
+                            "damage": "1",
+                            "abilities": []
+                          }
+                        ],
+                        "abilities": [],
+                        "keywords": []
+                      }
+                    ]
+                  }
+                ],
                 "weapons": [
                   {
                     "id": "1ebb-28f2-83bc-6ac3",
@@ -142873,9 +143248,50 @@
                     "rend": "-1",
                     "damage": "2",
                     "abilities": []
+                  },
+                  {
+                    "id": "7a6a-eeda-a7a5-5063",
+                    "name": "Ward-smashing Choppa",
+                    "type": "Melee",
+                    "attacks": "2",
+                    "hit": "4+",
+                    "wound": "2+",
+                    "rend": "-2",
+                    "damage": "3",
+                    "abilities": []
+                  },
+                  {
+                    "id": "921a-56c0-a711-ad41",
+                    "name": "Grunta-tongs",
+                    "type": "Melee",
+                    "attacks": "4",
+                    "hit": "4+",
+                    "wound": "3+",
+                    "rend": "-",
+                    "damage": "1",
+                    "abilities": []
                   }
                 ],
                 "abilities": [
+                  {
+                    "id": "ward-smashing-choppa",
+                    "sourceId": "b182-de76-e880-783",
+                    "name": "Ward-smashing Choppa",
+                    "phase": "Passive",
+                    "phaseColor": "red",
+                    "type": "Ability",
+                    "description": "Effect: If an attack made with this unit's **^^Ward-smashing Choppa^^** scores a hit, the target has the **^^Ward‑smashed^^** keyword for the rest of the battle. Ward rolls cannot be made for a **^^Ward‑smashed^^** unit even if this unit has been destroyed.",
+                    "declare": null,
+                    "effect": "If an attack made with this unit's **^^Ward-smashing Choppa^^** scores a hit, the target has the **^^Ward‑smashed^^** keyword for the rest of the battle. Ward rolls cannot be made for a **^^Ward‑smashed^^** unit even if this unit has been destroyed.",
+                    "usedBy": null,
+                    "lore": null,
+                    "unlockCondition": null,
+                    "keywords": [],
+                    "castingValue": null,
+                    "chantingValue": null,
+                    "commandPoints": null,
+                    "resourceCost": null
+                  },
                   {
                     "id": "klonk",
                     "sourceId": "2f1e-9a5-dca3-bac8",
@@ -151933,6 +152349,82 @@
                   "ward": null,
                   "banishment": null
                 },
+                "baseWeaponIds": [
+                  "1ebb-28f2-83bc-6ac3"
+                ],
+                "baseAbilityIds": [
+                  "2f1e-9a5-dca3-bac8",
+                  "be8b-b8e0-cf66-346f"
+                ],
+                "equipmentOptions": [
+                  {
+                    "id": "7c7d-23f9-7593-d940-0",
+                    "name": "Wargear Options",
+                    "modelName": "Zoggrok Anvilsmasha",
+                    "options": [
+                      {
+                        "id": "ward-smashing-choppa-0",
+                        "name": "Ward-smashing Choppa",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "7a6a-eeda-a7a5-5063",
+                            "name": "Ward-smashing Choppa",
+                            "type": "Melee",
+                            "attacks": "2",
+                            "hit": "4+",
+                            "wound": "2+",
+                            "rend": "-2",
+                            "damage": "3",
+                            "abilities": []
+                          }
+                        ],
+                        "abilities": [
+                          {
+                            "id": "ward-smashing-choppa",
+                            "sourceId": "b182-de76-e880-783",
+                            "name": "Ward-smashing Choppa",
+                            "phase": "Passive",
+                            "phaseColor": "red",
+                            "type": "Ability",
+                            "description": "Effect: If an attack made with this unit's **^^Ward-smashing Choppa^^** scores a hit, the target has the **^^Ward‑smashed^^** keyword for the rest of the battle. Ward rolls cannot be made for a **^^Ward‑smashed^^** unit even if this unit has been destroyed.",
+                            "declare": null,
+                            "effect": "If an attack made with this unit's **^^Ward-smashing Choppa^^** scores a hit, the target has the **^^Ward‑smashed^^** keyword for the rest of the battle. Ward rolls cannot be made for a **^^Ward‑smashed^^** unit even if this unit has been destroyed.",
+                            "usedBy": null,
+                            "lore": null,
+                            "unlockCondition": null,
+                            "keywords": [],
+                            "castingValue": null,
+                            "chantingValue": null,
+                            "commandPoints": null,
+                            "resourceCost": null
+                          }
+                        ],
+                        "keywords": []
+                      },
+                      {
+                        "id": "grunta-tongs-1",
+                        "name": "Grunta-tongs",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "921a-56c0-a711-ad41",
+                            "name": "Grunta-tongs",
+                            "type": "Melee",
+                            "attacks": "4",
+                            "hit": "4+",
+                            "wound": "3+",
+                            "rend": "-",
+                            "damage": "1",
+                            "abilities": []
+                          }
+                        ],
+                        "abilities": [],
+                        "keywords": []
+                      }
+                    ]
+                  }
+                ],
                 "weapons": [
                   {
                     "id": "1ebb-28f2-83bc-6ac3",
@@ -151944,9 +152436,50 @@
                     "rend": "-1",
                     "damage": "2",
                     "abilities": []
+                  },
+                  {
+                    "id": "7a6a-eeda-a7a5-5063",
+                    "name": "Ward-smashing Choppa",
+                    "type": "Melee",
+                    "attacks": "2",
+                    "hit": "4+",
+                    "wound": "2+",
+                    "rend": "-2",
+                    "damage": "3",
+                    "abilities": []
+                  },
+                  {
+                    "id": "921a-56c0-a711-ad41",
+                    "name": "Grunta-tongs",
+                    "type": "Melee",
+                    "attacks": "4",
+                    "hit": "4+",
+                    "wound": "3+",
+                    "rend": "-",
+                    "damage": "1",
+                    "abilities": []
                   }
                 ],
                 "abilities": [
+                  {
+                    "id": "ward-smashing-choppa",
+                    "sourceId": "b182-de76-e880-783",
+                    "name": "Ward-smashing Choppa",
+                    "phase": "Passive",
+                    "phaseColor": "red",
+                    "type": "Ability",
+                    "description": "Effect: If an attack made with this unit's **^^Ward-smashing Choppa^^** scores a hit, the target has the **^^Ward‑smashed^^** keyword for the rest of the battle. Ward rolls cannot be made for a **^^Ward‑smashed^^** unit even if this unit has been destroyed.",
+                    "declare": null,
+                    "effect": "If an attack made with this unit's **^^Ward-smashing Choppa^^** scores a hit, the target has the **^^Ward‑smashed^^** keyword for the rest of the battle. Ward rolls cannot be made for a **^^Ward‑smashed^^** unit even if this unit has been destroyed.",
+                    "usedBy": null,
+                    "lore": null,
+                    "unlockCondition": null,
+                    "keywords": [],
+                    "castingValue": null,
+                    "chantingValue": null,
+                    "commandPoints": null,
+                    "resourceCost": null
+                  },
                   {
                     "id": "klonk",
                     "sourceId": "2f1e-9a5-dca3-bac8",
@@ -169052,6 +169585,82 @@
                   "ward": null,
                   "banishment": null
                 },
+                "baseWeaponIds": [
+                  "1ebb-28f2-83bc-6ac3"
+                ],
+                "baseAbilityIds": [
+                  "2f1e-9a5-dca3-bac8",
+                  "be8b-b8e0-cf66-346f"
+                ],
+                "equipmentOptions": [
+                  {
+                    "id": "7c7d-23f9-7593-d940-0",
+                    "name": "Wargear Options",
+                    "modelName": "Zoggrok Anvilsmasha",
+                    "options": [
+                      {
+                        "id": "ward-smashing-choppa-0",
+                        "name": "Ward-smashing Choppa",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "7a6a-eeda-a7a5-5063",
+                            "name": "Ward-smashing Choppa",
+                            "type": "Melee",
+                            "attacks": "2",
+                            "hit": "4+",
+                            "wound": "2+",
+                            "rend": "-2",
+                            "damage": "3",
+                            "abilities": []
+                          }
+                        ],
+                        "abilities": [
+                          {
+                            "id": "ward-smashing-choppa",
+                            "sourceId": "b182-de76-e880-783",
+                            "name": "Ward-smashing Choppa",
+                            "phase": "Passive",
+                            "phaseColor": "red",
+                            "type": "Ability",
+                            "description": "Effect: If an attack made with this unit's **^^Ward-smashing Choppa^^** scores a hit, the target has the **^^Ward‑smashed^^** keyword for the rest of the battle. Ward rolls cannot be made for a **^^Ward‑smashed^^** unit even if this unit has been destroyed.",
+                            "declare": null,
+                            "effect": "If an attack made with this unit's **^^Ward-smashing Choppa^^** scores a hit, the target has the **^^Ward‑smashed^^** keyword for the rest of the battle. Ward rolls cannot be made for a **^^Ward‑smashed^^** unit even if this unit has been destroyed.",
+                            "usedBy": null,
+                            "lore": null,
+                            "unlockCondition": null,
+                            "keywords": [],
+                            "castingValue": null,
+                            "chantingValue": null,
+                            "commandPoints": null,
+                            "resourceCost": null
+                          }
+                        ],
+                        "keywords": []
+                      },
+                      {
+                        "id": "grunta-tongs-1",
+                        "name": "Grunta-tongs",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "921a-56c0-a711-ad41",
+                            "name": "Grunta-tongs",
+                            "type": "Melee",
+                            "attacks": "4",
+                            "hit": "4+",
+                            "wound": "3+",
+                            "rend": "-",
+                            "damage": "1",
+                            "abilities": []
+                          }
+                        ],
+                        "abilities": [],
+                        "keywords": []
+                      }
+                    ]
+                  }
+                ],
                 "weapons": [
                   {
                     "id": "1ebb-28f2-83bc-6ac3",
@@ -169063,9 +169672,50 @@
                     "rend": "-1",
                     "damage": "2",
                     "abilities": []
+                  },
+                  {
+                    "id": "7a6a-eeda-a7a5-5063",
+                    "name": "Ward-smashing Choppa",
+                    "type": "Melee",
+                    "attacks": "2",
+                    "hit": "4+",
+                    "wound": "2+",
+                    "rend": "-2",
+                    "damage": "3",
+                    "abilities": []
+                  },
+                  {
+                    "id": "921a-56c0-a711-ad41",
+                    "name": "Grunta-tongs",
+                    "type": "Melee",
+                    "attacks": "4",
+                    "hit": "4+",
+                    "wound": "3+",
+                    "rend": "-",
+                    "damage": "1",
+                    "abilities": []
                   }
                 ],
                 "abilities": [
+                  {
+                    "id": "ward-smashing-choppa",
+                    "sourceId": "b182-de76-e880-783",
+                    "name": "Ward-smashing Choppa",
+                    "phase": "Passive",
+                    "phaseColor": "red",
+                    "type": "Ability",
+                    "description": "Effect: If an attack made with this unit's **^^Ward-smashing Choppa^^** scores a hit, the target has the **^^Ward‑smashed^^** keyword for the rest of the battle. Ward rolls cannot be made for a **^^Ward‑smashed^^** unit even if this unit has been destroyed.",
+                    "declare": null,
+                    "effect": "If an attack made with this unit's **^^Ward-smashing Choppa^^** scores a hit, the target has the **^^Ward‑smashed^^** keyword for the rest of the battle. Ward rolls cannot be made for a **^^Ward‑smashed^^** unit even if this unit has been destroyed.",
+                    "usedBy": null,
+                    "lore": null,
+                    "unlockCondition": null,
+                    "keywords": [],
+                    "castingValue": null,
+                    "chantingValue": null,
+                    "commandPoints": null,
+                    "resourceCost": null
+                  },
                   {
                     "id": "klonk",
                     "sourceId": "2f1e-9a5-dca3-bac8",
@@ -215144,6 +215794,90 @@
             "ward": null,
             "banishment": null
           },
+          "baseWeaponIds": [
+            "67f1-776f-68f1-3d93",
+            "0824-cf45-4d2d-18ca",
+            "2903-cab8-7d8a-575f"
+          ],
+          "baseAbilityIds": [
+            "94ff-35a9-27d3-a266",
+            "6fd0-a3a9-ef60-38d8",
+            "4e74-8448-fee5-141f"
+          ],
+          "equipmentOptions": [
+            {
+              "id": "88ae-fed5-d1c4-0a5b-0",
+              "name": "Wargear Options",
+              "modelName": "Huskard on Thundertusk",
+              "options": [
+                {
+                  "id": "chaintrap-0",
+                  "name": "Chaintrap",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "b30e-29cc-ce69-05e7",
+                      "name": "Chaintrap",
+                      "type": "Ranged",
+                      "range": "12\"",
+                      "attacks": "1",
+                      "hit": "4+",
+                      "wound": "3+",
+                      "rend": "-1",
+                      "damage": "3",
+                      "abilities": [
+                        "Anti‑**^^Monster^^** (+1 Rend)"
+                      ]
+                    }
+                  ],
+                  "abilities": [],
+                  "keywords": []
+                },
+                {
+                  "id": "blood-vulture-1",
+                  "name": "Blood Vulture",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "4580-2703-1b1c-ce13",
+                      "name": "Blood Vulture",
+                      "type": "Ranged",
+                      "range": "24\"",
+                      "attacks": "1",
+                      "hit": "2+",
+                      "wound": "3+",
+                      "rend": "-",
+                      "damage": "1",
+                      "abilities": []
+                    }
+                  ],
+                  "abilities": [],
+                  "keywords": []
+                },
+                {
+                  "id": "harpoon-launcher-2",
+                  "name": "Harpoon Launcher",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "ed86-c631-7974-2b3b",
+                      "name": "Harpoon Launcher",
+                      "type": "Ranged",
+                      "range": "18\"",
+                      "attacks": "1",
+                      "hit": "4+",
+                      "wound": "3+",
+                      "rend": "-1",
+                      "damage": "D3",
+                      "abilities": []
+                    }
+                  ],
+                  "abilities": [],
+                  "keywords": []
+                }
+              ]
+            }
+          ],
           "weapons": [
             {
               "id": "67f1-776f-68f1-3d93",
@@ -215182,6 +215916,44 @@
               "wound": "2+",
               "rend": "-",
               "damage": "1",
+              "abilities": []
+            },
+            {
+              "id": "b30e-29cc-ce69-05e7",
+              "name": "Chaintrap",
+              "type": "Ranged",
+              "range": "12\"",
+              "attacks": "1",
+              "hit": "4+",
+              "wound": "3+",
+              "rend": "-1",
+              "damage": "3",
+              "abilities": [
+                "Anti‑**^^Monster^^** (+1 Rend)"
+              ]
+            },
+            {
+              "id": "4580-2703-1b1c-ce13",
+              "name": "Blood Vulture",
+              "type": "Ranged",
+              "range": "24\"",
+              "attacks": "1",
+              "hit": "2+",
+              "wound": "3+",
+              "rend": "-",
+              "damage": "1",
+              "abilities": []
+            },
+            {
+              "id": "ed86-c631-7974-2b3b",
+              "name": "Harpoon Launcher",
+              "type": "Ranged",
+              "range": "18\"",
+              "attacks": "1",
+              "hit": "4+",
+              "wound": "3+",
+              "rend": "-1",
+              "damage": "D3",
               "abilities": []
             }
           ],
@@ -222002,6 +222774,90 @@
                   "ward": null,
                   "banishment": null
                 },
+                "baseWeaponIds": [
+                  "67f1-776f-68f1-3d93",
+                  "0824-cf45-4d2d-18ca",
+                  "2903-cab8-7d8a-575f"
+                ],
+                "baseAbilityIds": [
+                  "94ff-35a9-27d3-a266",
+                  "6fd0-a3a9-ef60-38d8",
+                  "4e74-8448-fee5-141f"
+                ],
+                "equipmentOptions": [
+                  {
+                    "id": "88ae-fed5-d1c4-0a5b-0",
+                    "name": "Wargear Options",
+                    "modelName": "Huskard on Thundertusk",
+                    "options": [
+                      {
+                        "id": "chaintrap-0",
+                        "name": "Chaintrap",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "b30e-29cc-ce69-05e7",
+                            "name": "Chaintrap",
+                            "type": "Ranged",
+                            "range": "12\"",
+                            "attacks": "1",
+                            "hit": "4+",
+                            "wound": "3+",
+                            "rend": "-1",
+                            "damage": "3",
+                            "abilities": [
+                              "Anti‑**^^Monster^^** (+1 Rend)"
+                            ]
+                          }
+                        ],
+                        "abilities": [],
+                        "keywords": []
+                      },
+                      {
+                        "id": "blood-vulture-1",
+                        "name": "Blood Vulture",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "4580-2703-1b1c-ce13",
+                            "name": "Blood Vulture",
+                            "type": "Ranged",
+                            "range": "24\"",
+                            "attacks": "1",
+                            "hit": "2+",
+                            "wound": "3+",
+                            "rend": "-",
+                            "damage": "1",
+                            "abilities": []
+                          }
+                        ],
+                        "abilities": [],
+                        "keywords": []
+                      },
+                      {
+                        "id": "harpoon-launcher-2",
+                        "name": "Harpoon Launcher",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "ed86-c631-7974-2b3b",
+                            "name": "Harpoon Launcher",
+                            "type": "Ranged",
+                            "range": "18\"",
+                            "attacks": "1",
+                            "hit": "4+",
+                            "wound": "3+",
+                            "rend": "-1",
+                            "damage": "D3",
+                            "abilities": []
+                          }
+                        ],
+                        "abilities": [],
+                        "keywords": []
+                      }
+                    ]
+                  }
+                ],
                 "weapons": [
                   {
                     "id": "67f1-776f-68f1-3d93",
@@ -222040,6 +222896,44 @@
                     "wound": "2+",
                     "rend": "-",
                     "damage": "1",
+                    "abilities": []
+                  },
+                  {
+                    "id": "b30e-29cc-ce69-05e7",
+                    "name": "Chaintrap",
+                    "type": "Ranged",
+                    "range": "12\"",
+                    "attacks": "1",
+                    "hit": "4+",
+                    "wound": "3+",
+                    "rend": "-1",
+                    "damage": "3",
+                    "abilities": [
+                      "Anti‑**^^Monster^^** (+1 Rend)"
+                    ]
+                  },
+                  {
+                    "id": "4580-2703-1b1c-ce13",
+                    "name": "Blood Vulture",
+                    "type": "Ranged",
+                    "range": "24\"",
+                    "attacks": "1",
+                    "hit": "2+",
+                    "wound": "3+",
+                    "rend": "-",
+                    "damage": "1",
+                    "abilities": []
+                  },
+                  {
+                    "id": "ed86-c631-7974-2b3b",
+                    "name": "Harpoon Launcher",
+                    "type": "Ranged",
+                    "range": "18\"",
+                    "attacks": "1",
+                    "hit": "4+",
+                    "wound": "3+",
+                    "rend": "-1",
+                    "damage": "D3",
                     "abilities": []
                   }
                 ],
@@ -241240,6 +242134,72 @@
             "ward": null,
             "banishment": null
           },
+          "baseWeaponIds": [
+            "6a60-25e4-9bab-f677",
+            "cb8f-d23d-d5dd-ba19",
+            "215b-d04e-3d8f-fcb6"
+          ],
+          "baseAbilityIds": [
+            "9b43-9dee-6ab5-80f5",
+            "ee1a-e075-6f04-d332",
+            "59ca-546-956d-be61"
+          ],
+          "equipmentOptions": [
+            {
+              "id": "67c3-49ab-f0f1-f757-0",
+              "name": "Wargear Options",
+              "modelName": "Stegadon Chief",
+              "options": [
+                {
+                  "id": "skystreak-bow-0",
+                  "name": "Skystreak Bow",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "b25d-77d4-264e-bc82",
+                      "name": "Skystreak Bow",
+                      "type": "Ranged",
+                      "range": "18\"",
+                      "attacks": "3",
+                      "hit": "3+",
+                      "wound": "3+",
+                      "rend": "-1",
+                      "damage": "2",
+                      "abilities": [
+                        "Anti‑**^^Monster^^** (+1 Rend)"
+                      ]
+                    }
+                  ],
+                  "abilities": [],
+                  "keywords": []
+                },
+                {
+                  "id": "sunfire-throwers-1",
+                  "name": "Sunfire Throwers",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "16d7-7665-b48b-1c49",
+                      "name": "Sunfire Throwers",
+                      "type": "Ranged",
+                      "range": "10\"",
+                      "attacks": "2D6",
+                      "hit": "3+",
+                      "wound": "3+",
+                      "rend": "-",
+                      "damage": "1",
+                      "abilities": [
+                        "Anti‑**^^Infantry^^** (+1 Rend)",
+                        "Crit (2 Hits)"
+                      ]
+                    }
+                  ],
+                  "abilities": [],
+                  "keywords": []
+                }
+              ]
+            }
+          ],
           "weapons": [
             {
               "id": "6a60-25e4-9bab-f677",
@@ -241278,6 +242238,35 @@
               "abilities": [
                 "Charge (+1 Damage)",
                 "Companion"
+              ]
+            },
+            {
+              "id": "b25d-77d4-264e-bc82",
+              "name": "Skystreak Bow",
+              "type": "Ranged",
+              "range": "18\"",
+              "attacks": "3",
+              "hit": "3+",
+              "wound": "3+",
+              "rend": "-1",
+              "damage": "2",
+              "abilities": [
+                "Anti‑**^^Monster^^** (+1 Rend)"
+              ]
+            },
+            {
+              "id": "16d7-7665-b48b-1c49",
+              "name": "Sunfire Throwers",
+              "type": "Ranged",
+              "range": "10\"",
+              "attacks": "2D6",
+              "hit": "3+",
+              "wound": "3+",
+              "rend": "-",
+              "damage": "1",
+              "abilities": [
+                "Anti‑**^^Infantry^^** (+1 Rend)",
+                "Crit (2 Hits)"
               ]
             }
           ],
@@ -243851,6 +244840,70 @@
             "ward": null,
             "banishment": null
           },
+          "baseWeaponIds": [
+            "c052-1fd8-d9d9-38a1",
+            "bda-44bc-97b8-73fa"
+          ],
+          "baseAbilityIds": [
+            "358a-1736-e974-6cba",
+            "4c43-37d0-2e9a-7204"
+          ],
+          "equipmentOptions": [
+            {
+              "id": "2b76-ff44-d61c-59f4-0",
+              "name": "Wargear Options",
+              "modelName": "Stegadon",
+              "options": [
+                {
+                  "id": "skystreak-bow-0",
+                  "name": "Skystreak Bow",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "772a-cfb-40ad-ff92",
+                      "name": "Skystreak Bow",
+                      "type": "Ranged",
+                      "range": "18\"",
+                      "attacks": "3",
+                      "hit": "3+",
+                      "wound": "3+",
+                      "rend": "-1",
+                      "damage": "2",
+                      "abilities": [
+                        "Anti‑**^^Monster^^** (+1 Rend)"
+                      ]
+                    }
+                  ],
+                  "abilities": [],
+                  "keywords": []
+                },
+                {
+                  "id": "sunfire-throwers-1",
+                  "name": "Sunfire Throwers",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "4df-18eb-1684-46b4",
+                      "name": "Sunfire Throwers",
+                      "type": "Ranged",
+                      "range": "10\"",
+                      "attacks": "2D6",
+                      "hit": "3+",
+                      "wound": "3+",
+                      "rend": "-",
+                      "damage": "1",
+                      "abilities": [
+                        "Anti‑**^^Infantry^^** (+1 Rend)",
+                        "Crit (2 Hits)"
+                      ]
+                    }
+                  ],
+                  "abilities": [],
+                  "keywords": []
+                }
+              ]
+            }
+          ],
           "weapons": [
             {
               "id": "c052-1fd8-d9d9-38a1",
@@ -243878,6 +244931,35 @@
               "damage": "1",
               "abilities": [
                 "Shoot in Combat"
+              ]
+            },
+            {
+              "id": "772a-cfb-40ad-ff92",
+              "name": "Skystreak Bow",
+              "type": "Ranged",
+              "range": "18\"",
+              "attacks": "3",
+              "hit": "3+",
+              "wound": "3+",
+              "rend": "-1",
+              "damage": "2",
+              "abilities": [
+                "Anti‑**^^Monster^^** (+1 Rend)"
+              ]
+            },
+            {
+              "id": "4df-18eb-1684-46b4",
+              "name": "Sunfire Throwers",
+              "type": "Ranged",
+              "range": "10\"",
+              "attacks": "2D6",
+              "hit": "3+",
+              "wound": "3+",
+              "rend": "-",
+              "damage": "1",
+              "abilities": [
+                "Anti‑**^^Infantry^^** (+1 Rend)",
+                "Crit (2 Hits)"
               ]
             }
           ],
@@ -251704,8 +252786,379 @@
             "ward": null,
             "banishment": null
           },
-          "weapons": [],
-          "abilities": [],
+          "baseWeaponIds": [],
+          "baseAbilityIds": [],
+          "equipmentOptions": [
+            {
+              "id": "f9a9-20a5-7e89-5906-0",
+              "name": "Wargear Options",
+              "modelName": "Stormfiend A",
+              "options": [
+                {
+                  "id": "ratling-cannons-and-clubbing-blows-0",
+                  "name": "Ratling Cannons and Clubbing Blows",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "a878-eaf7-985-b770",
+                      "name": "Ratling Cannons",
+                      "type": "Ranged",
+                      "range": "15\"",
+                      "attacks": "3D6",
+                      "hit": "4+",
+                      "wound": "3+",
+                      "rend": "-1",
+                      "damage": "1",
+                      "abilities": []
+                    },
+                    {
+                      "id": "603b-3b61-d951-7c78",
+                      "name": "Clubbing Blows",
+                      "type": "Melee",
+                      "attacks": "3",
+                      "hit": "4+",
+                      "wound": "2+",
+                      "rend": "-",
+                      "damage": "2",
+                      "abilities": []
+                    }
+                  ],
+                  "abilities": [],
+                  "keywords": []
+                },
+                {
+                  "id": "grinderfists-1",
+                  "name": "Grinderfists",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "42f2-2197-f92a-6b62",
+                      "name": "Grinderfists",
+                      "type": "Melee",
+                      "attacks": "4",
+                      "hit": "4+",
+                      "wound": "2+",
+                      "rend": "-2",
+                      "damage": "2",
+                      "abilities": []
+                    }
+                  ],
+                  "abilities": [
+                    {
+                      "id": "grinderfist-tunnellers",
+                      "sourceId": "365f-f8ed-3a29-ba64",
+                      "name": "Grinderfist Tunnellers",
+                      "phase": "Once Per Turn (Army), Any Movement Phase",
+                      "phaseColor": "gray",
+                      "type": "Ability",
+                      "description": "Declare: Pick this unit if it is **in the tunnels below** and includes any models armed with **Grinderfists**.\n\nEffect: Set up this unit anywhere on the battlefield more than 9\" from all enemy units.",
+                      "declare": "Pick this unit if it is **in the tunnels below** and includes any models armed with **Grinderfists**.",
+                      "effect": "Set up this unit anywhere on the battlefield more than 9\" from all enemy units.",
+                      "usedBy": null,
+                      "lore": null,
+                      "unlockCondition": null,
+                      "keywords": [],
+                      "castingValue": null,
+                      "chantingValue": null,
+                      "commandPoints": null,
+                      "resourceCost": null
+                    }
+                  ],
+                  "keywords": []
+                }
+              ]
+            },
+            {
+              "id": "9e5a-5612-fa01-28b2-0",
+              "name": "Wargear Options",
+              "modelName": "Stormfiend B",
+              "options": [
+                {
+                  "id": "warpfire-projectors-and-clubbing-blows-0",
+                  "name": "Warpfire Projectors and Clubbing Blows",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "5dec-9dec-bdda-6cbe",
+                      "name": "Warpfire Projectors",
+                      "type": "Ranged",
+                      "range": "10\"",
+                      "attacks": "2D6",
+                      "hit": "2+",
+                      "wound": "4+",
+                      "rend": "-2",
+                      "damage": "1",
+                      "abilities": [
+                        "Shoot in Combat"
+                      ]
+                    },
+                    {
+                      "id": "c7a8-57b7-ca90-5d13",
+                      "name": "Clubbing Blows",
+                      "type": "Melee",
+                      "attacks": "3",
+                      "hit": "4+",
+                      "wound": "2+",
+                      "rend": "-",
+                      "damage": "2",
+                      "abilities": []
+                    }
+                  ],
+                  "abilities": [],
+                  "keywords": []
+                },
+                {
+                  "id": "windlaunchers-and-clubbing-blows-1",
+                  "name": "Windlaunchers and Clubbing Blows",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "fa82-22f4-6611-6700",
+                      "name": "Windlaunchers",
+                      "type": "Ranged",
+                      "range": "15\"",
+                      "attacks": "3",
+                      "hit": "4+",
+                      "wound": "3+",
+                      "rend": "-2",
+                      "damage": "D3",
+                      "abilities": []
+                    },
+                    {
+                      "id": "f671-3b62-df3a-314e",
+                      "name": "Clubbing Blows",
+                      "type": "Melee",
+                      "attacks": "3",
+                      "hit": "4+",
+                      "wound": "2+",
+                      "rend": "-",
+                      "damage": "2",
+                      "abilities": []
+                    }
+                  ],
+                  "abilities": [],
+                  "keywords": []
+                }
+              ]
+            },
+            {
+              "id": "30a8-11c9-fa14-7583-0",
+              "name": "Wargear Options",
+              "modelName": "Stormfiend C",
+              "options": [
+                {
+                  "id": "doomflayer-gauntlets-0",
+                  "name": "Doomflayer Gauntlets",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "20b7-6c95-8bac-6f12",
+                      "name": "Doomflayer Gauntlets",
+                      "type": "Melee",
+                      "attacks": "5",
+                      "hit": "4+",
+                      "wound": "2+",
+                      "rend": "-2",
+                      "damage": "D3",
+                      "abilities": [
+                        "Charge (+1 Damage)"
+                      ]
+                    }
+                  ],
+                  "abilities": [],
+                  "keywords": []
+                },
+                {
+                  "id": "shock-gauntlets-1",
+                  "name": "Shock Gauntlets",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "ee41-2fac-f7c0-34f5",
+                      "name": "Shock Gauntlets",
+                      "type": "Melee",
+                      "attacks": "4",
+                      "hit": "4+",
+                      "wound": "2+",
+                      "rend": "-1",
+                      "damage": "2",
+                      "abilities": []
+                    }
+                  ],
+                  "abilities": [
+                    {
+                      "id": "shock-gauntlets",
+                      "sourceId": "e3a0-6b39-3a94-505c",
+                      "name": "Shock Gauntlets",
+                      "phase": "Passive",
+                      "phaseColor": "red",
+                      "type": "Ability",
+                      "description": "Effect: Each time an attack made with this unit's **Shock Gauntlets** scores a critical hit, that attack scores D6 hits on the target unit instead of 1. Make a wound roll for each hit.",
+                      "declare": null,
+                      "effect": "Each time an attack made with this unit's **Shock Gauntlets** scores a critical hit, that attack scores D6 hits on the target unit instead of 1. Make a wound roll for each hit.",
+                      "usedBy": null,
+                      "lore": null,
+                      "unlockCondition": null,
+                      "keywords": [],
+                      "castingValue": null,
+                      "chantingValue": null,
+                      "commandPoints": null,
+                      "resourceCost": null
+                    }
+                  ],
+                  "keywords": []
+                }
+              ]
+            }
+          ],
+          "weapons": [
+            {
+              "id": "a878-eaf7-985-b770",
+              "name": "Ratling Cannons",
+              "type": "Ranged",
+              "range": "15\"",
+              "attacks": "3D6",
+              "hit": "4+",
+              "wound": "3+",
+              "rend": "-1",
+              "damage": "1",
+              "abilities": []
+            },
+            {
+              "id": "603b-3b61-d951-7c78",
+              "name": "Clubbing Blows",
+              "type": "Melee",
+              "attacks": "3",
+              "hit": "4+",
+              "wound": "2+",
+              "rend": "-",
+              "damage": "2",
+              "abilities": []
+            },
+            {
+              "id": "42f2-2197-f92a-6b62",
+              "name": "Grinderfists",
+              "type": "Melee",
+              "attacks": "4",
+              "hit": "4+",
+              "wound": "2+",
+              "rend": "-2",
+              "damage": "2",
+              "abilities": []
+            },
+            {
+              "id": "5dec-9dec-bdda-6cbe",
+              "name": "Warpfire Projectors",
+              "type": "Ranged",
+              "range": "10\"",
+              "attacks": "2D6",
+              "hit": "2+",
+              "wound": "4+",
+              "rend": "-2",
+              "damage": "1",
+              "abilities": [
+                "Shoot in Combat"
+              ]
+            },
+            {
+              "id": "c7a8-57b7-ca90-5d13",
+              "name": "Clubbing Blows",
+              "type": "Melee",
+              "attacks": "3",
+              "hit": "4+",
+              "wound": "2+",
+              "rend": "-",
+              "damage": "2",
+              "abilities": []
+            },
+            {
+              "id": "fa82-22f4-6611-6700",
+              "name": "Windlaunchers",
+              "type": "Ranged",
+              "range": "15\"",
+              "attacks": "3",
+              "hit": "4+",
+              "wound": "3+",
+              "rend": "-2",
+              "damage": "D3",
+              "abilities": []
+            },
+            {
+              "id": "f671-3b62-df3a-314e",
+              "name": "Clubbing Blows",
+              "type": "Melee",
+              "attacks": "3",
+              "hit": "4+",
+              "wound": "2+",
+              "rend": "-",
+              "damage": "2",
+              "abilities": []
+            },
+            {
+              "id": "20b7-6c95-8bac-6f12",
+              "name": "Doomflayer Gauntlets",
+              "type": "Melee",
+              "attacks": "5",
+              "hit": "4+",
+              "wound": "2+",
+              "rend": "-2",
+              "damage": "D3",
+              "abilities": [
+                "Charge (+1 Damage)"
+              ]
+            },
+            {
+              "id": "ee41-2fac-f7c0-34f5",
+              "name": "Shock Gauntlets",
+              "type": "Melee",
+              "attacks": "4",
+              "hit": "4+",
+              "wound": "2+",
+              "rend": "-1",
+              "damage": "2",
+              "abilities": []
+            }
+          ],
+          "abilities": [
+            {
+              "id": "grinderfist-tunnellers",
+              "sourceId": "365f-f8ed-3a29-ba64",
+              "name": "Grinderfist Tunnellers",
+              "phase": "Once Per Turn (Army), Any Movement Phase",
+              "phaseColor": "gray",
+              "type": "Ability",
+              "description": "Declare: Pick this unit if it is **in the tunnels below** and includes any models armed with **Grinderfists**.\n\nEffect: Set up this unit anywhere on the battlefield more than 9\" from all enemy units.",
+              "declare": "Pick this unit if it is **in the tunnels below** and includes any models armed with **Grinderfists**.",
+              "effect": "Set up this unit anywhere on the battlefield more than 9\" from all enemy units.",
+              "usedBy": null,
+              "lore": null,
+              "unlockCondition": null,
+              "keywords": [],
+              "castingValue": null,
+              "chantingValue": null,
+              "commandPoints": null,
+              "resourceCost": null
+            },
+            {
+              "id": "shock-gauntlets",
+              "sourceId": "e3a0-6b39-3a94-505c",
+              "name": "Shock Gauntlets",
+              "phase": "Passive",
+              "phaseColor": "red",
+              "type": "Ability",
+              "description": "Effect: Each time an attack made with this unit's **Shock Gauntlets** scores a critical hit, that attack scores D6 hits on the target unit instead of 1. Make a wound roll for each hit.",
+              "declare": null,
+              "effect": "Each time an attack made with this unit's **Shock Gauntlets** scores a critical hit, that attack scores D6 hits on the target unit instead of 1. Make a wound roll for each hit.",
+              "usedBy": null,
+              "lore": null,
+              "unlockCondition": null,
+              "keywords": [],
+              "castingValue": null,
+              "chantingValue": null,
+              "commandPoints": null,
+              "resourceCost": null
+            }
+          ],
           "keywords": [
             "SKAVEN",
             "CHAOS",
@@ -255211,8 +256664,379 @@
                   "ward": null,
                   "banishment": null
                 },
-                "weapons": [],
-                "abilities": [],
+                "baseWeaponIds": [],
+                "baseAbilityIds": [],
+                "equipmentOptions": [
+                  {
+                    "id": "f9a9-20a5-7e89-5906-0",
+                    "name": "Wargear Options",
+                    "modelName": "Stormfiend A",
+                    "options": [
+                      {
+                        "id": "ratling-cannons-and-clubbing-blows-0",
+                        "name": "Ratling Cannons and Clubbing Blows",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "a878-eaf7-985-b770",
+                            "name": "Ratling Cannons",
+                            "type": "Ranged",
+                            "range": "15\"",
+                            "attacks": "3D6",
+                            "hit": "4+",
+                            "wound": "3+",
+                            "rend": "-1",
+                            "damage": "1",
+                            "abilities": []
+                          },
+                          {
+                            "id": "603b-3b61-d951-7c78",
+                            "name": "Clubbing Blows",
+                            "type": "Melee",
+                            "attacks": "3",
+                            "hit": "4+",
+                            "wound": "2+",
+                            "rend": "-",
+                            "damage": "2",
+                            "abilities": []
+                          }
+                        ],
+                        "abilities": [],
+                        "keywords": []
+                      },
+                      {
+                        "id": "grinderfists-1",
+                        "name": "Grinderfists",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "42f2-2197-f92a-6b62",
+                            "name": "Grinderfists",
+                            "type": "Melee",
+                            "attacks": "4",
+                            "hit": "4+",
+                            "wound": "2+",
+                            "rend": "-2",
+                            "damage": "2",
+                            "abilities": []
+                          }
+                        ],
+                        "abilities": [
+                          {
+                            "id": "grinderfist-tunnellers",
+                            "sourceId": "365f-f8ed-3a29-ba64",
+                            "name": "Grinderfist Tunnellers",
+                            "phase": "Once Per Turn (Army), Any Movement Phase",
+                            "phaseColor": "gray",
+                            "type": "Ability",
+                            "description": "Declare: Pick this unit if it is **in the tunnels below** and includes any models armed with **Grinderfists**.\n\nEffect: Set up this unit anywhere on the battlefield more than 9\" from all enemy units.",
+                            "declare": "Pick this unit if it is **in the tunnels below** and includes any models armed with **Grinderfists**.",
+                            "effect": "Set up this unit anywhere on the battlefield more than 9\" from all enemy units.",
+                            "usedBy": null,
+                            "lore": null,
+                            "unlockCondition": null,
+                            "keywords": [],
+                            "castingValue": null,
+                            "chantingValue": null,
+                            "commandPoints": null,
+                            "resourceCost": null
+                          }
+                        ],
+                        "keywords": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "9e5a-5612-fa01-28b2-0",
+                    "name": "Wargear Options",
+                    "modelName": "Stormfiend B",
+                    "options": [
+                      {
+                        "id": "warpfire-projectors-and-clubbing-blows-0",
+                        "name": "Warpfire Projectors and Clubbing Blows",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "5dec-9dec-bdda-6cbe",
+                            "name": "Warpfire Projectors",
+                            "type": "Ranged",
+                            "range": "10\"",
+                            "attacks": "2D6",
+                            "hit": "2+",
+                            "wound": "4+",
+                            "rend": "-2",
+                            "damage": "1",
+                            "abilities": [
+                              "Shoot in Combat"
+                            ]
+                          },
+                          {
+                            "id": "c7a8-57b7-ca90-5d13",
+                            "name": "Clubbing Blows",
+                            "type": "Melee",
+                            "attacks": "3",
+                            "hit": "4+",
+                            "wound": "2+",
+                            "rend": "-",
+                            "damage": "2",
+                            "abilities": []
+                          }
+                        ],
+                        "abilities": [],
+                        "keywords": []
+                      },
+                      {
+                        "id": "windlaunchers-and-clubbing-blows-1",
+                        "name": "Windlaunchers and Clubbing Blows",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "fa82-22f4-6611-6700",
+                            "name": "Windlaunchers",
+                            "type": "Ranged",
+                            "range": "15\"",
+                            "attacks": "3",
+                            "hit": "4+",
+                            "wound": "3+",
+                            "rend": "-2",
+                            "damage": "D3",
+                            "abilities": []
+                          },
+                          {
+                            "id": "f671-3b62-df3a-314e",
+                            "name": "Clubbing Blows",
+                            "type": "Melee",
+                            "attacks": "3",
+                            "hit": "4+",
+                            "wound": "2+",
+                            "rend": "-",
+                            "damage": "2",
+                            "abilities": []
+                          }
+                        ],
+                        "abilities": [],
+                        "keywords": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "30a8-11c9-fa14-7583-0",
+                    "name": "Wargear Options",
+                    "modelName": "Stormfiend C",
+                    "options": [
+                      {
+                        "id": "doomflayer-gauntlets-0",
+                        "name": "Doomflayer Gauntlets",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "20b7-6c95-8bac-6f12",
+                            "name": "Doomflayer Gauntlets",
+                            "type": "Melee",
+                            "attacks": "5",
+                            "hit": "4+",
+                            "wound": "2+",
+                            "rend": "-2",
+                            "damage": "D3",
+                            "abilities": [
+                              "Charge (+1 Damage)"
+                            ]
+                          }
+                        ],
+                        "abilities": [],
+                        "keywords": []
+                      },
+                      {
+                        "id": "shock-gauntlets-1",
+                        "name": "Shock Gauntlets",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "ee41-2fac-f7c0-34f5",
+                            "name": "Shock Gauntlets",
+                            "type": "Melee",
+                            "attacks": "4",
+                            "hit": "4+",
+                            "wound": "2+",
+                            "rend": "-1",
+                            "damage": "2",
+                            "abilities": []
+                          }
+                        ],
+                        "abilities": [
+                          {
+                            "id": "shock-gauntlets",
+                            "sourceId": "e3a0-6b39-3a94-505c",
+                            "name": "Shock Gauntlets",
+                            "phase": "Passive",
+                            "phaseColor": "red",
+                            "type": "Ability",
+                            "description": "Effect: Each time an attack made with this unit's **Shock Gauntlets** scores a critical hit, that attack scores D6 hits on the target unit instead of 1. Make a wound roll for each hit.",
+                            "declare": null,
+                            "effect": "Each time an attack made with this unit's **Shock Gauntlets** scores a critical hit, that attack scores D6 hits on the target unit instead of 1. Make a wound roll for each hit.",
+                            "usedBy": null,
+                            "lore": null,
+                            "unlockCondition": null,
+                            "keywords": [],
+                            "castingValue": null,
+                            "chantingValue": null,
+                            "commandPoints": null,
+                            "resourceCost": null
+                          }
+                        ],
+                        "keywords": []
+                      }
+                    ]
+                  }
+                ],
+                "weapons": [
+                  {
+                    "id": "a878-eaf7-985-b770",
+                    "name": "Ratling Cannons",
+                    "type": "Ranged",
+                    "range": "15\"",
+                    "attacks": "3D6",
+                    "hit": "4+",
+                    "wound": "3+",
+                    "rend": "-1",
+                    "damage": "1",
+                    "abilities": []
+                  },
+                  {
+                    "id": "603b-3b61-d951-7c78",
+                    "name": "Clubbing Blows",
+                    "type": "Melee",
+                    "attacks": "3",
+                    "hit": "4+",
+                    "wound": "2+",
+                    "rend": "-",
+                    "damage": "2",
+                    "abilities": []
+                  },
+                  {
+                    "id": "42f2-2197-f92a-6b62",
+                    "name": "Grinderfists",
+                    "type": "Melee",
+                    "attacks": "4",
+                    "hit": "4+",
+                    "wound": "2+",
+                    "rend": "-2",
+                    "damage": "2",
+                    "abilities": []
+                  },
+                  {
+                    "id": "5dec-9dec-bdda-6cbe",
+                    "name": "Warpfire Projectors",
+                    "type": "Ranged",
+                    "range": "10\"",
+                    "attacks": "2D6",
+                    "hit": "2+",
+                    "wound": "4+",
+                    "rend": "-2",
+                    "damage": "1",
+                    "abilities": [
+                      "Shoot in Combat"
+                    ]
+                  },
+                  {
+                    "id": "c7a8-57b7-ca90-5d13",
+                    "name": "Clubbing Blows",
+                    "type": "Melee",
+                    "attacks": "3",
+                    "hit": "4+",
+                    "wound": "2+",
+                    "rend": "-",
+                    "damage": "2",
+                    "abilities": []
+                  },
+                  {
+                    "id": "fa82-22f4-6611-6700",
+                    "name": "Windlaunchers",
+                    "type": "Ranged",
+                    "range": "15\"",
+                    "attacks": "3",
+                    "hit": "4+",
+                    "wound": "3+",
+                    "rend": "-2",
+                    "damage": "D3",
+                    "abilities": []
+                  },
+                  {
+                    "id": "f671-3b62-df3a-314e",
+                    "name": "Clubbing Blows",
+                    "type": "Melee",
+                    "attacks": "3",
+                    "hit": "4+",
+                    "wound": "2+",
+                    "rend": "-",
+                    "damage": "2",
+                    "abilities": []
+                  },
+                  {
+                    "id": "20b7-6c95-8bac-6f12",
+                    "name": "Doomflayer Gauntlets",
+                    "type": "Melee",
+                    "attacks": "5",
+                    "hit": "4+",
+                    "wound": "2+",
+                    "rend": "-2",
+                    "damage": "D3",
+                    "abilities": [
+                      "Charge (+1 Damage)"
+                    ]
+                  },
+                  {
+                    "id": "ee41-2fac-f7c0-34f5",
+                    "name": "Shock Gauntlets",
+                    "type": "Melee",
+                    "attacks": "4",
+                    "hit": "4+",
+                    "wound": "2+",
+                    "rend": "-1",
+                    "damage": "2",
+                    "abilities": []
+                  }
+                ],
+                "abilities": [
+                  {
+                    "id": "grinderfist-tunnellers",
+                    "sourceId": "365f-f8ed-3a29-ba64",
+                    "name": "Grinderfist Tunnellers",
+                    "phase": "Once Per Turn (Army), Any Movement Phase",
+                    "phaseColor": "gray",
+                    "type": "Ability",
+                    "description": "Declare: Pick this unit if it is **in the tunnels below** and includes any models armed with **Grinderfists**.\n\nEffect: Set up this unit anywhere on the battlefield more than 9\" from all enemy units.",
+                    "declare": "Pick this unit if it is **in the tunnels below** and includes any models armed with **Grinderfists**.",
+                    "effect": "Set up this unit anywhere on the battlefield more than 9\" from all enemy units.",
+                    "usedBy": null,
+                    "lore": null,
+                    "unlockCondition": null,
+                    "keywords": [],
+                    "castingValue": null,
+                    "chantingValue": null,
+                    "commandPoints": null,
+                    "resourceCost": null
+                  },
+                  {
+                    "id": "shock-gauntlets",
+                    "sourceId": "e3a0-6b39-3a94-505c",
+                    "name": "Shock Gauntlets",
+                    "phase": "Passive",
+                    "phaseColor": "red",
+                    "type": "Ability",
+                    "description": "Effect: Each time an attack made with this unit's **Shock Gauntlets** scores a critical hit, that attack scores D6 hits on the target unit instead of 1. Make a wound roll for each hit.",
+                    "declare": null,
+                    "effect": "Each time an attack made with this unit's **Shock Gauntlets** scores a critical hit, that attack scores D6 hits on the target unit instead of 1. Make a wound roll for each hit.",
+                    "usedBy": null,
+                    "lore": null,
+                    "unlockCondition": null,
+                    "keywords": [],
+                    "castingValue": null,
+                    "chantingValue": null,
+                    "commandPoints": null,
+                    "resourceCost": null
+                  }
+                ],
                 "keywords": [
                   "SKAVEN",
                   "CHAOS",
@@ -258255,8 +260079,379 @@
                   "ward": null,
                   "banishment": null
                 },
-                "weapons": [],
-                "abilities": [],
+                "baseWeaponIds": [],
+                "baseAbilityIds": [],
+                "equipmentOptions": [
+                  {
+                    "id": "f9a9-20a5-7e89-5906-0",
+                    "name": "Wargear Options",
+                    "modelName": "Stormfiend A",
+                    "options": [
+                      {
+                        "id": "ratling-cannons-and-clubbing-blows-0",
+                        "name": "Ratling Cannons and Clubbing Blows",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "a878-eaf7-985-b770",
+                            "name": "Ratling Cannons",
+                            "type": "Ranged",
+                            "range": "15\"",
+                            "attacks": "3D6",
+                            "hit": "4+",
+                            "wound": "3+",
+                            "rend": "-1",
+                            "damage": "1",
+                            "abilities": []
+                          },
+                          {
+                            "id": "603b-3b61-d951-7c78",
+                            "name": "Clubbing Blows",
+                            "type": "Melee",
+                            "attacks": "3",
+                            "hit": "4+",
+                            "wound": "2+",
+                            "rend": "-",
+                            "damage": "2",
+                            "abilities": []
+                          }
+                        ],
+                        "abilities": [],
+                        "keywords": []
+                      },
+                      {
+                        "id": "grinderfists-1",
+                        "name": "Grinderfists",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "42f2-2197-f92a-6b62",
+                            "name": "Grinderfists",
+                            "type": "Melee",
+                            "attacks": "4",
+                            "hit": "4+",
+                            "wound": "2+",
+                            "rend": "-2",
+                            "damage": "2",
+                            "abilities": []
+                          }
+                        ],
+                        "abilities": [
+                          {
+                            "id": "grinderfist-tunnellers",
+                            "sourceId": "365f-f8ed-3a29-ba64",
+                            "name": "Grinderfist Tunnellers",
+                            "phase": "Once Per Turn (Army), Any Movement Phase",
+                            "phaseColor": "gray",
+                            "type": "Ability",
+                            "description": "Declare: Pick this unit if it is **in the tunnels below** and includes any models armed with **Grinderfists**.\n\nEffect: Set up this unit anywhere on the battlefield more than 9\" from all enemy units.",
+                            "declare": "Pick this unit if it is **in the tunnels below** and includes any models armed with **Grinderfists**.",
+                            "effect": "Set up this unit anywhere on the battlefield more than 9\" from all enemy units.",
+                            "usedBy": null,
+                            "lore": null,
+                            "unlockCondition": null,
+                            "keywords": [],
+                            "castingValue": null,
+                            "chantingValue": null,
+                            "commandPoints": null,
+                            "resourceCost": null
+                          }
+                        ],
+                        "keywords": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "9e5a-5612-fa01-28b2-0",
+                    "name": "Wargear Options",
+                    "modelName": "Stormfiend B",
+                    "options": [
+                      {
+                        "id": "warpfire-projectors-and-clubbing-blows-0",
+                        "name": "Warpfire Projectors and Clubbing Blows",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "5dec-9dec-bdda-6cbe",
+                            "name": "Warpfire Projectors",
+                            "type": "Ranged",
+                            "range": "10\"",
+                            "attacks": "2D6",
+                            "hit": "2+",
+                            "wound": "4+",
+                            "rend": "-2",
+                            "damage": "1",
+                            "abilities": [
+                              "Shoot in Combat"
+                            ]
+                          },
+                          {
+                            "id": "c7a8-57b7-ca90-5d13",
+                            "name": "Clubbing Blows",
+                            "type": "Melee",
+                            "attacks": "3",
+                            "hit": "4+",
+                            "wound": "2+",
+                            "rend": "-",
+                            "damage": "2",
+                            "abilities": []
+                          }
+                        ],
+                        "abilities": [],
+                        "keywords": []
+                      },
+                      {
+                        "id": "windlaunchers-and-clubbing-blows-1",
+                        "name": "Windlaunchers and Clubbing Blows",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "fa82-22f4-6611-6700",
+                            "name": "Windlaunchers",
+                            "type": "Ranged",
+                            "range": "15\"",
+                            "attacks": "3",
+                            "hit": "4+",
+                            "wound": "3+",
+                            "rend": "-2",
+                            "damage": "D3",
+                            "abilities": []
+                          },
+                          {
+                            "id": "f671-3b62-df3a-314e",
+                            "name": "Clubbing Blows",
+                            "type": "Melee",
+                            "attacks": "3",
+                            "hit": "4+",
+                            "wound": "2+",
+                            "rend": "-",
+                            "damage": "2",
+                            "abilities": []
+                          }
+                        ],
+                        "abilities": [],
+                        "keywords": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "30a8-11c9-fa14-7583-0",
+                    "name": "Wargear Options",
+                    "modelName": "Stormfiend C",
+                    "options": [
+                      {
+                        "id": "doomflayer-gauntlets-0",
+                        "name": "Doomflayer Gauntlets",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "20b7-6c95-8bac-6f12",
+                            "name": "Doomflayer Gauntlets",
+                            "type": "Melee",
+                            "attacks": "5",
+                            "hit": "4+",
+                            "wound": "2+",
+                            "rend": "-2",
+                            "damage": "D3",
+                            "abilities": [
+                              "Charge (+1 Damage)"
+                            ]
+                          }
+                        ],
+                        "abilities": [],
+                        "keywords": []
+                      },
+                      {
+                        "id": "shock-gauntlets-1",
+                        "name": "Shock Gauntlets",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "ee41-2fac-f7c0-34f5",
+                            "name": "Shock Gauntlets",
+                            "type": "Melee",
+                            "attacks": "4",
+                            "hit": "4+",
+                            "wound": "2+",
+                            "rend": "-1",
+                            "damage": "2",
+                            "abilities": []
+                          }
+                        ],
+                        "abilities": [
+                          {
+                            "id": "shock-gauntlets",
+                            "sourceId": "e3a0-6b39-3a94-505c",
+                            "name": "Shock Gauntlets",
+                            "phase": "Passive",
+                            "phaseColor": "red",
+                            "type": "Ability",
+                            "description": "Effect: Each time an attack made with this unit's **Shock Gauntlets** scores a critical hit, that attack scores D6 hits on the target unit instead of 1. Make a wound roll for each hit.",
+                            "declare": null,
+                            "effect": "Each time an attack made with this unit's **Shock Gauntlets** scores a critical hit, that attack scores D6 hits on the target unit instead of 1. Make a wound roll for each hit.",
+                            "usedBy": null,
+                            "lore": null,
+                            "unlockCondition": null,
+                            "keywords": [],
+                            "castingValue": null,
+                            "chantingValue": null,
+                            "commandPoints": null,
+                            "resourceCost": null
+                          }
+                        ],
+                        "keywords": []
+                      }
+                    ]
+                  }
+                ],
+                "weapons": [
+                  {
+                    "id": "a878-eaf7-985-b770",
+                    "name": "Ratling Cannons",
+                    "type": "Ranged",
+                    "range": "15\"",
+                    "attacks": "3D6",
+                    "hit": "4+",
+                    "wound": "3+",
+                    "rend": "-1",
+                    "damage": "1",
+                    "abilities": []
+                  },
+                  {
+                    "id": "603b-3b61-d951-7c78",
+                    "name": "Clubbing Blows",
+                    "type": "Melee",
+                    "attacks": "3",
+                    "hit": "4+",
+                    "wound": "2+",
+                    "rend": "-",
+                    "damage": "2",
+                    "abilities": []
+                  },
+                  {
+                    "id": "42f2-2197-f92a-6b62",
+                    "name": "Grinderfists",
+                    "type": "Melee",
+                    "attacks": "4",
+                    "hit": "4+",
+                    "wound": "2+",
+                    "rend": "-2",
+                    "damage": "2",
+                    "abilities": []
+                  },
+                  {
+                    "id": "5dec-9dec-bdda-6cbe",
+                    "name": "Warpfire Projectors",
+                    "type": "Ranged",
+                    "range": "10\"",
+                    "attacks": "2D6",
+                    "hit": "2+",
+                    "wound": "4+",
+                    "rend": "-2",
+                    "damage": "1",
+                    "abilities": [
+                      "Shoot in Combat"
+                    ]
+                  },
+                  {
+                    "id": "c7a8-57b7-ca90-5d13",
+                    "name": "Clubbing Blows",
+                    "type": "Melee",
+                    "attacks": "3",
+                    "hit": "4+",
+                    "wound": "2+",
+                    "rend": "-",
+                    "damage": "2",
+                    "abilities": []
+                  },
+                  {
+                    "id": "fa82-22f4-6611-6700",
+                    "name": "Windlaunchers",
+                    "type": "Ranged",
+                    "range": "15\"",
+                    "attacks": "3",
+                    "hit": "4+",
+                    "wound": "3+",
+                    "rend": "-2",
+                    "damage": "D3",
+                    "abilities": []
+                  },
+                  {
+                    "id": "f671-3b62-df3a-314e",
+                    "name": "Clubbing Blows",
+                    "type": "Melee",
+                    "attacks": "3",
+                    "hit": "4+",
+                    "wound": "2+",
+                    "rend": "-",
+                    "damage": "2",
+                    "abilities": []
+                  },
+                  {
+                    "id": "20b7-6c95-8bac-6f12",
+                    "name": "Doomflayer Gauntlets",
+                    "type": "Melee",
+                    "attacks": "5",
+                    "hit": "4+",
+                    "wound": "2+",
+                    "rend": "-2",
+                    "damage": "D3",
+                    "abilities": [
+                      "Charge (+1 Damage)"
+                    ]
+                  },
+                  {
+                    "id": "ee41-2fac-f7c0-34f5",
+                    "name": "Shock Gauntlets",
+                    "type": "Melee",
+                    "attacks": "4",
+                    "hit": "4+",
+                    "wound": "2+",
+                    "rend": "-1",
+                    "damage": "2",
+                    "abilities": []
+                  }
+                ],
+                "abilities": [
+                  {
+                    "id": "grinderfist-tunnellers",
+                    "sourceId": "365f-f8ed-3a29-ba64",
+                    "name": "Grinderfist Tunnellers",
+                    "phase": "Once Per Turn (Army), Any Movement Phase",
+                    "phaseColor": "gray",
+                    "type": "Ability",
+                    "description": "Declare: Pick this unit if it is **in the tunnels below** and includes any models armed with **Grinderfists**.\n\nEffect: Set up this unit anywhere on the battlefield more than 9\" from all enemy units.",
+                    "declare": "Pick this unit if it is **in the tunnels below** and includes any models armed with **Grinderfists**.",
+                    "effect": "Set up this unit anywhere on the battlefield more than 9\" from all enemy units.",
+                    "usedBy": null,
+                    "lore": null,
+                    "unlockCondition": null,
+                    "keywords": [],
+                    "castingValue": null,
+                    "chantingValue": null,
+                    "commandPoints": null,
+                    "resourceCost": null
+                  },
+                  {
+                    "id": "shock-gauntlets",
+                    "sourceId": "e3a0-6b39-3a94-505c",
+                    "name": "Shock Gauntlets",
+                    "phase": "Passive",
+                    "phaseColor": "red",
+                    "type": "Ability",
+                    "description": "Effect: Each time an attack made with this unit's **Shock Gauntlets** scores a critical hit, that attack scores D6 hits on the target unit instead of 1. Make a wound roll for each hit.",
+                    "declare": null,
+                    "effect": "Each time an attack made with this unit's **Shock Gauntlets** scores a critical hit, that attack scores D6 hits on the target unit instead of 1. Make a wound roll for each hit.",
+                    "usedBy": null,
+                    "lore": null,
+                    "unlockCondition": null,
+                    "keywords": [],
+                    "castingValue": null,
+                    "chantingValue": null,
+                    "commandPoints": null,
+                    "resourceCost": null
+                  }
+                ],
                 "keywords": [
                   "SKAVEN",
                   "CHAOS",
@@ -263978,6 +266173,124 @@
             "ward": "6+",
             "banishment": null
           },
+          "baseWeaponIds": [
+            "9d8c-f1c9-9861-81b"
+          ],
+          "baseAbilityIds": [
+            "c9b3-faa-b5f7-2564"
+          ],
+          "equipmentOptions": [
+            {
+              "id": "22ef-99c8-eb17-973f-0",
+              "name": "Wargear Options",
+              "modelName": "Daemon Prince",
+              "options": [
+                {
+                  "id": "wings-0",
+                  "name": "Wings",
+                  "points": 0,
+                  "weapons": [],
+                  "abilities": [
+                    {
+                      "id": "airborne-horror",
+                      "sourceId": "ab60-30b8-f632-68c7",
+                      "name": "Airborne Horror",
+                      "phase": "Passive",
+                      "phaseColor": "gray",
+                      "type": "Ability",
+                      "description": "Effect: If this unit has **Wings**, it has a Move characteristic of 10\" and has **^^Fly^^**.",
+                      "declare": null,
+                      "effect": "If this unit has **Wings**, it has a Move characteristic of 10\" and has **^^Fly^^**.",
+                      "usedBy": null,
+                      "lore": null,
+                      "unlockCondition": null,
+                      "keywords": [],
+                      "castingValue": null,
+                      "chantingValue": null,
+                      "commandPoints": null,
+                      "resourceCost": null
+                    }
+                  ],
+                  "keywords": []
+                },
+                {
+                  "id": "trophy-rack-1",
+                  "name": "Trophy Rack",
+                  "points": 0,
+                  "weapons": [],
+                  "abilities": [
+                    {
+                      "id": "the-mounted-skulls-of-the-fallen",
+                      "sourceId": "f87-5e2-fcc-5f7e",
+                      "name": "The Mounted Skulls of the Fallen",
+                      "phase": "Passive",
+                      "phaseColor": "red",
+                      "type": "Ability",
+                      "description": "Effect: If this unit has a **Trophy Rack**, its **Hellforged Weapons** also have Anti-**^^Hero^^ (+1 Rend)**.",
+                      "declare": null,
+                      "effect": "If this unit has a **Trophy Rack**, its **Hellforged Weapons** also have Anti-**^^Hero^^ (+1 Rend)**.",
+                      "usedBy": null,
+                      "lore": null,
+                      "unlockCondition": null,
+                      "keywords": [],
+                      "castingValue": null,
+                      "chantingValue": null,
+                      "commandPoints": null,
+                      "resourceCost": null
+                    }
+                  ],
+                  "keywords": []
+                }
+              ]
+            },
+            {
+              "id": "22ef-99c8-eb17-973f-1",
+              "name": "Mark of Chaos",
+              "modelName": "Daemon Prince",
+              "options": [
+                {
+                  "id": "pledged-to-tzeentch-0",
+                  "name": "Pledged to Tzeentch",
+                  "points": 0,
+                  "weapons": [],
+                  "abilities": [],
+                  "keywords": [
+                    "PLEDGED TO TZEENTCH"
+                  ]
+                },
+                {
+                  "id": "pledged-to-slaanesh-1",
+                  "name": "Pledged to Slaanesh",
+                  "points": 0,
+                  "weapons": [],
+                  "abilities": [],
+                  "keywords": [
+                    "PLEDGED TO SLAANESH"
+                  ]
+                },
+                {
+                  "id": "pledged-to-nurgle-2",
+                  "name": "Pledged to Nurgle",
+                  "points": 0,
+                  "weapons": [],
+                  "abilities": [],
+                  "keywords": [
+                    "PLEDGED TO NURGLE"
+                  ]
+                },
+                {
+                  "id": "pledged-to-khorne-3",
+                  "name": "Pledged to Khorne",
+                  "points": 0,
+                  "weapons": [],
+                  "abilities": [],
+                  "keywords": [
+                    "PLEDGED TO KHORNE"
+                  ]
+                }
+              ]
+            }
+          ],
           "weapons": [
             {
               "id": "9d8c-f1c9-9861-81b",
@@ -264004,6 +266317,44 @@
               "description": "Effect: Roll a dice. On a 4+, this unit has **^^Strike-first^^** for the rest of the turn.",
               "declare": null,
               "effect": "Roll a dice. On a 4+, this unit has **^^Strike-first^^** for the rest of the turn.",
+              "usedBy": null,
+              "lore": null,
+              "unlockCondition": null,
+              "keywords": [],
+              "castingValue": null,
+              "chantingValue": null,
+              "commandPoints": null,
+              "resourceCost": null
+            },
+            {
+              "id": "airborne-horror",
+              "sourceId": "ab60-30b8-f632-68c7",
+              "name": "Airborne Horror",
+              "phase": "Passive",
+              "phaseColor": "gray",
+              "type": "Ability",
+              "description": "Effect: If this unit has **Wings**, it has a Move characteristic of 10\" and has **^^Fly^^**.",
+              "declare": null,
+              "effect": "If this unit has **Wings**, it has a Move characteristic of 10\" and has **^^Fly^^**.",
+              "usedBy": null,
+              "lore": null,
+              "unlockCondition": null,
+              "keywords": [],
+              "castingValue": null,
+              "chantingValue": null,
+              "commandPoints": null,
+              "resourceCost": null
+            },
+            {
+              "id": "the-mounted-skulls-of-the-fallen",
+              "sourceId": "f87-5e2-fcc-5f7e",
+              "name": "The Mounted Skulls of the Fallen",
+              "phase": "Passive",
+              "phaseColor": "red",
+              "type": "Ability",
+              "description": "Effect: If this unit has a **Trophy Rack**, its **Hellforged Weapons** also have Anti-**^^Hero^^ (+1 Rend)**.",
+              "declare": null,
+              "effect": "If this unit has a **Trophy Rack**, its **Hellforged Weapons** also have Anti-**^^Hero^^ (+1 Rend)**.",
               "usedBy": null,
               "lore": null,
               "unlockCondition": null,
@@ -266062,6 +268413,62 @@
             "ward": null,
             "banishment": null
           },
+          "baseWeaponIds": [
+            "ba7-492d-6266-e993",
+            "558f-13ed-c66b-6e0d"
+          ],
+          "baseAbilityIds": [
+            "370f-369-943e-c943"
+          ],
+          "equipmentOptions": [
+            {
+              "id": "b4e-fe45-cff2-90bf-0",
+              "name": "Wargear Options",
+              "modelName": "Chaos Chariot",
+              "options": [
+                {
+                  "id": "chaos-greatblade-0",
+                  "name": "Chaos Greatblade",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "b224-1983-8e4a-9dd2",
+                      "name": "Chaos Greatblade",
+                      "type": "Melee",
+                      "attacks": "3",
+                      "hit": "4+",
+                      "wound": "3+",
+                      "rend": "-1",
+                      "damage": "2",
+                      "abilities": []
+                    }
+                  ],
+                  "abilities": [],
+                  "keywords": []
+                },
+                {
+                  "id": "chaos-war-flail-1",
+                  "name": "Chaos War-flail",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "1404-acd2-3626-d350",
+                      "name": "Chaos War-flail",
+                      "type": "Melee",
+                      "attacks": "6",
+                      "hit": "3+",
+                      "wound": "3+",
+                      "rend": "-",
+                      "damage": "1",
+                      "abilities": []
+                    }
+                  ],
+                  "abilities": [],
+                  "keywords": []
+                }
+              ]
+            }
+          ],
           "weapons": [
             {
               "id": "ba7-492d-6266-e993",
@@ -266083,6 +268490,28 @@
               "attacks": "2",
               "hit": "4+",
               "wound": "4+",
+              "rend": "-",
+              "damage": "1",
+              "abilities": []
+            },
+            {
+              "id": "b224-1983-8e4a-9dd2",
+              "name": "Chaos Greatblade",
+              "type": "Melee",
+              "attacks": "3",
+              "hit": "4+",
+              "wound": "3+",
+              "rend": "-1",
+              "damage": "2",
+              "abilities": []
+            },
+            {
+              "id": "1404-acd2-3626-d350",
+              "name": "Chaos War-flail",
+              "type": "Melee",
+              "attacks": "6",
+              "hit": "3+",
+              "wound": "3+",
               "rend": "-",
               "damage": "1",
               "abilities": []
@@ -266916,6 +269345,76 @@
             "ward": null,
             "banishment": null
           },
+          "baseWeaponIds": [
+            "70d1-355c-f89a-3d83"
+          ],
+          "baseAbilityIds": [
+            "ddd9-7b6d-b736-8edd",
+            "f306-757a-e62d-ebe4"
+          ],
+          "equipmentOptions": [
+            {
+              "id": "83d2-a74f-3a67-c750-0",
+              "name": "Wargear Options",
+              "modelName": "Darkoath Fellrider",
+              "options": [
+                {
+                  "id": "fellrider-blades-0",
+                  "name": "Fellrider Blades",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "866a-80e-be50-c426",
+                      "name": "Fellrider Blades",
+                      "type": "Melee",
+                      "attacks": "2",
+                      "hit": "4+",
+                      "wound": "3+",
+                      "rend": "-",
+                      "damage": "1",
+                      "abilities": [
+                        "Charge (+1 Damage)"
+                      ]
+                    }
+                  ],
+                  "abilities": [],
+                  "keywords": []
+                },
+                {
+                  "id": "marauder-javelin-1",
+                  "name": "Marauder Javelin",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "1924-88ca-7605-a6ba",
+                      "name": "Marauder Javelin",
+                      "type": "Ranged",
+                      "range": "10\"",
+                      "attacks": "1",
+                      "hit": "4+",
+                      "wound": "3+",
+                      "rend": "-",
+                      "damage": "D3",
+                      "abilities": []
+                    },
+                    {
+                      "id": "2c9b-41a6-5bb0-2c9",
+                      "name": "Marauder Javelin",
+                      "type": "Melee",
+                      "attacks": "2",
+                      "hit": "4+",
+                      "wound": "4+",
+                      "rend": "-1",
+                      "damage": "1",
+                      "abilities": []
+                    }
+                  ],
+                  "abilities": [],
+                  "keywords": []
+                }
+              ]
+            }
+          ],
           "weapons": [
             {
               "id": "70d1-355c-f89a-3d83",
@@ -266929,6 +269428,42 @@
               "abilities": [
                 "Companion"
               ]
+            },
+            {
+              "id": "866a-80e-be50-c426",
+              "name": "Fellrider Blades",
+              "type": "Melee",
+              "attacks": "2",
+              "hit": "4+",
+              "wound": "3+",
+              "rend": "-",
+              "damage": "1",
+              "abilities": [
+                "Charge (+1 Damage)"
+              ]
+            },
+            {
+              "id": "1924-88ca-7605-a6ba",
+              "name": "Marauder Javelin",
+              "type": "Ranged",
+              "range": "10\"",
+              "attacks": "1",
+              "hit": "4+",
+              "wound": "3+",
+              "rend": "-",
+              "damage": "D3",
+              "abilities": []
+            },
+            {
+              "id": "2c9b-41a6-5bb0-2c9",
+              "name": "Marauder Javelin",
+              "type": "Melee",
+              "attacks": "2",
+              "hit": "4+",
+              "wound": "4+",
+              "rend": "-1",
+              "damage": "1",
+              "abilities": []
             }
           ],
           "abilities": [
@@ -267873,6 +270408,62 @@
             "ward": null,
             "banishment": null
           },
+          "baseWeaponIds": [
+            "a2be-90ab-e7d-e908",
+            "277a-307a-bc74-47df"
+          ],
+          "baseAbilityIds": [
+            "8d3c-178-6132-e555"
+          ],
+          "equipmentOptions": [
+            {
+              "id": "c1e9-f5c3-99a0-ba0a-0",
+              "name": "Wargear Options",
+              "modelName": "Gorebeast Chariot",
+              "options": [
+                {
+                  "id": "chaos-greatblade-0",
+                  "name": "Chaos Greatblade",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "9fd6-fde3-8670-1fe0",
+                      "name": "Chaos Greatblade",
+                      "type": "Melee",
+                      "attacks": "3",
+                      "hit": "4+",
+                      "wound": "3+",
+                      "rend": "-1",
+                      "damage": "2",
+                      "abilities": []
+                    }
+                  ],
+                  "abilities": [],
+                  "keywords": []
+                },
+                {
+                  "id": "chaos-war-flail-1",
+                  "name": "Chaos War-flail",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "a1fa-120-8c74-9f7a",
+                      "name": "Chaos War-flail",
+                      "type": "Melee",
+                      "attacks": "6",
+                      "hit": "3+",
+                      "wound": "3+",
+                      "rend": "-",
+                      "damage": "1",
+                      "abilities": []
+                    }
+                  ],
+                  "abilities": [],
+                  "keywords": []
+                }
+              ]
+            }
+          ],
           "weapons": [
             {
               "id": "a2be-90ab-e7d-e908",
@@ -267894,6 +270485,28 @@
               "attacks": "2",
               "hit": "4+",
               "wound": "4+",
+              "rend": "-",
+              "damage": "1",
+              "abilities": []
+            },
+            {
+              "id": "9fd6-fde3-8670-1fe0",
+              "name": "Chaos Greatblade",
+              "type": "Melee",
+              "attacks": "3",
+              "hit": "4+",
+              "wound": "3+",
+              "rend": "-1",
+              "damage": "2",
+              "abilities": []
+            },
+            {
+              "id": "a1fa-120-8c74-9f7a",
+              "name": "Chaos War-flail",
+              "type": "Melee",
+              "attacks": "6",
+              "hit": "3+",
+              "wound": "3+",
               "rend": "-",
               "damage": "1",
               "abilities": []
@@ -269393,6 +272006,124 @@
                   "ward": "6+",
                   "banishment": null
                 },
+                "baseWeaponIds": [
+                  "9d8c-f1c9-9861-81b"
+                ],
+                "baseAbilityIds": [
+                  "c9b3-faa-b5f7-2564"
+                ],
+                "equipmentOptions": [
+                  {
+                    "id": "22ef-99c8-eb17-973f-0",
+                    "name": "Wargear Options",
+                    "modelName": "Daemon Prince",
+                    "options": [
+                      {
+                        "id": "wings-0",
+                        "name": "Wings",
+                        "points": 0,
+                        "weapons": [],
+                        "abilities": [
+                          {
+                            "id": "airborne-horror",
+                            "sourceId": "ab60-30b8-f632-68c7",
+                            "name": "Airborne Horror",
+                            "phase": "Passive",
+                            "phaseColor": "gray",
+                            "type": "Ability",
+                            "description": "Effect: If this unit has **Wings**, it has a Move characteristic of 10\" and has **^^Fly^^**.",
+                            "declare": null,
+                            "effect": "If this unit has **Wings**, it has a Move characteristic of 10\" and has **^^Fly^^**.",
+                            "usedBy": null,
+                            "lore": null,
+                            "unlockCondition": null,
+                            "keywords": [],
+                            "castingValue": null,
+                            "chantingValue": null,
+                            "commandPoints": null,
+                            "resourceCost": null
+                          }
+                        ],
+                        "keywords": []
+                      },
+                      {
+                        "id": "trophy-rack-1",
+                        "name": "Trophy Rack",
+                        "points": 0,
+                        "weapons": [],
+                        "abilities": [
+                          {
+                            "id": "the-mounted-skulls-of-the-fallen",
+                            "sourceId": "f87-5e2-fcc-5f7e",
+                            "name": "The Mounted Skulls of the Fallen",
+                            "phase": "Passive",
+                            "phaseColor": "red",
+                            "type": "Ability",
+                            "description": "Effect: If this unit has a **Trophy Rack**, its **Hellforged Weapons** also have Anti-**^^Hero^^ (+1 Rend)**.",
+                            "declare": null,
+                            "effect": "If this unit has a **Trophy Rack**, its **Hellforged Weapons** also have Anti-**^^Hero^^ (+1 Rend)**.",
+                            "usedBy": null,
+                            "lore": null,
+                            "unlockCondition": null,
+                            "keywords": [],
+                            "castingValue": null,
+                            "chantingValue": null,
+                            "commandPoints": null,
+                            "resourceCost": null
+                          }
+                        ],
+                        "keywords": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "22ef-99c8-eb17-973f-1",
+                    "name": "Mark of Chaos",
+                    "modelName": "Daemon Prince",
+                    "options": [
+                      {
+                        "id": "pledged-to-tzeentch-0",
+                        "name": "Pledged to Tzeentch",
+                        "points": 0,
+                        "weapons": [],
+                        "abilities": [],
+                        "keywords": [
+                          "PLEDGED TO TZEENTCH"
+                        ]
+                      },
+                      {
+                        "id": "pledged-to-slaanesh-1",
+                        "name": "Pledged to Slaanesh",
+                        "points": 0,
+                        "weapons": [],
+                        "abilities": [],
+                        "keywords": [
+                          "PLEDGED TO SLAANESH"
+                        ]
+                      },
+                      {
+                        "id": "pledged-to-nurgle-2",
+                        "name": "Pledged to Nurgle",
+                        "points": 0,
+                        "weapons": [],
+                        "abilities": [],
+                        "keywords": [
+                          "PLEDGED TO NURGLE"
+                        ]
+                      },
+                      {
+                        "id": "pledged-to-khorne-3",
+                        "name": "Pledged to Khorne",
+                        "points": 0,
+                        "weapons": [],
+                        "abilities": [],
+                        "keywords": [
+                          "PLEDGED TO KHORNE"
+                        ]
+                      }
+                    ]
+                  }
+                ],
                 "weapons": [
                   {
                     "id": "9d8c-f1c9-9861-81b",
@@ -269419,6 +272150,44 @@
                     "description": "Effect: Roll a dice. On a 4+, this unit has **^^Strike-first^^** for the rest of the turn.",
                     "declare": null,
                     "effect": "Roll a dice. On a 4+, this unit has **^^Strike-first^^** for the rest of the turn.",
+                    "usedBy": null,
+                    "lore": null,
+                    "unlockCondition": null,
+                    "keywords": [],
+                    "castingValue": null,
+                    "chantingValue": null,
+                    "commandPoints": null,
+                    "resourceCost": null
+                  },
+                  {
+                    "id": "airborne-horror",
+                    "sourceId": "ab60-30b8-f632-68c7",
+                    "name": "Airborne Horror",
+                    "phase": "Passive",
+                    "phaseColor": "gray",
+                    "type": "Ability",
+                    "description": "Effect: If this unit has **Wings**, it has a Move characteristic of 10\" and has **^^Fly^^**.",
+                    "declare": null,
+                    "effect": "If this unit has **Wings**, it has a Move characteristic of 10\" and has **^^Fly^^**.",
+                    "usedBy": null,
+                    "lore": null,
+                    "unlockCondition": null,
+                    "keywords": [],
+                    "castingValue": null,
+                    "chantingValue": null,
+                    "commandPoints": null,
+                    "resourceCost": null
+                  },
+                  {
+                    "id": "the-mounted-skulls-of-the-fallen",
+                    "sourceId": "f87-5e2-fcc-5f7e",
+                    "name": "The Mounted Skulls of the Fallen",
+                    "phase": "Passive",
+                    "phaseColor": "red",
+                    "type": "Ability",
+                    "description": "Effect: If this unit has a **Trophy Rack**, its **Hellforged Weapons** also have Anti-**^^Hero^^ (+1 Rend)**.",
+                    "declare": null,
+                    "effect": "If this unit has a **Trophy Rack**, its **Hellforged Weapons** also have Anti-**^^Hero^^ (+1 Rend)**.",
                     "usedBy": null,
                     "lore": null,
                     "unlockCondition": null,
@@ -273856,6 +276625,76 @@
                   "ward": null,
                   "banishment": null
                 },
+                "baseWeaponIds": [
+                  "70d1-355c-f89a-3d83"
+                ],
+                "baseAbilityIds": [
+                  "ddd9-7b6d-b736-8edd",
+                  "f306-757a-e62d-ebe4"
+                ],
+                "equipmentOptions": [
+                  {
+                    "id": "83d2-a74f-3a67-c750-0",
+                    "name": "Wargear Options",
+                    "modelName": "Darkoath Fellrider",
+                    "options": [
+                      {
+                        "id": "fellrider-blades-0",
+                        "name": "Fellrider Blades",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "866a-80e-be50-c426",
+                            "name": "Fellrider Blades",
+                            "type": "Melee",
+                            "attacks": "2",
+                            "hit": "4+",
+                            "wound": "3+",
+                            "rend": "-",
+                            "damage": "1",
+                            "abilities": [
+                              "Charge (+1 Damage)"
+                            ]
+                          }
+                        ],
+                        "abilities": [],
+                        "keywords": []
+                      },
+                      {
+                        "id": "marauder-javelin-1",
+                        "name": "Marauder Javelin",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "1924-88ca-7605-a6ba",
+                            "name": "Marauder Javelin",
+                            "type": "Ranged",
+                            "range": "10\"",
+                            "attacks": "1",
+                            "hit": "4+",
+                            "wound": "3+",
+                            "rend": "-",
+                            "damage": "D3",
+                            "abilities": []
+                          },
+                          {
+                            "id": "2c9b-41a6-5bb0-2c9",
+                            "name": "Marauder Javelin",
+                            "type": "Melee",
+                            "attacks": "2",
+                            "hit": "4+",
+                            "wound": "4+",
+                            "rend": "-1",
+                            "damage": "1",
+                            "abilities": []
+                          }
+                        ],
+                        "abilities": [],
+                        "keywords": []
+                      }
+                    ]
+                  }
+                ],
                 "weapons": [
                   {
                     "id": "70d1-355c-f89a-3d83",
@@ -273869,6 +276708,42 @@
                     "abilities": [
                       "Companion"
                     ]
+                  },
+                  {
+                    "id": "866a-80e-be50-c426",
+                    "name": "Fellrider Blades",
+                    "type": "Melee",
+                    "attacks": "2",
+                    "hit": "4+",
+                    "wound": "3+",
+                    "rend": "-",
+                    "damage": "1",
+                    "abilities": [
+                      "Charge (+1 Damage)"
+                    ]
+                  },
+                  {
+                    "id": "1924-88ca-7605-a6ba",
+                    "name": "Marauder Javelin",
+                    "type": "Ranged",
+                    "range": "10\"",
+                    "attacks": "1",
+                    "hit": "4+",
+                    "wound": "3+",
+                    "rend": "-",
+                    "damage": "D3",
+                    "abilities": []
+                  },
+                  {
+                    "id": "2c9b-41a6-5bb0-2c9",
+                    "name": "Marauder Javelin",
+                    "type": "Melee",
+                    "attacks": "2",
+                    "hit": "4+",
+                    "wound": "4+",
+                    "rend": "-1",
+                    "damage": "1",
+                    "abilities": []
                   }
                 ],
                 "abilities": [
@@ -304487,6 +307362,67 @@
             "ward": null,
             "banishment": null
           },
+          "baseWeaponIds": [
+            "727c-8024-31ad-acbe",
+            "7b4-5ee6-f7ba-2311"
+          ],
+          "baseAbilityIds": [
+            "55f7-dbf2-245e-1fd",
+            "702-e708-125e-f3b5",
+            "c5d3-f67a-8d2c-b3d5"
+          ],
+          "equipmentOptions": [
+            {
+              "id": "497-b742-829-3487-0",
+              "name": "Wargear Options",
+              "modelName": "Stormdrake Guard",
+              "options": [
+                {
+                  "id": "drakerider-s-lance-0",
+                  "name": "Drakerider's Lance",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "12e4-6eab-4712-8a44",
+                      "name": "Drakerider's Lance",
+                      "type": "Melee",
+                      "attacks": "3",
+                      "hit": "3+",
+                      "wound": "3+",
+                      "rend": "-1",
+                      "damage": "1",
+                      "abilities": [
+                        "Charge (+1 Damage)",
+                        "Anti‑**^^Infantry^^** (+1 Rend)"
+                      ]
+                    }
+                  ],
+                  "abilities": [],
+                  "keywords": []
+                },
+                {
+                  "id": "drakerider-s-warblade-1",
+                  "name": "Drakerider's Warblade",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "59c2-4761-ba64-8075",
+                      "name": "Drakerider's Warblade",
+                      "type": "Melee",
+                      "attacks": "6",
+                      "hit": "3+",
+                      "wound": "3+",
+                      "rend": "-1",
+                      "damage": "1",
+                      "abilities": []
+                    }
+                  ],
+                  "abilities": [],
+                  "keywords": []
+                }
+              ]
+            }
+          ],
           "weapons": [
             {
               "id": "727c-8024-31ad-acbe",
@@ -304515,6 +307451,31 @@
                 "Shoot in Combat",
                 "Companion"
               ]
+            },
+            {
+              "id": "12e4-6eab-4712-8a44",
+              "name": "Drakerider's Lance",
+              "type": "Melee",
+              "attacks": "3",
+              "hit": "3+",
+              "wound": "3+",
+              "rend": "-1",
+              "damage": "1",
+              "abilities": [
+                "Charge (+1 Damage)",
+                "Anti‑**^^Infantry^^** (+1 Rend)"
+              ]
+            },
+            {
+              "id": "59c2-4761-ba64-8075",
+              "name": "Drakerider's Warblade",
+              "type": "Melee",
+              "attacks": "6",
+              "hit": "3+",
+              "wound": "3+",
+              "rend": "-1",
+              "damage": "1",
+              "abilities": []
             }
           ],
           "abilities": [
@@ -304651,6 +307612,67 @@
             "ward": null,
             "banishment": null
           },
+          "baseWeaponIds": [
+            "727c-8024-31ad-acbe",
+            "7b4-5ee6-f7ba-2311"
+          ],
+          "baseAbilityIds": [
+            "55f7-dbf2-245e-1fd",
+            "702-e708-125e-f3b5",
+            "c5d3-f67a-8d2c-b3d5"
+          ],
+          "equipmentOptions": [
+            {
+              "id": "497-b742-829-3487-0",
+              "name": "Wargear Options",
+              "modelName": "Stormdrake Guard",
+              "options": [
+                {
+                  "id": "drakerider-s-lance-0",
+                  "name": "Drakerider's Lance",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "12e4-6eab-4712-8a44",
+                      "name": "Drakerider's Lance",
+                      "type": "Melee",
+                      "attacks": "3",
+                      "hit": "3+",
+                      "wound": "3+",
+                      "rend": "-1",
+                      "damage": "1",
+                      "abilities": [
+                        "Charge (+1 Damage)",
+                        "Anti‑**^^Infantry^^** (+1 Rend)"
+                      ]
+                    }
+                  ],
+                  "abilities": [],
+                  "keywords": []
+                },
+                {
+                  "id": "drakerider-s-warblade-1",
+                  "name": "Drakerider's Warblade",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "59c2-4761-ba64-8075",
+                      "name": "Drakerider's Warblade",
+                      "type": "Melee",
+                      "attacks": "6",
+                      "hit": "3+",
+                      "wound": "3+",
+                      "rend": "-1",
+                      "damage": "1",
+                      "abilities": []
+                    }
+                  ],
+                  "abilities": [],
+                  "keywords": []
+                }
+              ]
+            }
+          ],
           "weapons": [
             {
               "id": "727c-8024-31ad-acbe",
@@ -304679,6 +307701,31 @@
                 "Shoot in Combat",
                 "Companion"
               ]
+            },
+            {
+              "id": "12e4-6eab-4712-8a44",
+              "name": "Drakerider's Lance",
+              "type": "Melee",
+              "attacks": "3",
+              "hit": "3+",
+              "wound": "3+",
+              "rend": "-1",
+              "damage": "1",
+              "abilities": [
+                "Charge (+1 Damage)",
+                "Anti‑**^^Infantry^^** (+1 Rend)"
+              ]
+            },
+            {
+              "id": "59c2-4761-ba64-8075",
+              "name": "Drakerider's Warblade",
+              "type": "Melee",
+              "attacks": "6",
+              "hit": "3+",
+              "wound": "3+",
+              "rend": "-1",
+              "damage": "1",
+              "abilities": []
             }
           ],
           "abilities": [
@@ -304966,6 +308013,67 @@
             "ward": null,
             "banishment": null
           },
+          "baseWeaponIds": [
+            "d70a-53e9-63c7-d106",
+            "4bd-df17-79f2-afb1"
+          ],
+          "baseAbilityIds": [
+            "d502-6f85-6bb9-4f28",
+            "2604-7e94-a052-b387"
+          ],
+          "equipmentOptions": [
+            {
+              "id": "97a0-bf40-7ebf-b5ad-0",
+              "name": "Wargear Options",
+              "modelName": "Stormstrike Chariot",
+              "options": [
+                {
+                  "id": "great-stormbow-0",
+                  "name": "Great Stormbow",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "fc74-150e-bdfd-5772",
+                      "name": "Great Stormbow",
+                      "type": "Ranged",
+                      "range": "18\"",
+                      "attacks": "2",
+                      "hit": "3+",
+                      "wound": "3+",
+                      "rend": "-1",
+                      "damage": "1",
+                      "abilities": [
+                        "Anti-**^^Infantry^^** (+1 Rend)",
+                        "Crit (2 Hits)"
+                      ]
+                    }
+                  ],
+                  "abilities": [],
+                  "keywords": []
+                },
+                {
+                  "id": "tempestuous-spear-1",
+                  "name": "Tempestuous Spear",
+                  "points": 0,
+                  "weapons": [
+                    {
+                      "id": "9d1c-bd82-6d5d-ec74",
+                      "name": "Tempestuous Spear",
+                      "type": "Melee",
+                      "attacks": "2",
+                      "hit": "3+",
+                      "wound": "3+",
+                      "rend": "-2",
+                      "damage": "1",
+                      "abilities": []
+                    }
+                  ],
+                  "abilities": [],
+                  "keywords": []
+                }
+              ]
+            }
+          ],
           "weapons": [
             {
               "id": "d70a-53e9-63c7-d106",
@@ -304992,6 +308100,32 @@
               "abilities": [
                 "Charge (+1 Damage)"
               ]
+            },
+            {
+              "id": "fc74-150e-bdfd-5772",
+              "name": "Great Stormbow",
+              "type": "Ranged",
+              "range": "18\"",
+              "attacks": "2",
+              "hit": "3+",
+              "wound": "3+",
+              "rend": "-1",
+              "damage": "1",
+              "abilities": [
+                "Anti-**^^Infantry^^** (+1 Rend)",
+                "Crit (2 Hits)"
+              ]
+            },
+            {
+              "id": "9d1c-bd82-6d5d-ec74",
+              "name": "Tempestuous Spear",
+              "type": "Melee",
+              "attacks": "2",
+              "hit": "3+",
+              "wound": "3+",
+              "rend": "-2",
+              "damage": "1",
+              "abilities": []
             }
           ],
           "abilities": [
@@ -309148,6 +312282,67 @@
                   "ward": null,
                   "banishment": null
                 },
+                "baseWeaponIds": [
+                  "727c-8024-31ad-acbe",
+                  "7b4-5ee6-f7ba-2311"
+                ],
+                "baseAbilityIds": [
+                  "55f7-dbf2-245e-1fd",
+                  "702-e708-125e-f3b5",
+                  "c5d3-f67a-8d2c-b3d5"
+                ],
+                "equipmentOptions": [
+                  {
+                    "id": "497-b742-829-3487-0",
+                    "name": "Wargear Options",
+                    "modelName": "Stormdrake Guard",
+                    "options": [
+                      {
+                        "id": "drakerider-s-lance-0",
+                        "name": "Drakerider's Lance",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "12e4-6eab-4712-8a44",
+                            "name": "Drakerider's Lance",
+                            "type": "Melee",
+                            "attacks": "3",
+                            "hit": "3+",
+                            "wound": "3+",
+                            "rend": "-1",
+                            "damage": "1",
+                            "abilities": [
+                              "Charge (+1 Damage)",
+                              "Anti‑**^^Infantry^^** (+1 Rend)"
+                            ]
+                          }
+                        ],
+                        "abilities": [],
+                        "keywords": []
+                      },
+                      {
+                        "id": "drakerider-s-warblade-1",
+                        "name": "Drakerider's Warblade",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "59c2-4761-ba64-8075",
+                            "name": "Drakerider's Warblade",
+                            "type": "Melee",
+                            "attacks": "6",
+                            "hit": "3+",
+                            "wound": "3+",
+                            "rend": "-1",
+                            "damage": "1",
+                            "abilities": []
+                          }
+                        ],
+                        "abilities": [],
+                        "keywords": []
+                      }
+                    ]
+                  }
+                ],
                 "weapons": [
                   {
                     "id": "727c-8024-31ad-acbe",
@@ -309176,6 +312371,31 @@
                       "Shoot in Combat",
                       "Companion"
                     ]
+                  },
+                  {
+                    "id": "12e4-6eab-4712-8a44",
+                    "name": "Drakerider's Lance",
+                    "type": "Melee",
+                    "attacks": "3",
+                    "hit": "3+",
+                    "wound": "3+",
+                    "rend": "-1",
+                    "damage": "1",
+                    "abilities": [
+                      "Charge (+1 Damage)",
+                      "Anti‑**^^Infantry^^** (+1 Rend)"
+                    ]
+                  },
+                  {
+                    "id": "59c2-4761-ba64-8075",
+                    "name": "Drakerider's Warblade",
+                    "type": "Melee",
+                    "attacks": "6",
+                    "hit": "3+",
+                    "wound": "3+",
+                    "rend": "-1",
+                    "damage": "1",
+                    "abilities": []
                   }
                 ],
                 "abilities": [
@@ -309311,6 +312531,67 @@
                   "ward": null,
                   "banishment": null
                 },
+                "baseWeaponIds": [
+                  "727c-8024-31ad-acbe",
+                  "7b4-5ee6-f7ba-2311"
+                ],
+                "baseAbilityIds": [
+                  "55f7-dbf2-245e-1fd",
+                  "702-e708-125e-f3b5",
+                  "c5d3-f67a-8d2c-b3d5"
+                ],
+                "equipmentOptions": [
+                  {
+                    "id": "497-b742-829-3487-0",
+                    "name": "Wargear Options",
+                    "modelName": "Stormdrake Guard",
+                    "options": [
+                      {
+                        "id": "drakerider-s-lance-0",
+                        "name": "Drakerider's Lance",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "12e4-6eab-4712-8a44",
+                            "name": "Drakerider's Lance",
+                            "type": "Melee",
+                            "attacks": "3",
+                            "hit": "3+",
+                            "wound": "3+",
+                            "rend": "-1",
+                            "damage": "1",
+                            "abilities": [
+                              "Charge (+1 Damage)",
+                              "Anti‑**^^Infantry^^** (+1 Rend)"
+                            ]
+                          }
+                        ],
+                        "abilities": [],
+                        "keywords": []
+                      },
+                      {
+                        "id": "drakerider-s-warblade-1",
+                        "name": "Drakerider's Warblade",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "59c2-4761-ba64-8075",
+                            "name": "Drakerider's Warblade",
+                            "type": "Melee",
+                            "attacks": "6",
+                            "hit": "3+",
+                            "wound": "3+",
+                            "rend": "-1",
+                            "damage": "1",
+                            "abilities": []
+                          }
+                        ],
+                        "abilities": [],
+                        "keywords": []
+                      }
+                    ]
+                  }
+                ],
                 "weapons": [
                   {
                     "id": "727c-8024-31ad-acbe",
@@ -309339,6 +312620,31 @@
                       "Shoot in Combat",
                       "Companion"
                     ]
+                  },
+                  {
+                    "id": "12e4-6eab-4712-8a44",
+                    "name": "Drakerider's Lance",
+                    "type": "Melee",
+                    "attacks": "3",
+                    "hit": "3+",
+                    "wound": "3+",
+                    "rend": "-1",
+                    "damage": "1",
+                    "abilities": [
+                      "Charge (+1 Damage)",
+                      "Anti‑**^^Infantry^^** (+1 Rend)"
+                    ]
+                  },
+                  {
+                    "id": "59c2-4761-ba64-8075",
+                    "name": "Drakerider's Warblade",
+                    "type": "Melee",
+                    "attacks": "6",
+                    "hit": "3+",
+                    "wound": "3+",
+                    "rend": "-1",
+                    "damage": "1",
+                    "abilities": []
                   }
                 ],
                 "abilities": [
@@ -315849,6 +319155,67 @@
                   "ward": null,
                   "banishment": null
                 },
+                "baseWeaponIds": [
+                  "d70a-53e9-63c7-d106",
+                  "4bd-df17-79f2-afb1"
+                ],
+                "baseAbilityIds": [
+                  "d502-6f85-6bb9-4f28",
+                  "2604-7e94-a052-b387"
+                ],
+                "equipmentOptions": [
+                  {
+                    "id": "97a0-bf40-7ebf-b5ad-0",
+                    "name": "Wargear Options",
+                    "modelName": "Stormstrike Chariot",
+                    "options": [
+                      {
+                        "id": "great-stormbow-0",
+                        "name": "Great Stormbow",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "fc74-150e-bdfd-5772",
+                            "name": "Great Stormbow",
+                            "type": "Ranged",
+                            "range": "18\"",
+                            "attacks": "2",
+                            "hit": "3+",
+                            "wound": "3+",
+                            "rend": "-1",
+                            "damage": "1",
+                            "abilities": [
+                              "Anti-**^^Infantry^^** (+1 Rend)",
+                              "Crit (2 Hits)"
+                            ]
+                          }
+                        ],
+                        "abilities": [],
+                        "keywords": []
+                      },
+                      {
+                        "id": "tempestuous-spear-1",
+                        "name": "Tempestuous Spear",
+                        "points": 0,
+                        "weapons": [
+                          {
+                            "id": "9d1c-bd82-6d5d-ec74",
+                            "name": "Tempestuous Spear",
+                            "type": "Melee",
+                            "attacks": "2",
+                            "hit": "3+",
+                            "wound": "3+",
+                            "rend": "-2",
+                            "damage": "1",
+                            "abilities": []
+                          }
+                        ],
+                        "abilities": [],
+                        "keywords": []
+                      }
+                    ]
+                  }
+                ],
                 "weapons": [
                   {
                     "id": "d70a-53e9-63c7-d106",
@@ -315875,6 +319242,32 @@
                     "abilities": [
                       "Charge (+1 Damage)"
                     ]
+                  },
+                  {
+                    "id": "fc74-150e-bdfd-5772",
+                    "name": "Great Stormbow",
+                    "type": "Ranged",
+                    "range": "18\"",
+                    "attacks": "2",
+                    "hit": "3+",
+                    "wound": "3+",
+                    "rend": "-1",
+                    "damage": "1",
+                    "abilities": [
+                      "Anti-**^^Infantry^^** (+1 Rend)",
+                      "Crit (2 Hits)"
+                    ]
+                  },
+                  {
+                    "id": "9d1c-bd82-6d5d-ec74",
+                    "name": "Tempestuous Spear",
+                    "type": "Melee",
+                    "attacks": "2",
+                    "hit": "3+",
+                    "wound": "3+",
+                    "rend": "-2",
+                    "damage": "1",
+                    "abilities": []
                   }
                 ],
                 "abilities": [

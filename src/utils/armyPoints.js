@@ -1,3 +1,5 @@
+import { getSelectedEquipment } from "./unitEquipment.js";
+
 function getNumericPoints(item) {
   const points = Number(item?.points);
 
@@ -46,6 +48,7 @@ export function getUnitPoints(unit) {
 
   return (
     basePoints * multiplier +
+    getSelectedEquipment(unit).reduce((total, option) => total + getNumericPoints(option), 0) +
     getEnhancementPoints(unit)
   );
 }

@@ -8,6 +8,7 @@ import {
 } from "../../utils/armyComposition";
 import UnitArtwork from "../UnitArtwork";
 import { getUnitEnhancements } from "../../utils/unitLoadout";
+import { getSelectedEquipment } from "../../utils/unitEquipment";
 import { getUnitPoints } from "../../utils/armyPoints";
 
 function RegimentSection({
@@ -359,6 +360,7 @@ export function UnitCard({
         </strong>
         {isGeneral && <span className="aos-unit-general">GENERAL</span>}
         {unit.reinforced && <span className="aos-unit-reinforced">REINFORCED</span>}
+        {getSelectedEquipment(unit).map((option) => <span className="aos-unit-enhancement" key={option.id}>{option.name}</span>)}
 
         {assignedEnhancements.length > 0 && (
           <div className="aos-unit-enhancements" aria-label="Mejoras asignadas">

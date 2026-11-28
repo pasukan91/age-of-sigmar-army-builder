@@ -2,6 +2,7 @@ import rules from "../data/sigdexRules.generated.json" with { type: "json" };
 import { getListUnitInstances } from "./listWarscrolls.js";
 import { getEnhancementAbilities, getEnhancementTiming } from "./enhancementTiming.js";
 import { getUnitEnhancements, getUnitLoadoutKey } from "./unitLoadout.js";
+import { withDefaultEquipment } from "./unitEquipment.js";
 
 const key = (item) => item.sourceId ?? item.id ?? item.name;
 const unique = (items) => [...new Map(items.filter(Boolean).map((item) => [key(item), item])).values()];
@@ -9,7 +10,7 @@ const unique = (items) => [...new Map(items.filter(Boolean).map((item) => [key(i
 export function getRealmgateWarscrolls(list) {
   const kindOrder = { unit: 0, manifestation: 1, terrain: 2 };
   return [
-    ...[...new Map(getListUnitInstances(list).map(({ unit }) => [getUnitLoadoutKey(unit), unit])).entries()].map(([loadoutKey, unit]) => ({ id: `unit-${loadoutKey}`, item: unit, kind: "unit" })),
+    ...[...new Map(getListUnitInstances(list).map(({ unit }) => { const equipped = withDefaultEquipment(unit); return [getUnitLoadoutKey(equipped), equipped]; })).entries()].map(([loadoutKey, unit]) => ({ id: `unit-${loadoutKey}`, item: unit, kind: "unit" })),
     ...(list?.terrain ? [{ id: `terrain-${key(list.terrain)}`, item: list.terrain, kind: "terrain" }] : []),
     ...unique(list?.manifestationLore?.manifestations ?? []).map((unit) => ({ id: `manifestation-${key(unit)}`, item: unit, kind: "manifestation" })),
   ].sort((left, right) => kindOrder[left.kind] - kindOrder[right.kind] || left.item.name.localeCompare(right.item.name));

@@ -11,6 +11,7 @@ import WardSave from "../components/WardSave";
 import { groupAbilitiesByPhase } from "../utils/abilityFormatting";
 import { getUnitEnhancements, getUnitModelCount } from "../utils/unitLoadout";
 import { getUnitPoints } from "../utils/armyPoints";
+import { getUnitWeapons, getUnitAbilities, getUnitKeywords, getSelectedEquipment } from "../utils/unitEquipment";
 import { getEnhancementAbilities, getEnhancementTiming } from "../utils/enhancementTiming";
 
 import "../styles/aos-app.css";
@@ -57,6 +58,9 @@ function UnitWarscroll({
   const displayedPoints = getUnitPoints(unit);
   const displayedModels = getUnitModelCount(unit);
   const enhancements = getUnitEnhancements(unit);
+  const weapons = getUnitWeapons(unit);
+  const abilities = getUnitAbilities(unit);
+  const equipment = getSelectedEquipment(unit);
   const accordionPrefix = `storm-forge:warscroll:${unit.id ?? unit.name}`;
 
   return (
@@ -108,6 +112,9 @@ function UnitWarscroll({
       <WardSave ward={unit.profile?.ward} />
 
       <div className="aos-warscroll-content">
+        {!Object.hasOwn(unit, "equipmentSelections") && unit.equipmentOptions?.length > 0 && <Accordion title="Equipment Options" defaultOpen>
+          {unit.equipmentOptions.map((group) => <section key={group.id}><strong>{group.modelName} · {group.name}</strong><p>Elige una opción de este grupo:</p><ul>{group.options.map((option) => <li key={option.id}>{option.name}</li>)}</ul></section>)}
+        </Accordion>}
         <section className="aos-warscroll-meta">
           <div className="aos-warscroll-meta__identity">
             <h2 className="aos-warscroll-meta__name">
@@ -146,19 +153,19 @@ function UnitWarscroll({
           </strong>
         </section>
 
-        {hasWeaponProfile(unit, "Ranged") && (
+        {hasWeaponProfile({ weapons }, "Ranged") && (
           <Accordion
             title="Ranged Weapons"
             storageKey={`${accordionPrefix}:ranged-weapons`}
             subtitle={
               getWeaponCount(
-                unit,
+                { weapons },
                 "Ranged"
               )
             }
           >
             <WeaponList
-              weapons={unit.weapons}
+              weapons={weapons}
               type="Ranged"
             />
           </Accordion>
@@ -167,23 +174,25 @@ function UnitWarscroll({
         <Accordion
           title="Melee Weapons"
           storageKey={`${accordionPrefix}:melee-weapons`}
-          subtitle={getWeaponCount(unit, "Melee")}
+          subtitle={getWeaponCount({ weapons }, "Melee")}
         >
-          <WeaponList weapons={unit.weapons} type="Melee" />
+          <WeaponList weapons={weapons} type="Melee" />
         </Accordion>
 
         <Accordion
           title="Abilities"
           storageKey={`${accordionPrefix}:abilities`}
           subtitle={
-            `${unit.abilities?.length ?? 0}`
+            `${abilities.length}`
           }
         >
           <AbilityList
-            abilities={unit.abilities}
+            abilities={abilities}
+            equipmentOptions={unit.equipmentOptions}
           />
         </Accordion>
 
+        {equipment.length > 0 && <Accordion title="Selected Equipment" defaultOpen><ul>{equipment.map((option) => <li key={option.id}>{option.name}</li>)}</ul></Accordion>}
         {enhancements.length > 0 && <Accordion title="Equipped Enhancements" defaultOpen>
           <div className="aos-equipped-enhancements">
             {enhancements.map((enhancement) => {
@@ -201,7 +210,7 @@ function UnitWarscroll({
 
         <Accordion title="Keywords" storageKey={`${accordionPrefix}:keywords`}>
           <div style={styles.keywordList}>
-            {getDisplayKeywords(unit.keywords).map(
+            {getDisplayKeywords(getUnitKeywords(unit)).map(
               (keyword) => (
                 <span
                   key={keyword}
@@ -359,6 +368,7 @@ function WeaponStat({
 
 function AbilityList({
   abilities = [],
+  equipmentOptions = [],
 }) {
   if (abilities.length === 0) {
     return (
@@ -378,6 +388,7 @@ function AbilityList({
               <AbilityCard
                 key={`${ability.name}-${index}`}
                 ability={ability}
+                context={equipmentOptions.some((optionGroup) => optionGroup.options.some((option) => option.abilities.some((item) => item.sourceId === ability.sourceId))) ? <p>Equipment: {equipmentOptions.flatMap((optionGroup) => optionGroup.options.filter((option) => option.abilities.some((item) => item.sourceId === ability.sourceId)).map((option) => option.name)).join(" / ")}</p> : null}
               />
             ))}
           </div>

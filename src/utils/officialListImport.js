@@ -1,4 +1,5 @@
 import { calculateArmyPoints } from "./armyPoints.js";
+import { normalizeEquipmentSelections, withDefaultEquipment } from "./unitEquipment.js";
 
 const REGIMENT_HEADING = /^(General(?:'s|’s) Regiment|Regiment\s+\d+)$/i;
 const UNIT_LINE = /^(.+?)\s+\((\d+)\)\s*$/;
@@ -205,7 +206,7 @@ function parseRegiments(lines, startIndex, rules, list, warnings, renownCatalogu
     }
 
     const instance = {
-      ...unit,
+      ...withDefaultEquipment(unit),
       instanceId: makeId(currentRegiment?.hero ? "unit" : "hero"),
     };
     if (section === "auxiliaries") list.auxiliaries.push(instance);
@@ -228,6 +229,13 @@ function applyBullet(rawLine, unit, rules, warnings) {
     .trim();
 
   if (/^General$/i.test(value)) { unit.isGeneral = true; return; }
+  for (const group of unit.equipmentOptions ?? []) {
+    const option = findByName(value, group.options);
+    if (option) {
+      unit.equipmentSelections = { ...normalizeEquipmentSelections(unit), [group.id]: option.id };
+      return;
+    }
+  }
   if (/^Reinforced$/i.test(value)) {
     unit.reinforced = true;
     const models = Number(unit.details?.models);
