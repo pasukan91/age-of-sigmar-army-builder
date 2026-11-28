@@ -1446,7 +1446,8 @@ function App() {
    */
 
   function handleUpdateConfiguredUnit(
-    configuredUnit
+    configuredUnit,
+    navigateBack = true
   ) {
     if (
       !currentList ||
@@ -1550,7 +1551,8 @@ function App() {
     };
 
     saveUpdatedList(updatedList);
-    returnToBuilder();
+    if (navigateBack) returnToBuilder();
+    else setSelectedUnit(configuredUnit);
   }
 
   /*
@@ -2162,7 +2164,21 @@ function App() {
           onConfirm={
             handleConfirmUnitConfiguration
           }
-          onView={() => navigate("warscroll")}
+          onView={(configuredUnit) => {
+            if (!validateArmyEnhancements(configuredUnit)) return;
+            if (unitEditor) handleUpdateConfiguredUnit(configuredUnit, false);
+            setSelectedUnit(configuredUnit);
+            navigate("warscroll");
+          }}
+          onLeave={(configuredUnit, destination) => {
+            if (!validateArmyEnhancements(configuredUnit)) return;
+            if (unitEditor) handleUpdateConfiguredUnit(configuredUnit, false);
+            if (destination === "reference") openRules();
+            else openSettings();
+          }}
+          onSave={(configuredUnit) => {
+            if (unitEditor && validateArmyEnhancements(configuredUnit)) handleUpdateConfiguredUnit(configuredUnit, false);
+          }}
           onRules={openRules}
           onLists={openLists}
           onSettings={openSettings}

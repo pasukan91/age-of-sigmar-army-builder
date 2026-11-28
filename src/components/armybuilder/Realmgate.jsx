@@ -1,6 +1,8 @@
 import AbilityCard from "../AbilityCard";
 import UnitArtwork from "../UnitArtwork";
 import OfficialIcon from "../OfficialIcon";
+import { getUnitEnhancements, getUnitModelCount } from "../../utils/unitLoadout";
+import { getUnitPoints } from "../../utils/armyPoints";
 import { getRealmgateWarscrolls, getRealmgateEnhancements, getRealmgateManifestationAbilities, realmgateUniversalAbilities, realmgateUniversalCommands } from "../../utils/realmgate";
 
 function Realmgate({ list, onViewUnit, onViewRule }) {
@@ -13,7 +15,15 @@ function Realmgate({ list, onViewUnit, onViewRule }) {
 
   return <div className="aos-realmgate">
     <RealmgateSection title="Warscrolls">
-      <div className="aos-realmgate-warscrolls">{warscrolls.map((entry) => <button type="button" key={entry.id} onClick={() => view(entry)} aria-label={`Ver warscroll de ${entry.item.name}`}><UnitArtwork unit={entry.item} /><strong>{entry.item.name}</strong></button>)}</div>
+      <div className="aos-realmgate-warscrolls">{warscrolls.map((entry) => <button type="button" key={entry.id} onClick={() => view(entry)} aria-label={`Ver warscroll de ${entry.item.name}`}>
+        <UnitArtwork unit={entry.item} />
+        <span className="aos-realmgate-unit-summary"><strong>{entry.item.name}</strong>
+          {entry.kind === "unit" && <>
+            <small>{getUnitPoints(entry.item)}pts · {getUnitModelCount(entry.item)} models{entry.item.reinforced ? " · REINFORCED" : ""}</small>
+            {getUnitEnhancements(entry.item).map((enhancement) => <small key={enhancement.sourceId ?? enhancement.id ?? enhancement.name}>{enhancement.name}</small>)}
+          </>}
+        </span>
+      </button>)}</div>
       {warscrolls.length === 0 && <p className="aos-realmgate-empty">Añade unidades a la lista para consultar sus warscrolls.</p>}
     </RealmgateSection>
     {enhancements.length > 0 && <RealmgateSection title="Enhancements"><RealmgateAbilities abilities={enhancements} /></RealmgateSection>}

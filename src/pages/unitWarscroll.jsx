@@ -9,6 +9,9 @@ import UnitArtwork from "../components/UnitArtwork";
 import UnitDetails from "../components/UnitDetails";
 import WardSave from "../components/WardSave";
 import { groupAbilitiesByPhase } from "../utils/abilityFormatting";
+import { getUnitEnhancements, getUnitModelCount } from "../utils/unitLoadout";
+import { getUnitPoints } from "../utils/armyPoints";
+import { getEnhancementAbilities, getEnhancementTiming } from "../utils/enhancementTiming";
 
 import "../styles/aos-app.css";
 
@@ -51,8 +54,9 @@ function UnitWarscroll({
     );
   }
 
-  const displayedPoints = Number(unit.points) || 0;
-  const displayedModels = Number(unit.details?.models) || 1;
+  const displayedPoints = getUnitPoints(unit);
+  const displayedModels = getUnitModelCount(unit);
+  const enhancements = getUnitEnhancements(unit);
   const accordionPrefix = `storm-forge:warscroll:${unit.id ?? unit.name}`;
 
   return (
@@ -180,6 +184,17 @@ function UnitWarscroll({
           />
         </Accordion>
 
+        {enhancements.length > 0 && <Accordion title="Equipped Enhancements" defaultOpen>
+          <div className="aos-equipped-enhancements">
+            {enhancements.map((enhancement) => {
+              const abilities = getEnhancementAbilities(enhancement);
+              return <section key={enhancement.sourceId ?? enhancement.id ?? enhancement.name}>
+                <h3>{enhancement.name}</h3>
+                {(abilities.length ? abilities : [{ ...enhancement, phase: getEnhancementTiming(enhancement) }]).map((ability, index) => <AbilityCard key={ability.id ?? index} ability={ability} variant="reference" />)}
+              </section>;
+            })}
+          </div>
+        </Accordion>}
         <Accordion title="Unit Details" storageKey={`${accordionPrefix}:details`}>
           <UnitDetails unit={unit} models={displayedModels} points={displayedPoints} />
         </Accordion>

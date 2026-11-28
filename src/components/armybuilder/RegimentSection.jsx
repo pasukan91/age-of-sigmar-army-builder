@@ -7,6 +7,7 @@ import {
   getGeneralRegimentId,
 } from "../../utils/armyComposition";
 import UnitArtwork from "../UnitArtwork";
+import { getUnitEnhancements } from "../../utils/unitLoadout";
 import { getUnitPoints } from "../../utils/armyPoints";
 
 function RegimentSection({
@@ -330,42 +331,7 @@ export function UnitCard({
   onDuplicate,
   canDuplicate = false,
 }) {
-  const isHedonitesUnit =
-    (unit?.keywords ?? []).some(
-      (keyword) =>
-        String(keyword).trim().toLowerCase() ===
-        "hedonites of slaanesh"
-    );
-  const assignedEnhancements = [
-    unit.artefact,
-    unit.heroicTrait,
-    ...(!isHedonitesUnit
-      ? [unit.monstrousTrait]
-      : []),
-    unit.allConsumingObsession,
-    unit.moulderMutation,
-    unit.mortisanRefinement,
-    unit.accursedDevice,
-    unit.brazenMutation,
-    unit.originOfTerrifyingFolkTale,
-    unit.visionOfFate,
-    unit.specialKnickKnack,
-    unit.flawlessManoeuvre,
-    unit.plaguefathersPox,
-    unit.decorationForValour,
-    unit.ironweldInnovation,
-    unit.brandOfDarkGod,
-    unit.ensorcelledBanner,
-    unit.boonOfShadow,
-    unit.aqshyEnhancement,
-    ...Object.values(unit.specialEnhancements ?? {}),
-  ]
-    .filter(Boolean)
-    .filter((enhancement, index, enhancements) =>
-      enhancements.findIndex((candidate) =>
-        (candidate.id ?? candidate.name) === (enhancement.id ?? enhancement.name)
-      ) === index
-    );
+  const assignedEnhancements = getUnitEnhancements(unit);
 
   return (
     <article className="aos-official-roster-unit">

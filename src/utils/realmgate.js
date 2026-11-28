@@ -1,25 +1,22 @@
 import rules from "../data/sigdexRules.generated.json" with { type: "json" };
 import { getListUnitInstances } from "./listWarscrolls.js";
 import { getEnhancementAbilities, getEnhancementTiming } from "./enhancementTiming.js";
+import { getUnitEnhancements, getUnitLoadoutKey } from "./unitLoadout.js";
 
-const ENHANCEMENTS = ["artefact", "heroicTrait", "monstrousTrait", "allConsumingObsession", "moulderMutation", "mortisanRefinement", "originOfTerrifyingFolkTale", "visionOfFate", "specialKnickKnack", "flawlessManoeuvre", "plaguefathersPox", "decorationForValour", "ironweldInnovation", "accursedDevice", "brazenMutation", "brandOfDarkGod", "ensorcelledBanner", "boonOfShadow", "aqshyEnhancement"];
 const key = (item) => item.sourceId ?? item.id ?? item.name;
 const unique = (items) => [...new Map(items.filter(Boolean).map((item) => [key(item), item])).values()];
 
 export function getRealmgateWarscrolls(list) {
   const kindOrder = { unit: 0, manifestation: 1, terrain: 2 };
   return [
-    ...unique(getListUnitInstances(list).map(({ unit }) => unit)).map((unit) => ({ id: `unit-${key(unit)}`, item: unit, kind: "unit" })),
+    ...[...new Map(getListUnitInstances(list).map(({ unit }) => [getUnitLoadoutKey(unit), unit])).entries()].map(([loadoutKey, unit]) => ({ id: `unit-${loadoutKey}`, item: unit, kind: "unit" })),
     ...(list?.terrain ? [{ id: `terrain-${key(list.terrain)}`, item: list.terrain, kind: "terrain" }] : []),
     ...unique(list?.manifestationLore?.manifestations ?? []).map((unit) => ({ id: `manifestation-${key(unit)}`, item: unit, kind: "manifestation" })),
   ].sort((left, right) => kindOrder[left.kind] - kindOrder[right.kind] || left.item.name.localeCompare(right.item.name));
 }
 
 export function getRealmgateEnhancements(list) {
-  return unique(getListUnitInstances(list).flatMap(({ unit }) => [
-    ...ENHANCEMENTS.map((field) => unit[field]),
-    ...Object.values(unit.specialEnhancements ?? {}),
-  ])).flatMap((enhancement) => {
+  return unique(getListUnitInstances(list).flatMap(({ unit }) => getUnitEnhancements(unit))).flatMap((enhancement) => {
     const abilities = getEnhancementAbilities(enhancement);
     return (abilities.length ? abilities : [{ ...enhancement, phase: getEnhancementTiming(enhancement) }])
       .map((ability, index) => ({ ...ability, points: index === 0 ? enhancement.points : 0 }));

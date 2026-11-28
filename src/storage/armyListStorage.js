@@ -1,6 +1,8 @@
 import alliances from "../data/alliances";
 import factions from "../data/factions";
 import { getGeneralRegimentId } from "../utils/armyComposition";
+import { UNIT_ENHANCEMENT_FIELDS } from "../utils/unitLoadout";
+import { canUnitTakeEnhancementCategory } from "../utils/enhancementRules";
 import regimentsOfRenown from "../data/regimentsOfRenown";
 import {
   ghb2026Battleplans,
@@ -97,6 +99,8 @@ function serializeUnit(unit) {
       unit.visionOfFate ?? null,
     specialKnickKnack:
       unit.specialKnickKnack ?? null,
+    flawlessManoeuvre:
+      unit.flawlessManoeuvre ?? null,
     plaguefathersPox:
       unit.plaguefathersPox ?? null,
     decorationForValour:
@@ -141,7 +145,7 @@ function restoreUnit(savedUnit, faction) {
     ...asArray(faction?.aqshyArtefacts),
   ];
 
-  return {
+  const restored = {
     ...canonicalUnit,
     instanceId: savedUnit.instanceId ?? null,
     reinforced: Boolean(savedUnit.reinforced),
@@ -182,6 +186,10 @@ function restoreUnit(savedUnit, faction) {
     specialKnickKnack: restoreOption(
       savedUnit.specialKnickKnack,
       faction?.specialKnickKnacks
+    ),
+    flawlessManoeuvre: restoreOption(
+      savedUnit.flawlessManoeuvre,
+      faction?.flawlessManoeuvres
     ),
     plaguefathersPox: restoreOption(
       savedUnit.plaguefathersPox,
@@ -233,6 +241,17 @@ function restoreUnit(savedUnit, faction) {
       )
     ),
   };
+
+  // Earlier lists stored faction equipment in individual fields. The current
+  // catalogue groups these choices by their actual enhancement category.
+  for (const field of UNIT_ENHANCEMENT_FIELDS) {
+    const enhancement = restoreOption(savedUnit[field], faction?.aqshyEnhancements);
+    const category = enhancement?.enhancementCategory ?? enhancement?.groupName;
+    if (!enhancement || !category || !canUnitTakeEnhancementCategory(canonicalUnit, category)) continue;
+    restored.specialEnhancements[category] ??= enhancement;
+    restored[field] = null;
+  }
+  return restored;
 }
 
 function serializeList(list) {

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import ArmyValidationPanel from "../components/armybuilder/ArmyValidationPanel";
 import { validateArmyList } from "../utils/armyValidation";
@@ -35,6 +35,8 @@ function UnitConfig({
   goBack,
   onConfirm,
   onView,
+  onLeave,
+  onSave,
   onRules,
   onLists,
   onSettings,
@@ -109,6 +111,16 @@ function UnitConfig({
       : {};
   });
 
+  // Keep the latest draft when the device/browser Back button leaves this
+  // screen. The header and navigation buttons already save explicitly.
+  useEffect(() => {
+    const saveOnBack = (event) => {
+      if (unit && event.state?.page !== "unitConfig") onSave?.(configuredUnit());
+    };
+    window.addEventListener("popstate", saveOnBack);
+    return () => window.removeEventListener("popstate", saveOnBack);
+  });
+
   if (!unit) {
     return (
       <main className="aos-shell">
@@ -145,9 +157,6 @@ function UnitConfig({
 
   const baseModels =
     Number(unit.details?.models) || 1;
-
-  const basePoints =
-    Number(unit.points) || 0;
 
   const isHero =
     unit.rules?.hero === true ||
@@ -389,33 +398,7 @@ function UnitConfig({
       ? baseModels * 2
       : baseModels;
 
-  const totalPoints =
-    (canBeReinforced && reinforced
-      ? basePoints * 2
-      : basePoints) +
-    Number(artefact?.points ?? 0) +
-    Number(heroicTrait?.points ?? 0) +
-    Number(monstrousTrait?.points ?? 0) +
-    Number(allConsumingObsession?.points ?? 0) +
-    Number(moulderMutation?.points ?? 0) +
-    Number(mortisanRefinement?.points ?? 0) +
-    Number(originOfTerrifyingFolkTale?.points ?? 0) +
-    Number(visionOfFate?.points ?? 0) +
-    Number(specialKnickKnack?.points ?? 0) +
-    Number(flawlessManoeuvre?.points ?? 0) +
-    Number(plaguefathersPox?.points ?? 0) +
-    Number(decorationForValour?.points ?? 0) +
-    Number(ironweldInnovation?.points ?? 0) +
-    Number(accursedDevice?.points ?? 0) +
-    Number(brazenMutation?.points ?? 0) +
-    Number(brandOfDarkGod?.points ?? 0) +
-    Number(ensorcelledBanner?.points ?? 0) +
-    Number(boonOfShadow?.points ?? 0) +
-    Number(hasExactEnhancementEligibility ? 0 : aqshyEnhancement?.points ?? 0) +
-    Object.values(specialEnhancements).reduce(
-      (total, enhancement) => total + Number(enhancement?.points ?? 0),
-      0
-    );
+  const totalPoints = getUnitPoints(configuredUnit());
 
   function handleConfirm() { onConfirm?.(configuredUnit()); }
   function configuredUnit() {
@@ -675,7 +658,7 @@ function UnitConfig({
       <section className="aos-official-config-summary">
         <strong>{unit.name}</strong>
         <span>{totalPoints}pts</span>
-        <button type="button" onClick={onView} aria-label={`View ${unit.name} warscroll`}>
+        <button type="button" onClick={() => onView?.(configuredUnit())} aria-label={`View ${unit.name} warscroll`}>
           <OfficialIcon name="reference" size={34} strokeWidth={1.8} />
         </button>
       </section>
@@ -757,9 +740,9 @@ function UnitConfig({
       </section></div>}
       <MainNav
         active="storm-forge"
-        onReference={onRules}
+        onReference={() => onLeave ? onLeave(configuredUnit(), "reference") : onRules?.()}
         onStormForge={saveAndGoBack}
-        onProfile={onSettings}
+        onProfile={() => onLeave ? onLeave(configuredUnit(), "profile") : onSettings?.()}
         onLists={onLists}
       />
     </main>
