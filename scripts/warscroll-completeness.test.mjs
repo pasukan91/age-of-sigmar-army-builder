@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import { auditWarscrollCompleteness } from "./audit-warscroll-completeness.mjs";
 import { normalizeEquipmentSelections, withDefaultEquipment, getUnitWeapons, getUnitAbilities } from "../src/utils/unitEquipment.js";
 import { importOfficialArmyList } from "../src/utils/officialListImport.js";
+import { validateArmyList } from "../src/utils/armyValidation.js";
 
 const read = (path) => JSON.parse(readFileSync(path, "utf8"));
 const catalogue = read("src/data/sigdexAllFactions.generated.json");
@@ -52,6 +53,12 @@ test("the live Allopex selector shows both shooting alternatives and their full 
     const html = renderToStaticMarkup(createElement(Config, { unit, faction, mode: "editUnit", list: { faction, regiments: [], pointsLimit: 2000 } }));
     for (const label of ["Razorshell Harpoon", "Retarius Net Launcher", "Range", "Attacks", "Hit", "Wound", "Rend", "Damage", "Monster", "Cavalry"]) assert.ok(html.includes(label), label);
     assert.ok(html.includes('18&quot;'));
+    assert.ok(html.includes('aos-equipment-counter'));
+    assert.ok(html.includes('aria-label="Remove Razorshell Harpoon"'));
+    assert.ok(html.includes('aria-label="Select Retarius Net Launcher"'));
+    assert.ok(html.includes('<table aria-label="Razorshell Harpoon characteristics"'));
+    assert.ok(!html.includes('type="radio"'));
+    assert.ok(html.indexOf('This unit is armed with') > html.indexOf('Allopex’s Ferocious Bite'));
     const group = unit.equipmentOptions[0];
     const net = { ...unit, equipmentSelections: { [group.id]: group.options.find((option) => option.name === "Retarius Net Launcher").id } };
     const selected = renderToStaticMarkup(createElement(Warscroll, { unit: net }));
@@ -71,5 +78,11 @@ test("the live Allopex selector shows both shooting alternatives and their full 
     assert.deepEqual(restored.equipmentSelections, net.equipmentSelections);
     assert.ok(getUnitWeapons(restored).some((weapon) => weapon.name === "Retarius Net Launcher"));
     assert.ok(!getUnitWeapons(restored).some((weapon) => weapon.name === "Razorshell Harpoon"));
+    const empty = { ...net, equipmentSelections: { [group.id]: null } };
+    assert.equal(normalizeEquipmentSelections(empty)[group.id], null);
+    assert.equal(getUnitWeapons(empty).filter((weapon) => weapon.type === "Ranged").length, 0);
+    assert.ok(validateArmyList({ faction, regiments: [{ id: "test", hero, units: [empty] }] }).errors.some((error) => error.id.startsWith("equipment-")));
+    persistence.saveArmyLists([{ id: "empty-option-test", faction, allianceId: "order", regiments: [{ id: "regiment", hero, units: [empty] }] }]);
+    assert.equal(persistence.loadArmyLists()[0].regiments[0].units[0].equipmentSelections[group.id], null);
   } finally { delete globalThis.window; await server.close(); }
 });

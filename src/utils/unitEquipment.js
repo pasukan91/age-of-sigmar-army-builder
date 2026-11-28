@@ -1,7 +1,7 @@
 export function normalizeEquipmentSelections(unit, selections = unit?.equipmentSelections) {
   return Object.fromEntries((unit?.equipmentOptions ?? []).map((group) => [group.id,
-    group.options.find((option) => option.id === selections?.[group.id])?.id ?? group.options[0]?.id,
-  ]).filter(([, value]) => value));
+    selections?.[group.id] === null ? null : group.options.find((option) => option.id === selections?.[group.id])?.id ?? group.options[0]?.id,
+  ]));
 }
 
 export function withDefaultEquipment(unit) {

@@ -8,8 +8,8 @@ import MainNav from "../components/MainNav";
 import OfficialIcon from "../components/OfficialIcon";
 import AbilityCard from "../components/AbilityCard";
 import FormattedRulesText from "../components/FormattedRulesText";
-import WeaponCharacteristics from "../components/WeaponCharacteristics";
-import { normalizeEquipmentSelections, getUnitWeapons } from "../utils/unitEquipment";
+import EquipmentSelector from "../components/EquipmentSelector";
+import { normalizeEquipmentSelections } from "../utils/unitEquipment";
 import {
   ARTEFACTS_OF_POWER,
   HEROIC_TRAITS,
@@ -643,7 +643,6 @@ function UnitConfig({
   }
   const validation = validateArmyList(previewList);
   const hasIssues = validation.errors.length > 0 || validation.warnings.length > 0;
-  const weapons = getUnitWeapons(edited);
 
   function saveAndGoBack() {
     handleConfirm();
@@ -680,6 +679,8 @@ function UnitConfig({
           </label>
         )}
 
+        <EquipmentSelector unit={unit} selections={equipmentSelections} onChange={setEquipmentSelections} />
+
         <OfficialConfigPanel title="UNIT SIZE">
           <div className="aos-official-config-box">
             <strong>TOTAL MODELS: {totalModels}</strong>
@@ -696,36 +697,6 @@ function UnitConfig({
             )}
           </div>
         </OfficialConfigPanel>
-
-        {unit.equipmentOptions?.length > 0 && <OfficialConfigPanel title="EQUIPMENT" defaultOpen>
-          {unit.equipmentOptions.map((group) => <fieldset className="aos-equipment-group" key={group.id}>
-            <legend>{group.modelName && group.modelName !== unit.name ? `${group.modelName} · ` : ""}{group.name}</legend>
-            {group.options.map((option) => <div className={`aos-equipment-choice${equipmentSelections[group.id] === option.id ? " is-selected" : ""}`} key={option.id}>
-              <label><strong>{option.name}{option.points > 0 ? ` · ${option.points}pts` : ""}</strong><input type="radio" name={`equipment-${group.id}`} checked={equipmentSelections[group.id] === option.id} onChange={() => setEquipmentSelections((previous) => ({ ...previous, [group.id]: option.id }))} /></label>
-              {option.weapons.map((weapon) => <WeaponCharacteristics key={weapon.id} weapon={weapon} showName />)}
-              {option.abilities.map((ability) => <AbilityCard key={ability.sourceId ?? ability.id} ability={ability} variant="reference" />)}
-              {option.keywords.length > 0 && <p>{option.keywords.join(" · ")}</p>}
-            </div>)}
-          </fieldset>)}
-        </OfficialConfigPanel>}
-        <OfficialConfigPanel title="WEAPONS">
-          {weapons.length > 0 ? (
-            <div className="aos-official-config-subgroups">
-              {weapons.map((weapon) => (
-                <details className="aos-official-config-subgroup" key={weapon.id ?? weapon.name}>
-                  <summary>
-                    <OfficialIcon name="chevronDown" size={22} strokeWidth={3} />
-                    <strong>{weapon.name}</strong>
-                  </summary>
-                  <WeaponCharacteristics weapon={weapon} />
-                </details>
-              ))}
-            </div>
-          ) : (
-            <p className="aos-official-config-empty">No weapon options</p>
-          )}
-        </OfficialConfigPanel>
-
         {selectionGroups.map((group) => (
           <OfficialSelectionPanel key={group.id} {...group} />
         ))}

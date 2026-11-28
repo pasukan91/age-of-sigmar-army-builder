@@ -1,4 +1,5 @@
 import { calculateArmyPoints } from "./armyPoints.js";
+import { normalizeEquipmentSelections } from "./unitEquipment.js";
 import {
   canUnitLeadRegiment,
   countsTowardRegimentLimit,
@@ -270,6 +271,14 @@ export function validateArmyList(list) {
 
   const uniqueUnits = new Map();
   getArmyUnits(list).forEach(({ unit, regiment }) => {
+    const selections = normalizeEquipmentSelections(unit);
+    for (const group of unit.equipmentOptions ?? []) {
+      if (selections[group.id] == null) issues.push(issue(
+        `equipment-${unit.instanceId ?? unit.id}-${group.id}`, "error", "Equipo sin seleccionar",
+        `${unit.name}: elige una opción de ${group.name}.`, "regiments",
+        regiment.id === "auxiliaries" ? "auxiliaries-section" : `regiment-${regiment.id}`
+      ));
+    }
     if (!isUnique(unit)) return;
     const entries = uniqueUnits.get(unit.id) ?? [];
     entries.push(regiment.id);
