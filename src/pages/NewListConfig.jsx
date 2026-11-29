@@ -1,3 +1,4 @@
+import { isSupportedBattlepack } from "../utils/battlepack";
 import { useEffect, useMemo, useState } from "react";
 import { BattleFormationChoices } from "../components/BattleFormationChoices";
 import OfficialIcon from "../components/OfficialIcon";
@@ -52,6 +53,7 @@ function NewListConfig({ army, setArmy, setLists, setCurrentList, setPage, onLis
   }
 
   function chooseBattlepack(battlepack) {
+    if (battlepack.id !== "ghb-2026-27") return;
     update({ battlepack });
     goToStep("points");
   }
@@ -67,7 +69,7 @@ function NewListConfig({ army, setArmy, setLists, setCurrentList, setPage, onLis
   }
 
   function handleCreateList() {
-    if (!army.faction || !army.battlepack || (formations.length > 0 && !army.battleFormation)) return;
+    if (!army.faction || !army.battlepack || !isSupportedBattlepack(army) || (formations.length > 0 && !army.battleFormation)) return;
     const newList = createArmyList({
       name: army.name.trim() || "Unnamed Army",
       faction: army.faction,
@@ -104,8 +106,8 @@ function NewListConfig({ army, setArmy, setLists, setCurrentList, setPage, onLis
           <p className="aos-create-help">Battlepacks provide a framework for your battles and contain additional rules, scenarios and ways to build your army.</p>
           <div className="aos-create-choice-list">
             {BATTLEPACKS.map((battlepack) => (
-              <button type="button" key={battlepack.id} onClick={() => chooseBattlepack(battlepack)}>
-                <strong>{battlepack.name}</strong><span>{battlepack.description}</span>
+              <button type="button" key={battlepack.id} disabled={battlepack.id !== "ghb-2026-27"} onClick={() => chooseBattlepack(battlepack)}>
+                <strong>{battlepack.name}</strong><span>{battlepack.id !== "ghb-2026-27" ? "Temporada no disponible: sus reglas todavía no están implementadas." : battlepack.description}</span>
               </button>
             ))}
           </div>

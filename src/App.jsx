@@ -1,3 +1,5 @@
+import { removeRegimentLeader } from "./utils/regimentEditing";
+import { getUserPreferences } from "./utils/userPreferences";
 import { useEffect, useRef, useState } from "react";
 
 import Home from "./pages/Home";
@@ -21,6 +23,7 @@ import {
   isUnitUniqueInArmy,
 } from "./utils/regimentRules";
 import {
+  importArmyBackup,
   loadArmyListsResult,
   saveArmyLists,
 } from "./storage/armyListStorage";
@@ -1287,25 +1290,23 @@ function App() {
         createInstanceId("hero"),
     };
 
+    const vacant = currentList.regiments?.find(item => item.id === selector?.regimentId && !item.hero);
     const newRegiment = {
       id:
-        createInstanceId(
+        vacant?.id ?? createInstanceId(
           "regiment"
         ),
 
       hero: heroInstance,
 
-      units: [],
+      units: vacant?.units ?? [],
     };
 
     const updatedList = {
       ...currentList,
 
-      regiments: [
-        ...(currentList.regiments ??
-          []),
-
-        newRegiment,
+      regiments: vacant ? currentList.regiments.map(item => item.id === vacant.id ? newRegiment : item) : [
+        ...(currentList.regiments ?? []), newRegiment,
       ],
       generalRegimentId: configuredHero.isGeneral ? newRegiment.id : getGeneralRegimentId(currentList),
     };
@@ -1844,7 +1845,7 @@ function App() {
   }
 
   function handleImportOfficialList(text) {
-    const result = importOfficialArmyList(text, { factions, alliances, battleTactics: ghb2026BattleTacticsCards, regimentsOfRenown });
+    const result = text.trim().startsWith("{") ? { list: importArmyBackup(text), warnings: [] } : importOfficialArmyList(text, { factions, alliances, battleTactics: ghb2026BattleTacticsCards, regimentsOfRenown });
 
     setLists((previousLists) => [...previousLists, result.list]);
     return result;
@@ -1978,6 +1979,7 @@ function App() {
           onDuplicateUnit={
             handleDuplicateUnit
           }
+          onRemoveLeader={(id) => { try { saveUpdatedList(removeRegimentLeader(currentList, id, getUserPreferences().emptyRegiments ?? false)); } catch (error) { window.alert(error.message); } }}
           onRemoveRegiment={
             handleRemoveRegiment
           }

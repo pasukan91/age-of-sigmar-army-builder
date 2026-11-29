@@ -2184,3 +2184,10 @@ body {
 .aos-equipment-weapon__abilities > span { padding: 3px 5px; border: 1px dashed #555; }
 .aos-equipment-weapon__abilities strong { text-transform: uppercase; }
 .aos-equipment-keywords { margin: 10px 20px 16px; }
+
+.aos-rule-note { margin: 16px 24px; padding: 16px; border: 1px solid #c8b171; border-radius: 8px; background: #fff8e6; color: #171717; font: 14px/1.5 var(--official-serif); overflow-wrap: anywhere; }
+.aos-battle-traits > .aos-rule-note { margin: 0 0 12px; }
+.aos-battle-traits > details { margin-bottom: 8px; }
+.aos-battle-traits { display: grid; gap: 8px; }
+.aos-battle-traits > details > summary { justify-content: space-between; }
+.aos-create-choice-list > button:disabled { opacity: .6; cursor: default; }

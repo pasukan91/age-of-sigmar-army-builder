@@ -10,7 +10,7 @@ export function extractUnitContent(unit) {
     if (value.superType === "Ability") abilities.push(value);
     for (const [index, group] of (value.optionSets ?? []).entries()) {
       if (!group.options?.length) continue;
-      groups.push({ id: `${value.id ?? path}-${index}`, name: group.name, modelName: value.name,
+      groups.push({ id: `${value.id ?? path}-${index}`, name: group.name, modelName: value.name, modelCount: Number(value.min) || 1,
         options: group.options.map((option, optionIndex) => ({ ...option, id: `${slug(option.name)}-${optionIndex}` })),
       });
     }

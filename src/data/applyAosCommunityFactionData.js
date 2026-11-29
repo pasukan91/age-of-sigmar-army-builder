@@ -2,6 +2,8 @@ import catalogue from "./sigdexAllFactions.generated.json" with { type: "json" }
 
 const AUTHORITATIVE_FIELDS = [
   "battleTraits",
+  "battleTraitRules",
+  "legendsUnits",
   "battleFormations",
   "heroicTraits",
   "artefacts",

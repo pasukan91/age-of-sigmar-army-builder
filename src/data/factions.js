@@ -142,4 +142,5 @@ if (kruleboyzFaction && ironjawzFaction) {
   kruleboyzFaction.regimentAllies = ironjawzFaction.units;
 }
 
+export const catalogueGeneratedAt = sigdexCatalogue.metadata.generatedAt;
 export default factions;

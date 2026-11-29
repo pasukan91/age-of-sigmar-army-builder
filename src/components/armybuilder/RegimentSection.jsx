@@ -20,6 +20,7 @@ function RegimentSection({
   onRemoveUnit,
   onDuplicateUnit,
   onRemoveRegiment,
+  onRemoveLeader,
 }) {
   const regiments = Array.isArray(
     list?.regiments
@@ -56,7 +57,7 @@ function RegimentSection({
 
     const confirmed =
       window.confirm(
-        `¿Eliminar ${unit.name} del regimiento de ${regiment.hero.name}?`
+        `¿Eliminar ${unit.name} del regimiento de ${(regiment.hero?.name ?? "sin líder")}?`
       );
 
     if (!confirmed) {
@@ -87,7 +88,7 @@ function RegimentSection({
     const description =
       getGeneralRegimentId(list) === regiment.id
         ? "el regimiento del general"
-        : `el regimiento de ${regiment.hero.name}`;
+        : `el regimiento de ${(regiment.hero?.name ?? "sin líder")}`;
 
     const confirmed =
       window.confirm(
@@ -103,11 +104,11 @@ function RegimentSection({
     );
   }
 
-  function openNewRegimentSelector() {
+  function openNewRegimentSelector(regimentId = null) {
     setSelector({
       title: "Add Hero",
       property: "newRegiment",
-      regimentId: null,
+      regimentId: typeof regimentId === "string" ? regimentId : null,
       options: availableHeroes,
       ui: { variant: "units" },
     });
@@ -177,8 +178,9 @@ function RegimentSection({
                 </details>
               </header>
 
-              <UnitCard
+              {regiment.hero ? <UnitCard
                 unit={regiment.hero}
+                onRemove={() => { if (window.confirm(`¿Eliminar a ${regiment.hero.name} como líder?`)) onRemoveLeader?.(regiment.id); }}
                 isLeader
                 isGeneral={getGeneralRegimentId(list) === regiment.id}
                 points={getUnitPoints(
@@ -212,7 +214,7 @@ function RegimentSection({
                     });
                   }
                 }}
-              />
+              /> : <button type="button" className="aos-official-current-selection" onClick={() => openNewRegimentSelector(regiment.id)}>Add Hero</button>}
 
               {units.map((unit) => (
                 <UnitCard
@@ -360,7 +362,7 @@ export function UnitCard({
         </strong>
         {isGeneral && <span className="aos-unit-general">GENERAL</span>}
         {unit.reinforced && <span className="aos-unit-reinforced">REINFORCED</span>}
-        {getSelectedEquipment(unit).map((option) => <span className="aos-unit-enhancement" key={option.id}>{option.name}</span>)}
+        {getSelectedEquipment(unit).map((option) => <span className="aos-unit-enhancement" key={option.id}>{option.name}{option.count > 1 ? ` ×${option.count}` : ""}</span>)}
 
         {assignedEnhancements.length > 0 && (
           <div className="aos-unit-enhancements" aria-label="Mejoras asignadas">
@@ -378,12 +380,12 @@ export function UnitCard({
         </span>
       </div>
 
-      {!locked && !isLeader && (
+      {!locked && (
         <details className="aos-official-action-menu aos-official-action-menu--unit">
           <summary aria-label={`${unit.name} options`}>⋮</summary>
           <div>
             {!isLeader && canDuplicate && <button type="button" onClick={onDuplicate}>Duplicate</button>}
-            {!isLeader && <button type="button" onClick={onRemove}>Remove</button>}
+            {onRemove && <button type="button" onClick={onRemove}>Remove</button>}
           </div>
         </details>
       )}

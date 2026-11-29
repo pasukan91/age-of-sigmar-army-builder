@@ -1,11 +1,11 @@
 import OfficialIcon from "./OfficialIcon";
 import AbilityCard from "./AbilityCard";
 import WeaponCharacteristics from "./WeaponCharacteristics";
-import { getUnitWeapons } from "../utils/unitEquipment";
+import { getUnitWeapons, getEquipmentRequiredCount } from "../utils/unitEquipment";
 
-export default function EquipmentSelector({ unit, selections, onChange }) {
+export default function EquipmentSelector({ unit, counts, onChange }) {
   const groups = unit.equipmentOptions ?? [];
-  const basicWeapons = getUnitWeapons({ ...unit, equipmentSelections: Object.fromEntries(groups.map((group) => [group.id, null])) });
+  const basicWeapons = getUnitWeapons({ ...unit, equipmentSelections: Object.fromEntries(groups.map((group) => [group.id, null])), equipmentCounts: Object.fromEntries(groups.map((group) => [group.id, {}])) });
   return <div className="aos-equipment-selector">
     {basicWeapons.map((weapon) => <details className="aos-equipment-row" key={weapon.id ?? weapon.name}>
       <summary><OfficialIcon name="chevronDown" size={24} strokeWidth={3} /><strong>{weapon.name}</strong></summary>
@@ -14,10 +14,11 @@ export default function EquipmentSelector({ unit, selections, onChange }) {
     {groups.map((group) => <section className="aos-equipment-group" key={group.id} aria-label={group.name}>
       <details className="aos-equipment-instruction" open>
         <summary><strong>{group.options.every((option) => option.weapons.length > 0)
-          ? `This unit is armed with ${basicWeapons.length ? `${basicWeapons.map((weapon) => weapon.name).join(", ")} and ` : ""}1 of the following options:`
-          : `${group.modelName ?? unit.name} · ${group.name}: choose 1 of the following options:`}</strong><OfficialIcon name="chevronDown" size={22} strokeWidth={3} /></summary>
+          ? `This unit is armed with ${basicWeapons.length ? `${basicWeapons.map((weapon) => weapon.name).join(", ")} and ` : ""}${getEquipmentRequiredCount(unit, group)} of the following options:`
+          : `${group.modelName ?? unit.name} · ${group.name}: choose ${getEquipmentRequiredCount(unit, group)} of the following options:`}</strong><OfficialIcon name="chevronDown" size={22} strokeWidth={3} /></summary>
         {group.options.map((option) => {
-          const selected = selections[group.id] === option.id;
+          const count = counts[group.id]?.[option.id] ?? 0;
+          const changeCount = (value) => onChange({ ...counts, [group.id]: { ...counts[group.id], [option.id]: value } });
           return <div className="aos-equipment-choice" key={option.id}>
             <details className="aos-equipment-row aos-equipment-row--choice">
               <summary><OfficialIcon name="chevronDown" size={24} strokeWidth={3} /><strong>{option.name}{option.points > 0 ? ` · ${option.points}pts` : ""}</strong></summary>
@@ -26,9 +27,9 @@ export default function EquipmentSelector({ unit, selections, onChange }) {
               {option.keywords.length > 0 && <p className="aos-equipment-keywords">{option.keywords.join(" · ")}</p>}
             </details>
             <div className="aos-equipment-counter" role="group" aria-label={`Quantity: ${option.name}`}>
-              <button type="button" disabled={!selected} aria-label={`Remove ${option.name}`} onClick={() => onChange({ ...selections, [group.id]: null })}>−</button>
-              <output aria-label={`${option.name} selected`}>{selected ? 1 : 0}</output>
-              <button type="button" aria-label={`Select ${option.name}`} onClick={() => onChange({ ...selections, [group.id]: option.id })}>+</button>
+              <button type="button" disabled={count === 0} aria-label={`Remove ${option.name}`} onClick={() => changeCount(Math.max(0, count - 1))}>−</button>
+              <output aria-label={`${option.name} selected`}>{count}</output>
+              <button type="button" aria-label={`Select ${option.name}`} onClick={() => changeCount(count + 1)}>+</button>
             </div>
           </div>;
         })}

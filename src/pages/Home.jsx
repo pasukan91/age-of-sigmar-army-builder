@@ -1,3 +1,4 @@
+import BattleTraits from "../components/BattleTraits";
 import { useMemo, useState } from "react";
 
 import MainNav from "../components/MainNav";
@@ -373,6 +374,7 @@ function getReferenceTitle(view, faction, publication, section) {
 }
 
 function FactionBookSection({ faction, section, onViewWarscroll }) {
+  if (section.field === "battleTraits") return <BattleTraits faction={faction} />;
   if (section.kind === "profiles") {
     return (
       <section className="aos-official-profile-list">

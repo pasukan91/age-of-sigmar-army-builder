@@ -1,3 +1,4 @@
+import { getUserPreferences } from "./userPreferences.js";
 function normalize(value) {
   return String(value ?? "")
     .normalize("NFKD")
@@ -776,7 +777,7 @@ function getDependentUnitCompositionErrors(regiment, regimentIndex) {
 }
 
 export function isMatchedPlayUnit(unit) {
-  return !normalize(unit?.source).includes("legends");
+  return !normalize(unit?.source).includes("legends") || getUserPreferences().disableLegends === false;
 }
 
 export function countsTowardRegimentLimit(unit) {
@@ -980,6 +981,7 @@ export function getAvailableUnitsForRegiment(list, regiment, { ignoreCapacity = 
     ? armyUnits
     : [
         ...(list?.faction?.units ?? []),
+        ...(getUserPreferences().disableLegends === false ? list?.faction?.legendsUnits ?? [] : []),
         ...(list?.faction?.regimentAllies ?? []),
       ];
 
@@ -993,7 +995,7 @@ export function getAvailableRegimentLeaders(list) {
   const armyUnits = list?.armyOfRenown?.rules?.units;
   const units = Array.isArray(armyUnits) && armyUnits.length > 0
     ? armyUnits
-    : list?.faction?.units ?? [];
+    : [...(list?.faction?.units ?? []), ...(getUserPreferences().disableLegends === false ? list?.faction?.legendsUnits ?? [] : [])];
 
   return units.filter((unit) => canUnitLeadRegiment(list, unit));
 }

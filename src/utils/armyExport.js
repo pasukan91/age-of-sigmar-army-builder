@@ -1,7 +1,8 @@
+import { getUnitPoints } from "./armyPoints.js";
 import { calculateArmyPoints } from "./armyPoints.js";
 import { validateArmyList } from "./armyValidation.js";
 import { getGeneralRegimentId } from "./armyComposition.js";
-import { getSelectedEquipment } from "./unitEquipment.js";
+import { normalizeEquipmentCounts } from "./unitEquipment.js";
 
 const ENHANCEMENTS = [
   ["heroicTrait", "Rasgo heroico"],
@@ -25,20 +26,12 @@ const ENHANCEMENTS = [
   ["aqshyEnhancement", "Mejora de Aqshy"],
 ];
 
-function unitPoints(unit) {
-  const base = Number(unit?.points) || 0;
-  const enhancementPoints = ENHANCEMENTS.reduce(
-    (total, [field]) => total + (Number(unit?.[field]?.points) || 0),
-    0
-  );
-  const specialEnhancementPoints = Object.values(unit?.specialEnhancements ?? {})
-    .reduce((total, enhancement) => total + (Number(enhancement?.points) || 0), 0);
-  return base * (unit?.reinforced ? 2 : 1) + enhancementPoints + specialEnhancementPoints;
-}
+const unitPoints = getUnitPoints;
 
 function formatUnit(unit, prefix = "- ") {
   const lines = [`${prefix}${unit.name} (${unitPoints(unit)})${unit.reinforced ? " [Reforzada]" : ""}`];
-  getSelectedEquipment(unit).forEach((option) => lines.push(`  · Equipo: ${option.name}`));
+  const counts = normalizeEquipmentCounts(unit);
+  (unit.equipmentOptions ?? []).forEach(group => group.options.forEach(option => lines.push(`  · Equipo: ${option.name} ×${counts[group.id][option.id]}`)));
   ENHANCEMENTS.forEach(([field, label]) => {
     if (unit?.[field]?.name) lines.push(`  · ${label}: ${unit[field].name}`);
   });
@@ -81,10 +74,17 @@ export function formatArmyListText(list) {
   (list?.regiments ?? []).forEach((regiment, index) => {
     lines.push(`REGIMIENTO ${index + 1}${regiment.id === getGeneralRegimentId(list) ? " — GENERAL" : ""}`);
     if (regiment.hero) lines.push(...formatUnit(regiment.hero));
+    else lines.push("SIN LÍDER");
     (regiment.units ?? []).forEach((unit) => lines.push(...formatUnit(unit)));
     lines.push("");
   });
 
+  if (list?.battlepack?.name) lines.splice(4, 0, `Battlepack: ${list.battlepack.name}`);
+  if ((list?.auxiliaries ?? []).length) {
+    lines.push("AUXILIARY UNITS");
+    list.auxiliaries.forEach(unit => lines.push(...formatUnit(unit)));
+    lines.push("");
+  }
   (list?.regimentsOfRenown ?? []).forEach((regiment) => {
     lines.push(`REGIMIENTO DE RENOMBRE — ${regiment.name} (${regiment.points ?? 0})`);
     (regiment.organisation ?? []).forEach((entry) => lines.push(`- ${entry}`));

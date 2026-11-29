@@ -48,7 +48,7 @@ export function getUnitPoints(unit) {
 
   return (
     basePoints * multiplier +
-    getSelectedEquipment(unit).reduce((total, option) => total + getNumericPoints(option), 0) +
+    getSelectedEquipment(unit).reduce((total, option) => total + getNumericPoints(option) * (option.count ?? 1), 0) +
     getEnhancementPoints(unit)
   );
 }

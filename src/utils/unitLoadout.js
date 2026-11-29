@@ -1,4 +1,4 @@
-import { normalizeEquipmentSelections } from "./unitEquipment.js";
+import { normalizeEquipmentCounts } from "./unitEquipment.js";
 
 export const UNIT_ENHANCEMENT_FIELDS = [
   "artefact", "heroicTrait", "monstrousTrait", "allConsumingObsession",
@@ -32,6 +32,6 @@ export function getUnitLoadoutKey(unit) {
     Boolean(unit?.reinforced), getUnitModelCount(unit),
     UNIT_ENHANCEMENT_FIELDS.map((field) => unit?.[field]?.sourceId ?? unit?.[field]?.id ?? unit?.[field]?.name ?? null),
     Object.entries(unit?.specialEnhancements ?? {}).filter(([, item]) => item).map(([category, item]) => [category, item.sourceId ?? item.id ?? item.name]).sort(([a], [b]) => a.localeCompare(b)),
-    Object.entries(normalizeEquipmentSelections(unit)).sort(([a], [b]) => a.localeCompare(b)),
+    Object.entries(normalizeEquipmentCounts(unit)).sort(([a], [b]) => a.localeCompare(b)),
   ]);
 }

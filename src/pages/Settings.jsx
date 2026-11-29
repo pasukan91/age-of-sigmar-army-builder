@@ -1,3 +1,4 @@
+import { catalogueGeneratedAt } from "../data/factions";
 import { useState } from "react";
 import MainNav from "../components/MainNav";
 import PwaInstall from "../components/PwaInstall";
@@ -41,6 +42,8 @@ function Settings({ onLists, onSettings, onRules }) {
         </section>
 
         {view === "settings" && <section className="aos-preferences-panel"><h2>User Preferences</h2>
+          <label><span>Vaciar el regimiento al eliminar a su líder</span><input type="checkbox" checked={preferences.emptyRegiments ?? false} onChange={(event) => toggle("emptyRegiments", event.target.checked)} /></label>
+          <label><span>Excluir Legends de Storm Forge</span><input type="checkbox" checked={preferences.disableLegends ?? true} onChange={(event) => toggle("disableLegends", event.target.checked)} /></label>
           <label><span>Expandir secciones de warscrolls automáticamente</span><input type="checkbox" checked={preferences.expandSections ?? false} onChange={(event) => toggle("expandSections", event.target.checked)} /></label>
           <label><span>Expandir habilidades y comandos automáticamente</span><input type="checkbox" checked={preferences.expandAbilities ?? false} onChange={(event) => toggle("expandAbilities", event.target.checked)} /></label>
           <p>Las secciones abiertas o cerradas manualmente conservan su estado. Storm Forge incluye el catálogo disponible para juego equilibrado.</p>
@@ -51,7 +54,7 @@ function Settings({ onLists, onSettings, onRules }) {
 
         <div className="aos-profile-version">
           <p>Almogàvers · Age of Sigmar</p>
-          <p>Catálogo sincronizado: 19/11/2026</p>
+          <p>Catálogo sincronizado: {new Date(catalogueGeneratedAt).toLocaleDateString("es-ES")}</p>
         </div>
       </div>
 

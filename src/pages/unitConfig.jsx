@@ -9,7 +9,7 @@ import OfficialIcon from "../components/OfficialIcon";
 import AbilityCard from "../components/AbilityCard";
 import FormattedRulesText from "../components/FormattedRulesText";
 import EquipmentSelector from "../components/EquipmentSelector";
-import { normalizeEquipmentSelections } from "../utils/unitEquipment";
+import { normalizeEquipmentCounts, getEquipmentSelections } from "../utils/unitEquipment";
 import {
   ARTEFACTS_OF_POWER,
   HEROIC_TRAITS,
@@ -45,7 +45,7 @@ function UnitConfig({
 }) {
   const [validationOpen, setValidationOpen] = useState(false);
   const [general, setGeneral] = useState(Boolean(isGeneral));
-  const [equipmentSelections, setEquipmentSelections] = useState(() => normalizeEquipmentSelections(unit));
+  const [equipmentCounts, setEquipmentCounts] = useState(() => normalizeEquipmentCounts(unit));
 
   const [reinforced, setReinforced] =
     useState(
@@ -409,7 +409,7 @@ function UnitConfig({
       ...unit,
 
       isGeneral: general,
-      ...(unit.equipmentOptions?.length ? { equipmentSelections } : {}),
+      ...(unit.equipmentOptions?.length ? { equipmentCounts, equipmentSelections: getEquipmentSelections(unit, equipmentCounts) } : {}),
 
       reinforced:
         canBeReinforced &&
@@ -679,8 +679,6 @@ function UnitConfig({
           </label>
         )}
 
-        <EquipmentSelector unit={unit} selections={equipmentSelections} onChange={setEquipmentSelections} />
-
         <OfficialConfigPanel title="UNIT SIZE">
           <div className="aos-official-config-box">
             <strong>TOTAL MODELS: {totalModels}</strong>
@@ -697,9 +695,11 @@ function UnitConfig({
             )}
           </div>
         </OfficialConfigPanel>
-        {selectionGroups.map((group) => (
-          <OfficialSelectionPanel key={group.id} {...group} />
-        ))}
+        <OfficialConfigPanel title="WEAPON OPTIONS"><EquipmentSelector unit={edited} counts={equipmentCounts} onChange={setEquipmentCounts} /></OfficialConfigPanel>
+        {selectionGroups.filter(group => ["heroic-traits", "artefacts", "monstrous-traits"].includes(group.id)).map(group => <OfficialSelectionPanel key={group.id} {...group} />)}
+        {selectionGroups.some(group => !["heroic-traits", "artefacts", "monstrous-traits"].includes(group.id)) && <OfficialConfigPanel title="OTHER ENHANCEMENTS">
+          {selectionGroups.filter(group => !["heroic-traits", "artefacts", "monstrous-traits"].includes(group.id)).map(group => <OfficialSelectionPanel key={group.id} {...group} />)}
+        </OfficialConfigPanel>}
       </div>
 
       <button

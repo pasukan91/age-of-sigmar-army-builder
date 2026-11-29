@@ -1,3 +1,5 @@
+import { isSupportedBattlepack, unsupportedBattlepackMessage } from "../utils/battlepack";
+import { getUserPreferences } from "../utils/userPreferences";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import ArmyListActions from "../components/ArmyListActions";
@@ -33,6 +35,7 @@ function ArmyBuilder({
   onRemoveUnit,
   onDuplicateUnit,
   onRemoveRegiment,
+  onRemoveLeader,
   onRemoveRegimentOfRenown,
   onRemoveAuxiliary,
   onViewRule,
@@ -107,6 +110,7 @@ function ArmyBuilder({
         </div>
       </header>
 
+      {!isSupportedBattlepack(list) && <p className="aos-rule-note" role="alert">{unsupportedBattlepackMessage}</p>}
       {!playing && artwork && (
         <div
           className="aos-official-builder-hero"
@@ -142,6 +146,7 @@ function ArmyBuilder({
             onRemoveUnit={onRemoveUnit}
             onDuplicateUnit={onDuplicateUnit}
             onRemoveRegiment={onRemoveRegiment}
+            onRemoveLeader={onRemoveLeader}
           />
         </OfficialSection>
 
@@ -162,7 +167,7 @@ function ArmyBuilder({
           onAction={() => openSelector({
             title: "Add Auxiliary Unit",
             property: "newAuxiliary",
-            options: faction.units ?? [],
+            options: [...(faction.units ?? []), ...(getUserPreferences().disableLegends === false ? faction.legendsUnits ?? [] : [])],
             ui: { variant: "units" },
           })}
         >
@@ -185,11 +190,11 @@ function ArmyBuilder({
           </div>
         </OfficialSection>
 
-        <OfficialSection title="Battle Tactics" action="settings" onAction={() => openSelector(tacticsSelector)}>
+        <OfficialSection title="Battle Tactics" action="settings" disabled={!isSupportedBattlepack(list)} onAction={() => openSelector(tacticsSelector)}>
           <button
             type="button"
             className="aos-official-current-selection"
-            onClick={() => openSelector(tacticsSelector)}
+            disabled={!isSupportedBattlepack(list)} onClick={() => openSelector(tacticsSelector)}
           >
             {formatSelection(list.battleTactics)}
           </button>

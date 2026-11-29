@@ -1,3 +1,4 @@
+import { exportArmyBackup } from "../storage/armyListStorage";
 import { useState } from "react";
 import { formatArmyListText } from "../utils/armyExport";
 import { getGeneralRegimentId } from "../utils/armyComposition";
@@ -37,6 +38,7 @@ export default function ArmyListActions({ list, onClose, onUpdate, onDuplicate, 
         {onEdit && <button type="button" onClick={() => setEditing(true)}>Nombre y límite de puntos</button>}
         {onDuplicate && <button type="button" onClick={() => { onDuplicate(duplicateArmyList(list)); onClose(); }}>Duplicar ejército</button>}
         <button type="button" onClick={() => setExportText(formatArmyListText(list))}>Exportar ejército</button>
+        <button type="button" onClick={() => { const url = URL.createObjectURL(new Blob([exportArmyBackup(list)], { type: "application/json" })); const link = document.createElement("a"); link.href = url; link.download = `${list.name || "army"}.json`; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }}>Guardar copia de seguridad</button>
         {onSettings && <button type="button" onClick={() => { onClose(); onSettings(); }}>Preferencias</button>}
         {onDelete && <button type="button" onClick={() => { onDelete(list.id); onClose(); }}>Eliminar ejército</button>}
       </div>}

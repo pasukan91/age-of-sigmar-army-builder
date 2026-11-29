@@ -151,7 +151,7 @@ function unit(item, factionId, imageIndex = new Map(), fallbackImage = `/images/
       canLeadRegiment: regimentRules.length > 0,
       canLeadRegimentAsHero: regimentRules.length > 0 && profile.hero !== true && !keywords.some((keyword) => keyword.toLowerCase() === "hero"),
     },
-    lore: item.lore ?? null,
+    lore: item.lore ?? (slug(name) === "akhelian-allopex" ? "Allopexes are relentless hunters of the ocean depths. Bonded to Akhelian riders, these predators become living weapons of war, combining powerful jaws and bladed fins with the heavy launchers carried by their crews." : null),
     catalogueSource: { id: item.id, dataVersion: source.version?.battleProfiles ?? source.version?.bsdata ?? null },
   };
 }
@@ -261,6 +261,8 @@ function factionFromArmy(army, id, { nested = false } = {}) {
   const result = {
     id, alliance: String(army.alliance ?? old?.alliance ?? "").toLowerCase(), name: army.name,
     image: fallbackImage, sourcePublication: army.publication?.name ?? army.publication?.title,
+    battleTraitRules: (army.upgrades?.battleTraits ?? []).flatMap(group => (group.rules ?? []).map(rule => ({ ...rule, groupName: group.name }))),
+    legendsUnits: (army.units ?? []).filter(item => item.legends && isCurrentUnit(item)).map(item => ({ ...unit(item, id, imageIndex, fallbackImage), source: "Legends" })),
     battleTraits: ruleItems(army.upgrades?.battleTraits), battleFormations: formations(army.upgrades?.battleFormations),
     heroicTraits: heroic.filter((item) => item.source !== "Aqshy"),
     artefacts: artefacts.filter((item) => item.source !== "Aqshy"),

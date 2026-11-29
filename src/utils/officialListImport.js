@@ -1,5 +1,5 @@
 import { calculateArmyPoints } from "./armyPoints.js";
-import { normalizeEquipmentSelections, withDefaultEquipment } from "./unitEquipment.js";
+import { normalizeEquipmentCounts, getEquipmentSelections, withDefaultEquipment } from "./unitEquipment.js";
 
 const REGIMENT_HEADING = /^(General(?:'s|’s) Regiment|Regiment\s+\d+)$/i;
 const UNIT_LINE = /^(.+?)\s+\((\d+)\)\s*$/;
@@ -35,7 +35,7 @@ export class OfficialListImportError extends Error {
 }
 
 export function importOfficialArmyList(rawText, { factions = [], alliances = [], battleTactics = [], regimentsOfRenown = [] } = {}) {
-  const text = decodeExportText(rawText);
+  const text = normalizeLocalExport(decodeExportText(rawText));
   const lines = text.split(/\r?\n/).map((line) => line.trim());
   const content = lines.filter(Boolean);
   const heading = content[0]?.match(/^(.*?)\s+(\d+)\s*\/\s*(\d+)\s+pts\s*$/i);
@@ -195,10 +195,11 @@ function parseRegiments(lines, startIndex, rules, list, warnings, renownCatalogu
       continue;
     }
 
+    if (line === "No Hero" && currentRegiment) { currentRegiment.missingLeader = true; continue; }
     const unitMatch = line.match(UNIT_LINE);
     if (!unitMatch || (!currentRegiment && section !== "auxiliaries")) continue;
 
-    const unit = findByName(unitMatch[1], rules.units);
+    const unit = findByName(unitMatch[1], [...(rules.units ?? []), ...(rules.legendsUnits ?? [])]);
     if (!unit) {
       warnings.push(`Unidad no encontrada: “${unitMatch[1]}”.`);
       currentUnit = null;
@@ -210,13 +211,13 @@ function parseRegiments(lines, startIndex, rules, list, warnings, renownCatalogu
       instanceId: makeId(currentRegiment?.hero ? "unit" : "hero"),
     };
     if (section === "auxiliaries") list.auxiliaries.push(instance);
-    else if (!currentRegiment.hero) currentRegiment.hero = instance;
+    else if (!currentRegiment.hero && !currentRegiment.missingLeader) currentRegiment.hero = instance;
     else currentRegiment.units.push(instance);
     currentUnit = instance;
   }
 
   list.regiments = list.regiments.filter((regiment) => {
-    if (regiment.hero) return true;
+    if (regiment.hero || regiment.missingLeader) return true;
     warnings.push("Se ha omitido un regimiento cuyo líder no coincide con el catálogo local.");
     return false;
   });
@@ -230,9 +231,16 @@ function applyBullet(rawLine, unit, rules, warnings) {
 
   if (/^General$/i.test(value)) { unit.isGeneral = true; return; }
   for (const group of unit.equipmentOptions ?? []) {
-    const option = findByName(value, group.options);
+    const equipment = value.match(/^(.*?)\s*[×x]\s*(\d+)$/);
+    const prefix = value.match(/^(\d+)\s*[×x]\s*(.*?)$/);
+    const option = findByName(equipment?.[1] ?? prefix?.[2] ?? value, group.options);
     if (option) {
-      unit.equipmentSelections = { ...normalizeEquipmentSelections(unit), [group.id]: option.id };
+      if (!unit.importedEquipmentGroups?.includes(group.id)) {
+        unit.equipmentCounts = { ...normalizeEquipmentCounts(unit), [group.id]: {} };
+        unit.importedEquipmentGroups = [...(unit.importedEquipmentGroups ?? []), group.id];
+      }
+      unit.equipmentCounts[group.id][option.id] = equipment ? Number(equipment[2]) : prefix ? Number(prefix[1]) : 1;
+      unit.equipmentSelections = getEquipmentSelections(unit);
       return;
     }
   }
@@ -340,4 +348,28 @@ function makeId(prefix) {
 function parseBattlepack(lines) {
   const match = lines.join("\n").match(/General['’]s Handbook\s+(20\d{2})\s*[-–/]\s*(\d{2,4})/i);
   return match ? { id: `ghb-${match[1]}-${match[2].slice(-2)}`, name: `General's Handbook ${match[1]}-${match[2].slice(-2)}` } : null;
+}
+
+function normalizeLocalExport(text) {
+  const input = text.split(/\r?\n/);
+  const points = input[2]?.match(/^(\d+)\/(\d+) pts/);
+  if (!points) return text;
+  const result = [`${input[0]} ${points[1]}/${points[2]} pts`, ...input[1].split(" — ")];
+  for (const line of input.slice(3)) {
+    if (/^ERRORES DE LEGALIDAD|^Creada con/.test(line)) break;
+    if (/^Battlepack:/.test(line)) { result.push(line.replace(/^Battlepack:\s*/, "")); continue; }
+    if (/^Formación:/.test(line)) { result.push(line.replace(/^Formación:\s*/, "")); continue; }
+    const labels = { "Hechizos": "Spell Lore", "Plegarias": "Prayer Lore", "Manifestaciones": "Manifestation Lore", "Tácticas de batalla": "Battle Tactics" };
+    let handled = false;
+    for (const [label, official] of Object.entries(labels)) if (line.startsWith(`${label}:`)) { result.push(line.replace(`${label}:`, `${official} -`)); handled = true; }
+    if (handled) continue;
+    if (line.startsWith("Terreno:")) { result.push("Faction Terrain", line.replace(/^Terreno:\s*/, "")); continue; }
+    if (/^REGIMIENTO DE RENOMBRE/.test(line)) { result.push("Regiments of Renown", line.replace(/^REGIMIENTO DE RENOMBRE — /, "")); continue; }
+    if (line === "SIN LÍDER") { result.push("No Hero"); continue; }
+    if (/^REGIMIENTO /.test(line)) { result.push(line.includes("GENERAL") ? "General's Regiment" : `Regiment ${line.match(/\d+/)[0]}`); continue; }
+    if (/^ {2}· /.test(line)) { result.push(`• ${line.replace(/^ {2}· [^:]+:\s*/, "")}`); continue; }
+    if (/^- /.test(line)) { result.push(line.replace(/^- /, "").replace(/ \[Reforzada\]$/, "")); if (line.endsWith("[Reforzada]")) result.push("• Reinforced"); continue; }
+    result.push(line);
+  }
+  return result.join("\n");
 }

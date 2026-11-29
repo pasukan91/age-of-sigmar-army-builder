@@ -1,5 +1,6 @@
+import { isSupportedBattlepack, unsupportedBattlepackMessage } from "./battlepack.js";
 import { calculateArmyPoints } from "./armyPoints.js";
-import { normalizeEquipmentSelections } from "./unitEquipment.js";
+import { normalizeEquipmentCounts, getEquipmentRequiredCount } from "./unitEquipment.js";
 import {
   canUnitLeadRegiment,
   countsTowardRegimentLimit,
@@ -71,6 +72,7 @@ export function validateArmyList(list) {
   }
 
   const issues = [];
+  if (!isSupportedBattlepack(list)) issues.push(issue("unsupported-battlepack", "error", "Temporada no disponible", unsupportedBattlepackMessage, "list"));
   const regiments = list.regiments ?? [];
   const effectiveFaction = {
     ...(list.faction ?? {}),
@@ -271,11 +273,14 @@ export function validateArmyList(list) {
 
   const uniqueUnits = new Map();
   getArmyUnits(list).forEach(({ unit, regiment }) => {
-    const selections = normalizeEquipmentSelections(unit);
+    if (unit.source === "Legends") issues.push(issue(`legends-${unit.instanceId ?? unit.id}`, "error", "Unidad Legends", `${unit.name} es Legends y no está permitido en este battlepack de juego equilibrado.`, "regiments", `regiment-${regiment.id}`));
+    const counts = normalizeEquipmentCounts(unit);
     for (const group of unit.equipmentOptions ?? []) {
-      if (selections[group.id] == null) issues.push(issue(
-        `equipment-${unit.instanceId ?? unit.id}-${group.id}`, "error", "Equipo sin seleccionar",
-        `${unit.name}: elige una opción de ${group.name}.`, "regiments",
+      const count = Object.values(counts[group.id]).reduce((total, value) => total + value, 0);
+      const required = getEquipmentRequiredCount(unit, group);
+      if (count !== required) issues.push(issue(
+        `equipment-${unit.instanceId ?? unit.id}-${group.id}`, "error", count === 0 ? "Equipo sin seleccionar" : "Cantidad de equipo no válida",
+        `${unit.name}: ${group.name} requiere ${required} ${required === 1 ? "selección" : "selecciones"}; hay ${count}.`, "regiments",
         regiment.id === "auxiliaries" ? "auxiliaries-section" : `regiment-${regiment.id}`
       ));
     }

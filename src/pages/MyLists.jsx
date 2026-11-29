@@ -51,7 +51,7 @@ function MyLists({
       <header className="aos-screen-header aos-official-header aos-official-header--root">
         <span aria-hidden="true" />
         <h1 className="aos-screen-header__title">STORM FORGE</h1>
-        <button type="button" aria-label="Importar lista de la app oficial" onClick={() => setShowImporter(true)}><OfficialIcon name="document" size={27} /></button>
+        <button type="button" aria-label="Importar lista o copia de seguridad" onClick={() => setShowImporter(true)}><OfficialIcon name="document" size={27} /></button>
       </header>
 
       <div className="aos-screen-content">
@@ -78,17 +78,17 @@ function MyLists({
             aria-expanded={showImporter}
             aria-controls="official-list-import"
           >
-            Importar desde AoS App
+            Importar lista o copia
           </button>
 
           {showImporter && (
             <div id="official-list-import" className="aos-list-import__panel">
               <label htmlFor="official-list-text">Lista exportada</label>
-              <p>En la app oficial, abre el menú del ejército y elige Export. Copia el texto completo y pégalo aquí, o abre su archivo de texto.</p>
-              <input type="file" accept=".txt,text/plain" aria-label="Abrir exportación de texto" onChange={async (event) => {
+              <p>En la app oficial, abre el menú del ejército y elige Export. Copia el texto completo y pégalo aquí, o abre una exportación de texto o una copia de seguridad JSON de esta app.</p>
+              <input type="file" accept=".txt,.json,text/plain,application/json" aria-label="Abrir exportación de texto" onChange={async (event) => {
                 const file = event.target.files?.[0];
                 if (!file) return;
-                if (file.size > 60000) { setImportError("El archivo supera el límite de 60 KB."); return; }
+                if (file.size > 2 * 1024 * 1024) { setImportError("El archivo supera el límite de 2 MB."); return; }
                 try { setImportText(await file.text()); setImportError(""); } catch { setImportError("No se ha podido leer el archivo."); }
               }} />
               <textarea

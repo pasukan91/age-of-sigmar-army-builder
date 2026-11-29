@@ -2,7 +2,7 @@ import alliances from "../data/alliances";
 import factions from "../data/factions";
 import { getGeneralRegimentId } from "../utils/armyComposition";
 import { UNIT_ENHANCEMENT_FIELDS } from "../utils/unitLoadout";
-import { normalizeEquipmentSelections } from "../utils/unitEquipment";
+import { normalizeEquipmentSelections, normalizeEquipmentCounts } from "../utils/unitEquipment";
 import { canUnitTakeEnhancementCategory } from "../utils/enhancementRules";
 import regimentsOfRenown from "../data/regimentsOfRenown";
 import {
@@ -86,6 +86,7 @@ function serializeUnit(unit) {
     reinforced: Boolean(unit.reinforced),
     configuredModels: unit.configuredModels ?? null,
     equipmentSelections: unit.equipmentSelections,
+    equipmentCounts: unit.equipmentCounts,
     artefact: unit.artefact ?? null,
     heroicTrait: unit.heroicTrait ?? null,
     monstrousTrait: unit.monstrousTrait ?? null,
@@ -132,7 +133,7 @@ function restoreUnit(savedUnit, faction) {
   }
 
   const canonicalUnit = findById(
-    faction?.units,
+    [...(faction?.units ?? []), ...(faction?.legendsUnits ?? [])],
     faction?.id === "fyreslayers" && ["hearthguard-berzerkers-with-berzerker-broadaxes", "hearthguard-berzerkers-with-flamestrike-poleaxes"].includes(savedUnit.id)
       ? "hearthguard-berzerkers"
       : savedUnit.id
@@ -149,7 +150,7 @@ function restoreUnit(savedUnit, faction) {
 
   const restored = {
     ...canonicalUnit,
-    ...(canonicalUnit.equipmentOptions?.length ? { equipmentSelections: normalizeEquipmentSelections(canonicalUnit, savedUnit.equipmentSelections) } : {}),
+    ...(canonicalUnit.equipmentOptions?.length ? { equipmentSelections: normalizeEquipmentSelections(canonicalUnit, savedUnit.equipmentSelections), equipmentCounts: normalizeEquipmentCounts({ ...canonicalUnit, reinforced: savedUnit.reinforced, equipmentSelections: savedUnit.equipmentSelections }, savedUnit.equipmentCounts) } : {}),
     instanceId: savedUnit.instanceId ?? null,
     reinforced: Boolean(savedUnit.reinforced),
     configuredModels:
@@ -333,7 +334,7 @@ function restoreList(savedList) {
     .map((regiment) => {
       const hero = restoreUnit(regiment.hero, effectiveFaction);
 
-      if (!hero) {
+      if (!hero && regiment.hero) {
         return null;
       }
 
@@ -476,7 +477,7 @@ function hasInvalidListShape(savedList) {
 
 function countRestoredUnits(list) {
   return (list?.regiments ?? []).reduce(
-    (total, regiment) => total + 1 + (regiment.units ?? []).length,
+    (total, regiment) => total + (regiment.hero ? 1 : 0) + (regiment.units ?? []).length,
     (list?.auxiliaries ?? []).length
   );
 }
@@ -637,3 +638,20 @@ export function saveArmyLists(lists) {
 }
 
 export { RECOVERY_STORAGE_KEY, STORAGE_KEY };
+
+export function exportArmyBackup(list) {
+  const saved = serializeList(list);
+  for (const field of ["armyOfRenown", "battleFormation", "battleplan", "spellLore", "prayerLore", "manifestationLore", "terrain"]) {
+    if (saved[field]?.id) saved[field] = { id: saved[field].id };
+  }
+  saved.battleTactics = saved.battleTactics.map(card => ({ id: card.id }));
+  return JSON.stringify({ format: "almogavers-army", version: 1, list: saved }, null, 2);
+}
+
+export function importArmyBackup(text) {
+  const value = JSON.parse(text.trim());
+  if (value.format !== "almogavers-army" || value.version !== 1 || hasInvalidListShape(value.list)) throw new Error("Copia de seguridad no compatible.");
+  const list = restoreList(value.list);
+  if (!list || countRestoredUnits(list) !== countSavedUnits(value.list)) throw new Error("La copia contiene unidades que no se pueden restaurar. No se ha importado parcialmente.");
+  return { ...list, id: globalThis.crypto?.randomUUID?.() ?? `import-${Date.now()}`, createdAt: Date.now(), updatedAt: Date.now() };
+}

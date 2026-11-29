@@ -266,6 +266,7 @@ function OptionSelector({
                       <span className="aos-option-card__count">{armyUnitCount}x Unit In Army</span>
                     )}
 
+                    {option.source === "Legends" && <span className="aos-unit-reinforced">LEGENDS</span>}
                     {typeof option.points === "number" && (
                       <span className="aos-option-card__points">{option.points}pts</span>
                     )}

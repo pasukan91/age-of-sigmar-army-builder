@@ -112,8 +112,8 @@ function UnitWarscroll({
       <WardSave ward={unit.profile?.ward} />
 
       <div className="aos-warscroll-content">
-        {!Object.hasOwn(unit, "equipmentSelections") && unit.equipmentOptions?.length > 0 && <Accordion title="Equipment Options" defaultOpen>
-          {unit.equipmentOptions.map((group) => <section key={group.id}><strong>{group.modelName} · {group.name}</strong><p>Elige una opción de este grupo:</p><ul>{group.options.map((option) => <li key={option.id}>{option.name}</li>)}</ul></section>)}
+        {!unit.equipmentCounts && !Object.hasOwn(unit, "equipmentSelections") && unit.equipmentOptions?.length > 0 && <Accordion title="Equipment Options" defaultOpen>
+          {unit.equipmentOptions.map((group) => <section key={group.id}><strong>{group.modelName} · {group.name}</strong><p>Elige una opción de este grupo:</p><ul>{group.options.map((option) => <li key={option.id}>{option.name}{option.count > 1 ? ` ×${option.count}` : ""}</li>)}</ul></section>)}
         </Accordion>}
         <section className="aos-warscroll-meta">
           <div className="aos-warscroll-meta__identity">
@@ -192,7 +192,7 @@ function UnitWarscroll({
           />
         </Accordion>
 
-        {equipment.length > 0 && <Accordion title="Selected Equipment" defaultOpen><ul>{equipment.map((option) => <li key={option.id}>{option.name}</li>)}</ul></Accordion>}
+        {equipment.length > 0 && <Accordion title="Selected Equipment" defaultOpen><ul>{equipment.map((option) => <li key={option.id}>{option.name}{option.count > 1 ? ` ×${option.count}` : ""}</li>)}</ul></Accordion>}
         {enhancements.length > 0 && <Accordion title="Equipped Enhancements" defaultOpen>
           <div className="aos-equipped-enhancements">
             {enhancements.map((enhancement) => {

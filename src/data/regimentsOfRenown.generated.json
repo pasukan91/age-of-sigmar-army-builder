@@ -1,7 +1,7 @@
 {
   "metadata": {
     "source": "https://sigdex.io/",
-    "generatedAt": "2026-11-28T17:03:59.164Z",
+    "generatedAt": "2026-11-29T10:06:13.750Z",
     "serverVersion": "4.1.1",
     "bsdataVersion": "bce805b3a31df9f5df1a7304aefaf023aec1b52d"
   },
@@ -15278,6 +15278,7 @@
               "id": "497-b742-829-3487-0",
               "name": "Wargear Options",
               "modelName": "Stormdrake Guard",
+              "modelCount": 2,
               "options": [
                 {
                   "id": "drakerider-s-lance-0",
@@ -16061,6 +16062,7 @@
               "id": "22ef-99c8-eb17-973f-0",
               "name": "Wargear Options",
               "modelName": "Daemon Prince",
+              "modelCount": 1,
               "options": [
                 {
                   "id": "wings-0",
@@ -16124,6 +16126,7 @@
               "id": "22ef-99c8-eb17-973f-1",
               "name": "Mark of Chaos",
               "modelName": "Daemon Prince",
+              "modelCount": 1,
               "options": [
                 {
                   "id": "pledged-to-tzeentch-0",
@@ -23126,6 +23129,7 @@
               "id": "55f7-95d5-8b07-462c-0",
               "name": "Wargear Options",
               "modelName": "Akhelian Allopex",
+              "modelCount": 1,
               "options": [
                 {
                   "id": "razorshell-harpoon-0",
@@ -23352,6 +23356,7 @@
               "id": "55f7-95d5-8b07-462c-0",
               "name": "Wargear Options",
               "modelName": "Akhelian Allopex",
+              "modelCount": 1,
               "options": [
                 {
                   "id": "razorshell-harpoon-0",
