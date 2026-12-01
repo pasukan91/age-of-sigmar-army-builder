@@ -23,6 +23,7 @@ export default function EquipmentSelector({ unit, counts, onChange }) {
             <details className="aos-equipment-row aos-equipment-row--choice">
               <summary><OfficialIcon name="chevronDown" size={24} strokeWidth={3} /><strong>{option.name}{option.points > 0 ? ` · ${option.points}pts` : ""}</strong></summary>
               {option.weapons.map((weapon) => <WeaponCharacteristics key={weapon.id} weapon={weapon} />)}
+              {option.maxPerModels && <p className="aos-rule-note">1 por cada {option.maxPerModels} miniaturas (máximo {Math.floor(getEquipmentRequiredCount(unit, group) / option.maxPerModels)}).</p>}
               {option.abilities.length > 0 && <div className="aos-official-config-option__rules">{option.abilities.map((ability) => <AbilityCard key={ability.sourceId ?? ability.id} ability={ability} variant="reference" />)}</div>}
               {option.keywords.length > 0 && <p className="aos-equipment-keywords">{option.keywords.join(" · ")}</p>}
             </details>

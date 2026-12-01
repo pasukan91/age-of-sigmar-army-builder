@@ -272,6 +272,24 @@ export function validateArmyList(list) {
   });
 
   const uniqueUnits = new Map();
+  const armyUnits = getArmyUnits(list);
+  const dependentNames = new Set(armyUnits.map(({ unit }) => unit.details?.requiredArmyHero).filter(Boolean));
+  for (const requiredHero of dependentNames) {
+    const dependents = armyUnits.filter(({ unit }) => unit.details?.requiredArmyHero === requiredHero);
+    const heroes = armyUnits.filter(({ unit }) => unit.name === requiredHero);
+    if (dependents.length > heroes.length) issues.push(issue(
+      `undersize-${requiredHero}`, "error", "Falta el héroe requerido",
+      `Solo puedes incluir 1 ${dependents[0].unit.name} por cada ${requiredHero} en tu ejército.`, "regiments"
+    ));
+  }
+  const stages = list.faction?.greatPlanStages;
+  if (stages?.length && !list.armyOfRenown) {
+    const selected = list.greatPlanStages ?? [];
+    const ids = new Set(selected.map((stage) => stage.id));
+    if (selected.length !== 3 || ids.size !== 3 || selected.some((stage) => !stages.some((option) => option.id === stage.id))) {
+      issues.push(issue("great-plan-stages", "error", "Gran Plan incompleto", "Elige 3 etapas diferentes del Gran Plan.", "list"));
+    }
+  }
   getArmyUnits(list).forEach(({ unit, regiment }) => {
     if (unit.source === "Legends") issues.push(issue(`legends-${unit.instanceId ?? unit.id}`, "error", "Unidad Legends", `${unit.name} es Legends y no está permitido en este battlepack de juego equilibrado.`, "regiments", `regiment-${regiment.id}`));
     const counts = normalizeEquipmentCounts(unit);
@@ -283,6 +301,15 @@ export function validateArmyList(list) {
         `${unit.name}: ${group.name} requiere ${required} ${required === 1 ? "selección" : "selecciones"}; hay ${count}.`, "regiments",
         regiment.id === "auxiliaries" ? "auxiliaries-section" : `regiment-${regiment.id}`
       ));
+      for (const option of group.options) {
+        if (!option.maxPerModels) continue;
+        const maximum = Math.floor(required / option.maxPerModels);
+        if (counts[group.id][option.id] > maximum) issues.push(issue(
+          `equipment-limit-${unit.instanceId ?? unit.id}-${option.id}`, "error", "Límite de arma excedido",
+          `${unit.name}: ${option.name} permite 1 por cada ${option.maxPerModels} miniaturas (máximo ${maximum}).`, "regiments",
+          regiment.id === "auxiliaries" ? "auxiliaries-section" : `regiment-${regiment.id}`
+        ));
+      }
     }
     if (!isUnique(unit)) return;
     const entries = uniqueUnits.get(unit.id) ?? [];

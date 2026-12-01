@@ -182,6 +182,11 @@ function ArmyBuilder({
           </div>
         </OfficialSection>
 
+        {faction.greatPlanStages?.length > 0 && <OfficialSection title="The Great Plan" action="settings" open onAction={() => openSelector({ title: "Choose 3 Stages of the Great Plan", property: "greatPlanStages", options: faction.greatPlanStages, ui: { maxSelections: 3 } })}>
+          <p className="aos-rule-note">Elige 3 etapas del Gran Plan.</p>
+          {(list.greatPlanStages ?? []).map((stage) => <p className="aos-rule-note" key={stage.id}><strong>{stage.name}</strong><br />{stage.description}</p>)}
+        </OfficialSection>}
+
         <OfficialSection title="Lores" action="settings" open onAction={() => setLoreSettingsOpen(true)} disabled={selectionGroups.length === 0}>
           <div className="aos-official-lore-list">
             {selectionGroups.map((group) => (

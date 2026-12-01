@@ -67,6 +67,7 @@ export function formatArmyListText(list) {
   if (list?.battleFormation?.name) lines.push(`Formación: ${list.battleFormation.name}`);
   if (list?.spellLore?.name) lines.push(`Hechizos: ${list.spellLore.name}`);
   if (list?.prayerLore?.name) lines.push(`Plegarias: ${list.prayerLore.name}`);
+  if (list?.greatPlanStages?.length) lines.push(`Great Plan: ${list.greatPlanStages.map((stage) => stage.name).join("; ")}`);
   if (list?.manifestationLore?.name) lines.push(`Manifestaciones: ${list.manifestationLore.name}`);
   if (list?.terrain?.name) lines.push(`Terreno: ${list.terrain.name}`);
   if (lines.at(-1) !== "") lines.push("");

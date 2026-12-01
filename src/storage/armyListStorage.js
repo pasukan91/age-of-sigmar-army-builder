@@ -34,7 +34,7 @@ function findById(collection, id) {
   }
 
   return asArray(collection).find(
-    (item) => item?.id === id
+    (item) => item?.id === id || item?.legacyIds?.includes(id)
   ) ?? null;
 }
 
@@ -272,6 +272,7 @@ function serializeList(list) {
     battleplan: list.battleplan ?? null,
     spellLore: list.spellLore ?? null,
     prayerLore: list.prayerLore ?? null,
+    greatPlanStages: list.greatPlanStages ?? [],
     manifestationLore: list.manifestationLore ?? null,
     battleTactics: (Array.isArray(list.battleTactics)
       ? list.battleTactics
@@ -381,6 +382,9 @@ function restoreList(savedList) {
       savedList.manifestationLore,
       effectiveFaction.manifestationLores
     ),
+    greatPlanStages: [...new Map((savedList.greatPlanStages ?? [])
+      .map((stage) => restoreOption(stage, effectiveFaction.greatPlanStages))
+      .filter(Boolean).map((stage) => [stage.id, stage])).values()],
     battleTactics: restoreBattleTacticsCards(savedList.battleTactics),
     terrain: restoreOption(
       savedList.terrain,
@@ -456,6 +460,7 @@ function hasInvalidListShape(savedList) {
   }
 
   const arrayFields = [
+    "greatPlanStages",
     "regiments",
     "regimentsOfRenown",
     "auxiliaries",

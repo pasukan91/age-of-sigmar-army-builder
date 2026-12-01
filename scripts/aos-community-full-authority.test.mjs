@@ -24,6 +24,12 @@ test("SigDex is authoritative for every active faction and builder restriction",
       const faction = factions.find((item) => item.id === source.id);
       assert.ok(faction, source.name);
       assert.equal(faction.catalogueDataVersion, catalogue.metadata.battleProfilesVersion, source.name);
+      // The supplied new battletome supersedes the older Seraphon faction pack.
+      // Its complete rules and saved-list migration are tested separately.
+      if (faction.catalogueSource?.authority === "seraphon-pdf-2026") {
+        assert.equal(faction.id, "seraphon");
+        continue;
+      }
       for (const field of [
         "battleTraits", "battleFormations", "heroicTraits", "artefacts",
         "aqshyArtefacts", "aqshyHeroicTraits", "aqshyEnhancements",

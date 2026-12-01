@@ -62,7 +62,7 @@ test("includes the highlighted September rules changes", async () => {
     assert.equal(get("cities", "alchemite-warforger").points, 140);
     assert.equal(get("daughters", "morathi-khaine").points, 770);
     assert.equal(get("fyreslayers", "auric-runesmiter").points, 110);
-    assert.equal(get("seraphon", "skinks").points, 70);
+    assert.equal(get("seraphon", "skinks").points, 80); // November 2026 Seraphon profiles supersede September.
     assert.equal(get("kruleboyz", "kruleboyz-monsta-killaz").points, 140);
     assert.equal(get("ogors", "gluttons").points, 210);
     assert.equal(get("ogors", "maw-cult-fanatics").points, 10);

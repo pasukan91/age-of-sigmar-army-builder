@@ -19,6 +19,7 @@ import { normalizeFaction } from "./normalizeFaction";
 import { applyAosCommunityFactionData } from "./applyAosCommunityFactionData";
 import { applyOctober2026Balance } from "./applyOctober2026Balance";
 import sigdexCatalogue from "./sigdexAllFactions.generated.json";
+import { applySeraphonBattletome2026 } from "./seraphon/battletome2026";
 import {
   flesheater,
   idoneth,
@@ -127,10 +128,10 @@ const factions = localFactions.map((localFaction) => {
     });
   });
 
-  return normalizeFaction({
+  return applySeraphonBattletome2026(normalizeFaction({
     ...withUniversalManifestations(faction),
     armiesOfRenown: [...armiesByName.values()],
-  });
+  }));
 });
 
 /* The Hobgrot Slittaboss has the shared "Any Monster" Orruk option. Keep the

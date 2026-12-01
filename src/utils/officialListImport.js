@@ -81,6 +81,9 @@ export function importOfficialArmyList(rawText, { factions = [], alliances = [],
     battleplan: null,
     spellLore: findPrefixedItem(headerLines, "Spell Lore", rules.spellLores, warnings),
     prayerLore: findPrefixedItem(headerLines.map((line) => line.replace(/^Chant(?:ing)? Lore/i, "Prayer Lore")), "Prayer Lore", rules.prayerLores, warnings),
+    greatPlanStages: (rules.greatPlanStages ?? []).filter((stage) => headerLines.some((line) =>
+      /^Great Plan\s*:/i.test(line) && line.replace(/^Great Plan\s*:\s*/i, "").split(";").some((name) => normalizeName(name) === normalizeName(stage.name))
+    )),
     manifestationLore: findPrefixedItem(
       headerLines,
       "Manifestation Lore",
@@ -297,7 +300,7 @@ function findFaction(headerLines, factions) {
 }
 
 function findPrefixedItem(lines, prefix, items, warnings) {
-  const expression = new RegExp(`^${prefix.replace(" ", "\\s+")}\\s*-\\s*(.+)$`, "i");
+  const expression = new RegExp(`^${prefix.replace(" ", "\\s+")}\\s*[-:]\\s*(.+)$`, "i");
   const match = lines.map((line) => line.match(expression)).find(Boolean);
   if (!match) return null;
 
@@ -308,14 +311,15 @@ function findPrefixedItem(lines, prefix, items, warnings) {
 
 function findNamedItem(lines, items = []) {
   return items?.find((item) =>
-    lines.some((line) => normalizeName(line) === normalizeName(item.name))
+    lines.some((line) => [item.name, ...(item.legacyNames ?? [])].some((name) => normalizeName(line) === normalizeName(name)))
   ) ?? null;
 }
 
 function findByName(name, items = []) {
   const normalized = normalizeName(name);
   return items?.find((item) =>
-    normalizeName(item?.name) === normalized || normalizeName(item?.id) === normalized
+    normalizeName(item?.name) === normalized || normalizeName(item?.id) === normalized ||
+    item?.legacyNames?.some((alias) => normalizeName(alias) === normalized)
   ) ?? null;
 }
 
