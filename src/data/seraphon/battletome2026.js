@@ -17,7 +17,7 @@ export function applySeraphonBattletome2026(faction) {
     battleFormations: battletome.battleFormations,
     heroicTraits: [...battletome.heroicTraits, ...seasonal(faction.heroicTraits)],
     artefacts: [...battletome.artefacts, ...seasonal(faction.artefacts)],
-    spellLores: [...battletome.spellLores, ...(faction.spellLores ?? []).filter((lore) => !battletome.spellLores.some((current) => current.id === lore.id))],
+    spellLores: [...battletome.spellLores, ...seasonal(faction.spellLores)],
     prayerLores: [...battletome.prayerLores, ...seasonal(faction.prayerLores)],
     terrain: battletome.factionTerrain,
     units: battletome.units,

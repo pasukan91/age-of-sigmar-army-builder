@@ -2,7 +2,7 @@
   "metadata": {
     "publication": "Battletome: Seraphon (2026)",
     "authority": "seraphon-pdf-2026",
-    "auditedAt": "2026-12-01",
+    "auditedAt": "2026-12-03",
     "sourceFile": "Seraphon.pdf",
     "sourcePages": 27,
     "pointsUrl": "https://assets.warhammer-community.com/eng_aos_faction_paks_battle_profiles_seraphon-vhb31ilgun-gt5bzk4p9m.pdf",
@@ -139,9 +139,9 @@
       "phase": "Once Per Battle Round (Army), Any Hero Phase",
       "phaseColor": "yellow",
       "type": "Ability",
-      "description": "Declare: You can only use this ability if you have witnessed the Eye of Tepok asterism. Pick a friendly SERAPHON to be a target. If you have witnessed 3 or more asterisms, you can pick an additional friendly SERAPHON to be a target.\n\nEffect: The next time the target uses a SPELL or PRAYER ability this turn, when making the casting roll or chanting roll, add 1 to the number of dice rolled, to a maximum of 3, then remove 1 dice of your choice and use the remaining dice as the roll.",
-      "declare": "You can only use this ability if you have witnessed the Eye of Tepok asterism. Pick a friendly SERAPHON to be a target. If you have witnessed 3 or more asterisms, you can pick an additional friendly SERAPHON to be a target.",
-      "effect": "The next time the target uses a SPELL or PRAYER ability this turn, when making the casting roll or chanting roll, add 1 to the number of dice rolled, to a maximum of 3, then remove 1 dice of your choice and use the remaining dice as the roll.",
+      "description": "Declare: You can only use this ability if you have witnessed the Eye of Tepok asterism. Pick a friendly SERAPHON unit to be a target. If you have witnessed 3 or more asterisms, you can pick an additional friendly SERAPHON unit to be a target.\n\nEffect: The next time each target uses a SPELL or PRAYER ability this turn, when making the casting roll or chanting roll, add 1 to the number of dice rolled, to a maximum of 3, then remove 1 dice of your choice and use the remaining dice as the roll.",
+      "declare": "You can only use this ability if you have witnessed the Eye of Tepok asterism. Pick a friendly SERAPHON unit to be a target. If you have witnessed 3 or more asterisms, you can pick an additional friendly SERAPHON unit to be a target.",
+      "effect": "The next time each target uses a SPELL or PRAYER ability this turn, when making the casting roll or chanting roll, add 1 to the number of dice rolled, to a maximum of 3, then remove 1 dice of your choice and use the remaining dice as the roll.",
       "lore": null,
       "keywords": [
         "ASTERISM"
@@ -5280,7 +5280,7 @@
           "id": "crushing-charge",
           "sourceId": "seraphon-2026-crushing-charge",
           "name": "Crushing Charge",
-          "phase": "Once Per Turn, Your Charge Phase",
+          "phase": "Once Per Turn (Army), Your Charge Phase",
           "phaseColor": "orange",
           "type": "Ability",
           "description": "Effect: For the rest of the turn, add 1 to the number of dice rolled when making charge rolls for this unit, to a maximum of 3.",

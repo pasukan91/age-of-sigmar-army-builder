@@ -1,0 +1,358 @@
+{
+  "auditedAt": "2026-12-03",
+  "status": "reviewed-with-source-legibility-limit",
+  "source": {
+    "file": "Seraphon.pdf",
+    "sha256": "b45fd83633720845ec250f2286067aabeaf658006159830d306a66284de29211",
+    "pdfPages": 27,
+    "bookPages": [
+      64,
+      90
+    ],
+    "pointsUrl": "https://assets.warhammer-community.com/eng_aos_faction_paks_battle_profiles_seraphon-vhb31ilgun-gt5bzk4p9m.pdf"
+  },
+  "scope": {
+    "reviewed": [
+      "Great Plan stages",
+      "battle traits and asterisms",
+      "battle formations",
+      "heroic traits",
+      "artefacts",
+      "spell and prayer lores",
+      "32 battletome warscrolls",
+      "Realmshaper Engine",
+      "profiles, wards, weapons, keywords, phases, costs and equipment limits",
+      "saved-list and import integration"
+    ],
+    "notCoveredByProvidedBookPages": [
+      "Armies of Renown",
+      "Regiments of Renown rules",
+      "Spearhead",
+      "Path to Glory"
+    ],
+    "notTranscribed": [
+      "Narrative flavour text"
+    ]
+  },
+  "coverage": {
+    "battletomeUnits": 32,
+    "weaponProfiles": 62,
+    "warscrollAbilities": 73,
+    "battleTraits": 6,
+    "battleFormations": 4,
+    "heroicTraits": 3,
+    "artefacts": 3,
+    "spells": 3,
+    "prayers": 3,
+    "terrain": 1
+  },
+  "findings": [
+    {
+      "id": "SER-01",
+      "status": "fixed",
+      "pdfPage": 5,
+      "bookPage": 68,
+      "field": "spellLores",
+      "problem": "Obsolete Lore of Primal Jungles remained selectable alongside the new book lore.",
+      "correction": "Only the new book Lore of Celestial Manipulation and explicitly sourced seasonal additions may be offered. Saved obsolete lore choices are cleared without removing units."
+    },
+    {
+      "id": "SER-02",
+      "status": "fixed",
+      "pdfPage": 2,
+      "bookPage": 65,
+      "field": "Eye of Tepok",
+      "problem": "The declare text omitted unit and the effect used the target instead of each target.",
+      "correction": "Restored friendly SERAPHON unit and each target in both structured fields and rendered description."
+    },
+    {
+      "id": "SER-03",
+      "status": "fixed",
+      "pdfPage": 24,
+      "bookPage": 87,
+      "field": "Stegadon / Crushing Charge / phase",
+      "problem": "The Army usage restriction was absent.",
+      "correction": "Once Per Turn (Army), Your Charge Phase. Header rechecked using an enlarged blue-channel rendering."
+    },
+    {
+      "id": "SER-04",
+      "status": "source-legibility-limited",
+      "pdfPage": 26,
+      "bookPage": 89,
+      "field": "Bastiladon with Ark of Sotek / Wall of Serpents",
+      "problem": "Glare prevents certifying every word of the introductory line and the first option label.",
+      "action": "Retained readable existing mechanical effects; did not invent the obscured option label. A clearer photo of book page 89 is needed to certify the full wording."
+    }
+  ],
+  "pages": [
+    {
+      "pdfPage": 1,
+      "bookPage": 64,
+      "status": "reviewed",
+      "warscrolls": []
+    },
+    {
+      "pdfPage": 2,
+      "bookPage": 65,
+      "status": "reviewed",
+      "warscrolls": []
+    },
+    {
+      "pdfPage": 3,
+      "bookPage": 66,
+      "status": "reviewed",
+      "warscrolls": []
+    },
+    {
+      "pdfPage": 4,
+      "bookPage": 67,
+      "status": "reviewed",
+      "warscrolls": []
+    },
+    {
+      "pdfPage": 5,
+      "bookPage": 68,
+      "status": "reviewed",
+      "warscrolls": []
+    },
+    {
+      "pdfPage": 6,
+      "bookPage": 69,
+      "status": "reviewed",
+      "warscrolls": []
+    },
+    {
+      "pdfPage": 7,
+      "bookPage": 70,
+      "status": "reviewed",
+      "warscrolls": [
+        "Lord Kroak"
+      ]
+    },
+    {
+      "pdfPage": 8,
+      "bookPage": 71,
+      "status": "reviewed",
+      "warscrolls": [
+        "Slann Starmaster"
+      ]
+    },
+    {
+      "pdfPage": 9,
+      "bookPage": 72,
+      "status": "reviewed",
+      "warscrolls": [
+        "Saurus Oldblood on Carnosaur"
+      ]
+    },
+    {
+      "pdfPage": 10,
+      "bookPage": 73,
+      "status": "reviewed",
+      "warscrolls": [
+        "Saurus Scar-Veteran on Carnosaur",
+        "Saurus Scar-Veteran"
+      ]
+    },
+    {
+      "pdfPage": 11,
+      "bookPage": 74,
+      "status": "reviewed",
+      "warscrolls": [
+        "Saurus Scar-Veteran on Aggradon"
+      ]
+    },
+    {
+      "pdfPage": 12,
+      "bookPage": 75,
+      "status": "reviewed",
+      "warscrolls": [
+        "Sunblood Pack",
+        "Saurus Astrolith Bearer"
+      ]
+    },
+    {
+      "pdfPage": 13,
+      "bookPage": 76,
+      "status": "reviewed",
+      "warscrolls": [
+        "Skink Oracle on Troglodon"
+      ]
+    },
+    {
+      "pdfPage": 14,
+      "bookPage": 77,
+      "status": "reviewed",
+      "warscrolls": [
+        "Blessed Tetaxi, Prophet of Tepok",
+        "Skink Starseer"
+      ]
+    },
+    {
+      "pdfPage": 15,
+      "bookPage": 78,
+      "status": "reviewed",
+      "warscrolls": [
+        "Skink Starpriest",
+        "Skinks"
+      ]
+    },
+    {
+      "pdfPage": 16,
+      "bookPage": 79,
+      "status": "reviewed",
+      "warscrolls": [
+        "Saurus Warriors",
+        "Saurus Guard"
+      ]
+    },
+    {
+      "pdfPage": 17,
+      "bookPage": 80,
+      "status": "reviewed",
+      "warscrolls": [
+        "Hunters of Huanchi",
+        "Terrawings"
+      ]
+    },
+    {
+      "pdfPage": 18,
+      "bookPage": 81,
+      "status": "reviewed",
+      "warscrolls": [
+        "Kroxigor",
+        "Kroxigor Warspawned"
+      ]
+    },
+    {
+      "pdfPage": 19,
+      "bookPage": 82,
+      "status": "reviewed",
+      "warscrolls": [
+        "Aggradon Lancers"
+      ]
+    },
+    {
+      "pdfPage": 20,
+      "bookPage": 83,
+      "status": "reviewed",
+      "warscrolls": [
+        "Raptadon Chargers",
+        "Raptadon Hunters"
+      ]
+    },
+    {
+      "pdfPage": 21,
+      "bookPage": 84,
+      "status": "reviewed",
+      "warscrolls": [
+        "Terradon Chief",
+        "Terradon Riders"
+      ]
+    },
+    {
+      "pdfPage": 22,
+      "bookPage": 85,
+      "status": "reviewed",
+      "warscrolls": [
+        "Ripperdactyl Chief",
+        "Ripperdactyl Riders"
+      ]
+    },
+    {
+      "pdfPage": 23,
+      "bookPage": 86,
+      "status": "reviewed",
+      "warscrolls": [
+        "Stegadon Chief"
+      ]
+    },
+    {
+      "pdfPage": 24,
+      "bookPage": 87,
+      "status": "reviewed",
+      "warscrolls": [
+        "Engine of the Gods",
+        "Stegadon"
+      ]
+    },
+    {
+      "pdfPage": 25,
+      "bookPage": 88,
+      "status": "reviewed",
+      "warscrolls": [
+        "Spawn of Chotec"
+      ]
+    },
+    {
+      "pdfPage": 26,
+      "bookPage": 89,
+      "status": "reviewed-with-partial-text-legibility",
+      "warscrolls": [
+        "Bastiladon with Solar Engine",
+        "Bastiladon with Ark of Sotek"
+      ]
+    },
+    {
+      "pdfPage": 27,
+      "bookPage": 90,
+      "status": "reviewed",
+      "warscrolls": [
+        "Realmshaper Engine"
+      ]
+    }
+  ],
+  "secondaryCrossCheck": {
+    "url": "https://api.sigdex.io/blob?name=main",
+    "server": "4.1.4",
+    "battleProfiles": "backup:20261118",
+    "publication": "Faction Pack: Seraphon",
+    "newBattletomePresent": false,
+    "usedToOverrideNewBook": false
+  },
+  "validation": {
+    "status": "passed",
+    "testCount": 11,
+    "passed": 11,
+    "failed": 0,
+    "tests": [
+      "scripts/seraphon-battletome-2026.test.mjs",
+      "scripts/lore-config.test.mjs",
+      "src/storage/armyListStorage.test.js"
+    ],
+    "lint": "passed",
+    "build": "passed"
+  },
+  "sourceDisagreements": [
+    {
+      "field": "heroic trait names",
+      "bookPage": 66,
+      "pointsSheetPage": 2,
+      "book": [
+        "Chosen Hunter",
+        "Arcane Receptivity",
+        "Being of the Stars"
+      ],
+      "pointsSheet": [
+        "Arcane Receptivity",
+        "Reptilian Cunning",
+        "Beastmaster"
+      ],
+      "resolution": "Use the supplied new battletome rules; do not reinstate the old heroic traits from the points-sheet names."
+    },
+    {
+      "field": "formation names",
+      "bookPage": 65,
+      "pointsSheetPage": 2,
+      "book": [
+        "Thunderquake Warhost",
+        "Shadowstrike Warhost"
+      ],
+      "pointsSheet": [
+        "Thunderquake Starhost",
+        "Shadowstrike Starhost"
+      ],
+      "resolution": "Keep new book names and retain the points-sheet names as import aliases."
+    }
+  ]
+}

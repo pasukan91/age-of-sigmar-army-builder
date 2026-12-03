@@ -66,6 +66,59 @@ test("Seraphon equipment limits scale with reinforcement and selected profiles r
   assert.ok(!validateArmyList({ faction, regiments: [regiment], auxiliaries: [small] }).errors.some((error) => error.id === "undersize-Terradon Chief"));
 });
 
+test("audited book characteristics and conditional wards stay distinct from base wards", () => {
+  // Read independently from the photographed warscroll wheels, book pp. 70-89.
+  // Columns: Move, Health, Control, Save, Ward, models, number of weapon profiles.
+  const rows = {
+    "Lord Kroak": [6, 12, 5, "4+", "5+", 1, 2],
+    "Slann Starmaster": [6, 9, 2, "5+", "5+", 1, 1],
+    "Saurus Oldblood on Carnosaur": [10, 15, 5, "4+", null, 1, 2],
+    "Saurus Scar-Veteran on Carnosaur": [10, 15, 5, "4+", null, 1, 2],
+    "Saurus Scar-Veteran": [5, 6, 2, "4+", null, 1, 1],
+    "Saurus Scar-Veteran on Aggradon": [10, 8, 2, "4+", null, 1, 2],
+    "Sunblood Pack": [5, 3, 2, "4+", null, 3, 1],
+    "Saurus Astrolith Bearer": [5, 6, 5, "4+", null, 1, 1],
+    "Skink Oracle on Troglodon": [10, 14, 5, "4+", null, 1, 3],
+    "Blessed Tetaxi, Prophet of Tepok": [14, 10, 2, "5+", "6+", 1, 2],
+    "Skink Starseer": [5, 6, 2, "4+", null, 1, 1],
+    "Skink Starpriest": [8, 5, 2, "6+", null, 1, 1],
+    "Skinks": [8, 1, 1, "6+", null, 10, 2],
+    "Saurus Warriors": [5, 2, 1, "4+", null, 10, 1],
+    "Saurus Guard": [5, 2, 1, "3+", null, 5, 1],
+    "Hunters of Huanchi": [8, 1, 1, "6+", "5+", 5, 2],
+    "Terrawings": [12, 2, 1, "6+", null, 3, 1],
+    "Kroxigor": [6, 6, 2, "4+", null, 3, 2],
+    "Kroxigor Warspawned": [6, 6, 2, "4+", null, 3, 2],
+    "Aggradon Lancers": [10, 5, 2, "4+", null, 3, 2],
+    "Raptadon Chargers": [12, 2, 1, "5+", null, 5, 2],
+    "Raptadon Hunters": [12, 2, 1, "5+", null, 5, 3],
+    "Terradon Chief": [14, 5, 2, "5+", null, 1, 2],
+    "Terradon Riders": [14, 3, 1, "5+", null, 3, 2],
+    "Ripperdactyl Chief": [14, 5, 2, "5+", null, 1, 2],
+    "Ripperdactyl Riders": [14, 3, 1, "5+", null, 3, 2],
+    "Stegadon Chief": [8, 14, 5, "4+", null, 1, 4],
+    "Engine of the Gods": [8, 14, 5, "4+", null, 1, 2],
+    "Stegadon": [8, 14, 5, "4+", null, 1, 3],
+    "Spawn of Chotec": [5, 8, 1, "5+", null, 1, 2],
+    "Bastiladon with Solar Engine": [5, 12, 5, "2+", null, 1, 3],
+    "Bastiladon with Ark of Sotek": [5, 12, 5, "2+", null, 1, 3],
+  };
+  for (const [name, expected] of Object.entries(rows)) {
+    const unit = book.units.find((item) => item.name === name);
+    const { move, health, control, save, ward } = unit.profile;
+    assert.deepEqual([parseInt(move), health, control, save, ward, unit.details.models, unit.weapons.length], expected, name);
+  }
+  const guard = book.units.find((unit) => unit.name === "Saurus Guard");
+  assert.match(guard.abilities[0].effect, /INFANTRY HEROES.*combat range/);
+  assert.match(guard.abilities[0].effect, /WARD \(5\+\)/);
+  const stegadon = book.units.find((unit) => unit.name === "Stegadon");
+  assert.equal(stegadon.abilities.find((ability) => ability.name === "Crushing Charge").phase, "Once Per Turn (Army), Your Charge Phase");
+  const eye = book.battleTraits.find((ability) => ability.name === "Eye of Tepok");
+  assert.match(eye.declare, /friendly SERAPHON unit to be a target/);
+  assert.match(eye.effect, /^The next time each target uses/);
+  assert.ok(eye.description.includes(eye.effect));
+});
+
 test("new rules reach the builder, game mode, saved lists and official import", async () => {
   const server = await createServer({ appType: "custom", logLevel: "silent", server: { middlewareMode: true, hmr: false } });
   const previousWindow = globalThis.window;
@@ -77,7 +130,7 @@ test("new rules reach the builder, game mode, saved lists and official import", 
     const faction = factions.find((item) => item.id === "seraphon");
     assert.equal(faction.catalogueSource.authority, "seraphon-pdf-2026");
     assert.equal(faction.manifestationLores.length > 0, true);
-    assert.ok(faction.spellLores.some((lore) => /Primal Jungles/.test(lore.name)));
+    assert.deepEqual(faction.spellLores.map((lore) => lore.name), ["Lore of Celestial Manipulation"]);
     const list = { id: "seraphon-test", name: "Great Plan", faction, pointsLimit: 2000,
       greatPlanStages: faction.greatPlanStages.slice(0, 3), prayerLore: faction.prayerLores[0],
       regiments: [{ id: "r1", hero: faction.units.find((unit) => unit.name.startsWith("Blessed Tetaxi")), units: [] }] };
@@ -90,6 +143,11 @@ test("new rules reach the builder, game mode, saved lists and official import", 
     const restored = storage.loadArmyListsResult().lists[0];
     assert.deepEqual(restored.greatPlanStages.map((stage) => stage.id), list.greatPlanStages.map((stage) => stage.id));
     assert.equal(restored.prayerLore.name, "Prayers to the Old Ones");
+    const obsoleteLore = JSON.parse(storage.exportArmyBackup(list));
+    obsoleteLore.list.spellLore = { id: "lore-of-primal-jungles" };
+    const migratedLore = storage.importArmyBackup(JSON.stringify(obsoleteLore));
+    assert.equal(migratedLore.spellLore, null);
+    assert.equal(migratedLore.regiments[0].hero.id, list.regiments[0].hero.id);
     const backup = JSON.parse(storage.exportArmyBackup(list));
     backup.list.regiments[0].hero = { id: "saurus-oldblood", instanceId: "saved-hero" };
     backup.list.regiments[0].units = [{ id: "hunters-of-huanchi-with-starstone-bolas", instanceId: "saved-hunters", reinforced: true }];
